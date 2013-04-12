@@ -6,8 +6,8 @@
 ##Learn
 
 * [[Documentation]]
-   * [[Architecture]]
-   * [[Scheduler]]
+   * [[Architecture|OpenIoT-Architecture]]
+   * [[Scheduler|Global-Scheduler]]
       * Use
       * Develop
    * Service Delivery & Utility Manager
