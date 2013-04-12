@@ -6,8 +6,8 @@
 ##Learn
 
 * [[Documentation]]
-   * [[Documentation / Architecture]]
-   * [[Documentation / Scheduler]]
+   * [[Architecture]]
+   * [[Scheduler]]
       * Use
       * Develop
    * Service Delivery & Utility Manager
@@ -16,4 +16,4 @@
    * Sensor Data Cloud (LSM)
       * Use
       * Develop
-   * [[Documentation / X-GSN]]
+   * [[X-GSN]]
