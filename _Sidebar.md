@@ -1,7 +1,7 @@
 ##Main
 * [[home|https://github.com/OpenIotOrg/openiot/wiki]]
-* [News]
-* [FAQ|Frequently_Asked_Questions]
+* [[News]]
+* [[FAQ|Frequently-Asked-Questions]]
 
 ##Learn
 
