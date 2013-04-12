@@ -16,4 +16,4 @@
    * Sensor Data Cloud (LSM)
       * Use
       * Develop
-   * [[X-GSN]]
+   * [[X-GSN|Extended-GSN]]
