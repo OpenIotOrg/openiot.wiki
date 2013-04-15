@@ -4,8 +4,12 @@
 * [[FAQ|Frequently-Asked-Questions]]
 
 ## Learn
+<<<<<<< HEAD
 
 * [[Documentation]]
+=======
+* [[Documentation|Documentation/Documentation.md]]
+>>>>>>> 5c2cb47b0c090ba7a0e63b1c3358d8d7050b81de
 * [[Supported Devices|Supported-Devices]]
 * [[Deliverables]]
 * [[References]]
@@ -31,7 +35,10 @@
 
 
 ## Community
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5c2cb47b0c090ba7a0e63b1c3358d8d7050b81de
 * [[Mailing Lists]]
 * [[Contributors]]
 * [[FP7 OpenIoT Project|http://openiot.eu/]]
