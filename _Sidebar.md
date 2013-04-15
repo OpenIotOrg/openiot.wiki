@@ -21,9 +21,8 @@
 
 ## Developers
 * [[Developer Instructions]]
-* [[Source-Git Access|https://github.com/OpenIotOrg/openiot]]
-* [[Browse Sources]]
-* [[Coding guidelines]]
+* [[Source-Git|https://github.com/OpenIotOrg/openiot]]
+* [[Coding Guidelines]]
 * [[Roadmap]]
 * [[Summer of Code]]
 * [[Best Practices]]
