@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # Documentation
 
 ## Documentation 1.1
