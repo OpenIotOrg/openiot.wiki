@@ -4,7 +4,6 @@
 * [[FAQ|Frequently-Asked-Questions]]
 
 ## Learn
-
 * [[Documentation]]
 * [[Supported Devices|Supported-Devices]]
 * [[Deliverables]]
@@ -31,7 +30,6 @@
 
 
 ## Community
-
 * [[Mailing Lists]]
 * [[Contributors]]
 * [[FP7 OpenIoT Project|http://openiot.eu/]]
