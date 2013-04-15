@@ -1,19 +1,48 @@
-##Main
+## Main
 * [[home|https://github.com/OpenIotOrg/openiot/wiki]]
-* [News]
-* [FAQ|Frequently_Asked_Questions]
+* [[News]]
+* [[FAQ|Frequently-Asked-Questions]]
 
-##Learn
+## Learn
 
 * [[Documentation]]
-   * [[Architecture|OpenIoT-Architecture]]
-   * [[Scheduler|Global-Scheduler]]
-      * Use
-      * Develop
-   * Service Delivery & Utility Manager
-      * Use
-      * Develop
-   * Sensor Data Cloud (LSM)
-      * Use
-      * Develop
-   * [[X-GSN]]
+* [[Supported Devices|Supported-Devices]]
+* [[Deliverables]]
+* [[References]]
+
+
+## Users
+* [[User Instructions|User-Instructions]]
+* [[Downloads]]
+* [[Demos]]
+* [[Why OpenIoT]]
+* [[Licences]]
+
+
+
+## Developers
+* [[Developer Instructions]]
+* [[Source-Git Access]]
+* [[Browse Sources]]
+* [[Coding guidelines]]
+* [[Roadmap]]
+* [[Summer of Code]]
+* [[Best Practices]]
+
+
+## Community
+
+* [[Mailing Lists]]
+* [[Contributors]]
+* [[FP7 OpenIoT Project|http://openiot.eu/]]
+* [[GitHub|https://github.com/OpenIotOrg/openiot]]
+* [[OpenIoT@ohloh|https://www.ohloh.net/p/OpenIoT]]
+* [[Community Rules]]
+* [[OpenIoT Users]]
+
+## Other
+* [[Logos]]
+* [[Posters]]
+* [[Photo Album]]
+* [[Videos]]
+* [[Useful Links]]
