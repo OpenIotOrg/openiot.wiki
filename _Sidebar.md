@@ -1,19 +1,48 @@
-* [[Architecture|OpenIoT-Architecture]]
-* [[Scheduler|Global-Scheduler]]
-   * [[Use|Global-Scheduler-Use]]
-   * [[Develop|Global-Scheduler-Use]]
-* Service Delivery & Utility Manager
-   * [[Use|Service-Delivery-&-Utility-Manager-Use]]
-   * [[Develop|Service-Delivery-&-Utility-Manager-Develop]]
-* [[Sensor Data Cloud]]
-   * [[Use|Sensor-Data-Cloud-Use]]
-        * [[LSM|Sensor-Data-Cloud-LSM-Use]]
-        * [[Sensor Data|Sensor-Data-Cloud-Sensor-Data-Use]]
-        * [[Functional Data|Sensor-Data-Cloud-FunctionalData-Use]]
-   * [[Develop|Sensor-Data-Cloud-Develop]]
-        * [[LSM|Sensor-Data-Cloud-LSM-Develop]]
-        * [[Sensor Data|Sensor-Data-Cloud-Sensor-Data-Develop]]
-        * [[Functional Data|Sensor-Data-Cloud-Functional-Data-Develop]]
-* [[X-GSN]]
-   * [[Use|X-GSN-Use]]
-   * [[Develop|X-GSN-Develop]]
+## Main
+* [[home|https://github.com/OpenIotOrg/openiot/wiki]]
+* [[News]]
+* [[FAQ|Frequently-Asked-Questions]]
+
+## Learn
+
+* [[Documentation]]
+* [[Supported Devices|Supported-Devices]]
+* [[Deliverables]]
+* [[References]]
+
+
+## Users
+* [[User Instructions|User-Instructions]]
+* [[Downloads]]
+* [[Demos]]
+* [[Why OpenIoT]]
+* [[Licences]]
+
+
+
+## Developers
+* [[Developer Instructions]]
+* [[Source-Git Access]]
+* [[Browse Sources]]
+* [[Coding guidelines]]
+* [[Roadmap]]
+* [[Summer of Code]]
+* [[Best Practices]]
+
+
+## Community
+
+* [[Mailing Lists]]
+* [[Contributors]]
+* [[FP7 OpenIoT Project|http://openiot.eu/]]
+* [[GitHub|https://github.com/OpenIotOrg/openiot]]
+* [[OpenIoT@ohloh|https://www.ohloh.net/p/OpenIoT]]
+* [[Community Rules]]
+* [[OpenIoT Users]]
+
+## Other
+* [[Logos]]
+* [[Posters]]
+* [[Photo Album]]
+* [[Videos]]
+* [[Useful Links]]
