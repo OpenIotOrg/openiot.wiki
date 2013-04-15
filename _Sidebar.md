@@ -4,7 +4,7 @@
 * [[FAQ|Frequently-Asked-Questions]]
 
 ## Learn
-* [[Documentation]]
+* [[Documentation|Documentation\Documentation.md]]
 * [[Supported Devices|Supported-Devices]]
 * [[Deliverables]]
 * [[References]]
