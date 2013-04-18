@@ -12,6 +12,6 @@
    * Develop
         * [[Sensor Data & LSM|Sensor-Data-&-LSM-Develop]]
         * [[Functional Data & LSM|Functional-Data-&-LSM-Develop]]
-* [[X--GSN]]
-   * [[Use|X--GSN-Use]]
-   * [[Develop|X--GSN-Develop]]
+* [[X-GSN]]
+   * [[Use|X-GSN-Use]]
+   * [[Develop|X-GSN-Develop]]
