@@ -5,13 +5,44 @@
 * [[Service Delivery & Utility Manager]]
    * [[Use|SD&UM-Use]]
    * [[Develop|SD&UM-Develop]]
-* [[Sensor Data Cloud]]
+* [[Data Platform (LSM)]]
    * Use
-        * [[Sensor Data & LSM|Sensor-Data-&-LSM-Use]]
-        * [[Functional Data & LSM|Functional-Data-&-LSM-Use]]
+        * [[Sensor Data|Sensor-Data-Use]]
+        * [[Functional Data|Functional-Data-Use]]
    * Develop
-        * [[Sensor Data & LSM|Sensor-Data-&-LSM-Develop]]
-        * [[Functional Data & LSM|Functional-Data-&-LSM-Develop]]
+        * [[Sensor Data|Sensor-Data-Develop]]
+        * [[Functional Data|Functional-Data-Develop]]
 * [[X-GSN]]
    * [[Use|X-GSN-Use]]
    * [[Develop|X-GSN-Develop]]
+* [[User Interfaces]]
+   * [[Request Definition]]
+       * [[Use|Request-Definition-Use]]
+       * [[Develop|Request-Definition-Develop]]
+   * [[Request-Presentation]]
+      * [[Use|Request-Presentation-Use]]
+	  * [[Develop|Request-Presentation-Develop]]
+   * [[Management, Monitoring & Editors]]
+      * [[Advanced Service Definition Editor]]
+	     * [[Use|Advanced-Service-Definition-Editor-Use]]
+		 * [[Develop|Advanced-Service-Definition-Editor-Develop]]
+      * [[Virtual Sensor RDF Schema Editor]]
+         * Use
+         * Develop
+      * [[Services Monitoring]]
+         * Use
+         * Develop
+      * [[Application Monitoring]]
+         * Use
+         * Develop
+      * [[Virtual Sensor Configuration & Monitoring]]
+         * Use
+         * Develop
+      * [[Billing]]
+         * Use
+         * Develop
+* Standalone Platform Testing tools
+   * X-GSN Sensor Simulators
+* [[Deliverables]]
+* [[Glossary]]
+* [[Demos]]
