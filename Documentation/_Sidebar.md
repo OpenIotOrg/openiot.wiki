@@ -6,12 +6,12 @@
    * [[Use|SD&UM-Use]]
    * [[Develop|SD&UM-Develop]]
 * [[Sensor Data Cloud]]
-   * [[Use|Data-Cloud-Use]]
+   * Use
         * [[Sensor Data & LSM|Sensor-Data-&-LSM-Use]]
         * [[Functional Data & LSM|Functional-Data-&-LSM-Use]]
-   * [[Develop|Data-Cloud-Develop]]
+   * Develop
         * [[Sensor Data & LSM|Sensor-Data-&-LSM-Develop]]
         * [[Functional Data & LSM|Functional-Data-&-LSM-Develop]]
-* [[X-GSN]]
+* [[X--GSN]]
    * [[Use|X--GSN-Use]]
    * [[Develop|X--GSN-Develop]]
