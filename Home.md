@@ -11,6 +11,9 @@ The OpenIoT project is preparing it's core platform for open source develoment h
 Read more at http://www.openiot.eu and http://gsn.sf.net
 
 ------------------------------------------------------------------------------
+<DIV ALIGN=RIGHT>
+
+
 
 <div id="clustrmaps-widget"></div><script type="text/javascript">var _clustrmaps = {'url' : 'https://github.com/OpenIotOrg/openiot/wiki', 'user' : 1099284, 'server' : '2', 'id' : 'clustrmaps-widget', 'version' : 1, 'date' : '2013-06-12', 'lang' : 'en', 'corners' : 'square' };(function (){ var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = 'http://www2.clustrmaps.com/counter/map.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);})();</script><noscript><a href="http://www2.clustrmaps.com/user/06410c614"><img src="http://www2.clustrmaps.com/stats/maps-no_clusters/https---github.com-OpenIotOrg-openiot-wiki-thumb.jpg" alt="Locations of visitors to this page" /></a></noscript>
 
@@ -30,3 +33,5 @@ document.getElementById("clustrMapsLink").href = "http://clustrmaps.com";
 img = document.getElementById("clustrMapsImg");
 img.onerror = cantload;
 </script>
+
+</DIV>
