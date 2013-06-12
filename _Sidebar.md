@@ -43,5 +43,3 @@
 * [[Photo Album]]
 * [[Videos]]
 * [[Useful Links]]
-
-[url=http://www2.clustrmaps.com/user/06410c614][img]http://www2.clustrmaps.com/stats/maps-no_clusters/https---github.com-OpenIotOrg-openiot-wiki-thumb.jpg[/img][/url]
