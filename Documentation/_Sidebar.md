@@ -1,3 +1,4 @@
+* [[Home|https://github.com/OpenIotOrg/openiot/wiki]]
 * [[Architecture|OpenIoT-Architecture]]
 * [[Scheduler|Global-Scheduler]]
    * [[Use|Global-Scheduler-Use]]
