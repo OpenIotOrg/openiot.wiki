@@ -11,3 +11,4 @@ The OpenIoT project is preparing it's core platform for open source develoment h
 Read more at http://www.openiot.eu and http://gsn.sf.net
 
 ------------------------------------------------------------------------------
+<script type="text/javascript" src="http://www.ohloh.net/p/632998/widgets/project_languages.js"></script>
