@@ -36,6 +36,7 @@
 * [[OpenIoT@ohloh|https://www.ohloh.net/p/OpenIoT]]
 * [[Community Rules]]
 * [[OpenIoT Users]]
+* [[Stats]]
 
 ## Other
 * [[Logos]]
