@@ -20,7 +20,7 @@ In this method, the wrapper should try to initialize its connection to the actua
    `getActiveAddressBean().getPredicateValue("parameter-name");` 
 
 For example, if you have the following fragment in the virtual sensor configuration file:
-`<source >
+`<source ...>
 <address wrapper="x">
 <predicate key="range">100</predicate>
 <predicate key="log">0</predicate>
@@ -33,29 +33,32 @@ You can access the initialization parameter named range with the following code:
 
 By default GSN assumes that the timestamps of the data produced in a wrapper are local, that is, the wrapper produced them using the system (or GSN) time. If you have cases where this assumption is not valid and GSN should assume remote timestamps for stream elements, add the following line in the initialize() method:
  
-setUsingRemoteTimestamp(true);
+    setUsingRemoteTimestamp(true);
 
 ## finalize()method
 In finalize() method, you should release all the resources you acquired during the initialization procedure or during the life cycle of the wrapper. Note that this is the last chance for the wrapper to release all its reserved resources and after this call the wrapper instance virtually won't exist anymore. For example, if you open a file in the initialization phase, you should close it in the finalization phase.
+
 ## getWrapperName()method
 This method returns a name for the wrapper.
+
 ## getOutputFormat()method
 The method getOutputFormat() returns a description of the data structure produced by this wrapper. This description is an array of DataField objects. A DataField object can be created with a call to the constructor 
  
-public DataField(String name, String type, String description)
+    public DataField(String name, String type, String description)
 
 The name is the field name, the type is one of GSN data types (TINYINT, SMALLINT, INTEGER, BIGINT, CHAR(\#), BINARY[(\#)], VARCHAR(\#), DOUBLE, TIME) , and description is a text describing the field. The following examples should help you get started:
+
 * Wireless Sensor Network Example
 Assuming that you have a wrapper for a wireless sensor network which produces the average temperature and light value of the nodes in the network, you can implement getOutputFormat() as follows:
 
-public DataField[] getOutputFormat() {
+    public DataField[] getOutputFormat() {
         DataField[] outputFormat = new DataField[2];
         outputFormat[0] = new DataField("Temperature", "double",
                 "Average of temperature readings from the sensor network");
         outputFormat[1] = new DataField("light", "double",
                 "Average of light readings from the sensor network");
         return outputFormat;
-}
+    }
 
 * Webcam Example 
 If you have a wrapper producing jpeg images as output (e.g., from wireless camera), the method is similar to below:
