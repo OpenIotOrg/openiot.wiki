@@ -42,3 +42,5 @@ Example:
     lsm-register.bat virtual-sensors\opensense1.xml.metadata
 
 ## Pushing data to LSM
+
+In order to push data to LSM, the LSMExporter processing class needs to be used. This class can be found in package (org/openiot/gsn/vsensor). LSMExporter loads metadata from the metadata file and uses it to push annotated data to LSM whenever new data arrives from connected wrappers.
