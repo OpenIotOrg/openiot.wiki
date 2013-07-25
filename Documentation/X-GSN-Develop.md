@@ -48,7 +48,7 @@ The method getOutputFormat() returns a description of the data structure produce
 
 The name is the field name, the type is one of GSN data types (TINYINT, SMALLINT, INTEGER, BIGINT, CHAR(\#), BINARY[(\#)], VARCHAR(\#), DOUBLE, TIME) , and description is a text describing the field. The following examples should help you get started:
 
-* Wireless Sensor Network Example
+### Wireless Sensor Network Example
 Assuming that you have a wrapper for a wireless sensor network which produces the average temperature and light value of the nodes in the network, you can implement getOutputFormat() as follows:
 
     public DataField[] getOutputFormat() {
@@ -58,7 +58,7 @@ Assuming that you have a wrapper for a wireless sensor network which produces th
     return outputFormat;
     }
 
-* Webcam Example 
+### Webcam Example 
 If you have a wrapper producing jpeg images as output (e.g., from wireless camera), the method is similar to below:
 
     public DataField[] getOutputFormat() {
