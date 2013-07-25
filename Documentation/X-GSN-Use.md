@@ -9,7 +9,7 @@ In order to connect GSN with LSM, you need to edit the file **conf/lsm_config.pr
 
 ## Creating virtual sensor metadata
 In order to associate metadata with a virtual sensor, you need to create a metadata file that will be associated with the virtual sensor. The metadata file has to be located in the same folder as the virtual sensor and needs to have the same name as the virtual sensor name appended with the extension **(.metadata)**. 
-For example, a virtual sensor named _sensor1.xml_ will have an associated metadata file named _sensor1.xml.metadata_. Sample virtual sensors with associated metadata can be found in (**virtual-sensors/samples/LSM**).
+For example, a virtual sensor named _sensor1.xml_ will have an associated metadata file named _sensor1.xml.metadata_. Sample virtual sensors with associated metadata can be found in **(virtual-sensors/samples/LSM)**.
 
 ## Registering sensors to LSM
 
