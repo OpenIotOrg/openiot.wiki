@@ -32,9 +32,12 @@ In order to associate metadata with a virtual sensor, you need to create a metad
 Sensors can be registered to LSM by calling the script **lsm-register.sh** (from Linux/Mac) or **lsm-register.bat** (from windows). This script takes as argument the name of metadata file.
 
 Syntax:
+
     ./lsm-register.sh <metadata_filename>  
     lsm-register.bat <metadata_filename>  
+
 Example:
+
     ./lsm-register.sh virtual-sensors/opensense1.xml.metadata
     lsm-register.bat virtual-sensors\opensense1.xml.metadata
 
