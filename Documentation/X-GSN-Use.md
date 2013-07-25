@@ -7,5 +7,9 @@ In order to connect GSN with LSM, you need to edit the file **conf/lsm_config.pr
     metaGraph=http://lsm.deri.ie/OpenIoT/demo/sensormeta#
     dataGraph=http://lsm.deri.ie/OpenIoT/demo/sensordata#
 
-## Creating sensor metadata
+## Creating virtual sensor metadata
+In order to associate metadata with a virtual sensor, you need to create a metadata file that will be associated with the virtual sensor. The metadata file needs to have the same name as the virtual sensor name appended with the extension **(.metadata)**. 
+
 ## Registering sensors to LSM
+
+## Pushing data to LSM
