@@ -1,4 +1,4 @@
-# Semantic annotation of Sensors
+# Semantic annotation of sensor data
 ## Configuring GSN for integration with LSM
 In order to connect GSN with LSM, you need to edit the file **conf/lsm_config.properties**. There, you need to specify user credentials and LSM schema to use. See following sample:
 
