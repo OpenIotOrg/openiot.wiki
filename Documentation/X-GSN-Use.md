@@ -29,4 +29,8 @@ In order to associate metadata with a virtual sensor, you need to create a metad
 
 ## Registering sensors to LSM
 
+Sensors can be registered to LSM by calling the script register2lsm.sh (from Linux/Mac) or register.bat (from windows). This script takes as argument the name of metadata file.
+
+Example:
+
 ## Pushing data to LSM
