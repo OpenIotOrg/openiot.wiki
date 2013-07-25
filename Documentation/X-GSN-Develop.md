@@ -52,35 +52,33 @@ The name is the field name, the type is one of GSN data types (TINYINT, SMALLINT
 Assuming that you have a wrapper for a wireless sensor network which produces the average temperature and light value of the nodes in the network, you can implement getOutputFormat() as follows:
 
     public DataField[] getOutputFormat() {
-        DataField[] outputFormat = new DataField[2];
-        outputFormat[0] = new DataField("Temperature", "double",
-                "Average of temperature readings from the sensor network");
-        outputFormat[1] = new DataField("light", "double",
-                "Average of light readings from the sensor network");
-        return outputFormat;
+    DataField[] outputFormat = new DataField[2];
+    outputFormat[0] = new DataField("Temperature", "double","Average of temperature readings from the sensor network");
+    outputFormat[1] = new DataField("light", "double","Average of light readings from the sensor network");
+    return outputFormat;
     }
 
 * Webcam Example 
 If you have a wrapper producing jpeg images as output (e.g., from wireless camera), the method is similar to below:
 
-public DataField[] getOutputFormat() {
+    public DataField[] getOutputFormat() {
         DataField[] outputFormat = new DataField[1];
         outputFormat[0] = new DataField("Picture", "binary:jpeg",
                 "Picture from the Camera at room BC143");
         return outputFormat;
-}
+    }
 
 ## run() method
 
 As described before, the wrapper acts as a bridge between the actual hardware device(s) or other kinds of stream data sources and GSN, thus in order for the wrapper to produce data, it should keep track of the newly produced data items. This method is responsible for forwarding the newly received data to the GSN engine. You should not try to start the thread by yourself: GSN takes care of this.
 The method should be implemented as below :
 
-while(isActive()) {
+    while(isActive()) {
     {
       // The thread should wait here until arrival of a new data notifies it
-      // or the thread should sleep for some finite time before polling the data source or producing the next data
+      // or the thread should sleep for some finite time before polling the data source or producing 
+      // the next data
     }
-
     //Application dependent processing ...
     StreamElement streamElement = new StreamElement ( ...);
     postStreamElement( streamElement ); // This method in the AbstractWrapper sends the data to the registered StreamSources
