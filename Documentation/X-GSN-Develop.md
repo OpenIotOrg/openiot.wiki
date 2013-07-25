@@ -106,72 +106,60 @@ public boolean sendToWrapper(String action, String[] paramNames, Object[] paramV
 The default implementation of the afore-mentioned method throws an OperationNotSupportedException exception because the wrapper doesn't support this operation. This design choice is justified by the observation that not all kind of devices (sensors) can accept data from a computer. For instance, a typical wireless camera doesn't accept commands from the wrapper. If the sensing device supports this operation, one needs to override this method so that instead of the default action (throwing the exception), the wrapper sends the data to the sensor. You can consult the gsn.wrappers.general.SerialWrapper class for an example.
 ## A fully functional wrapper
 
-/**
- * This wrapper presents a MultiFormat protocol in which the data comes from the
- * system clock. Think about a sensor network which produces packets with
- * several different formats. In this example we have 3 different packets
- * produced by three different types of sensors. Here are the packet structures
- * : [temperature:double] , [light:double] , [temperature:double, light:double]
- * The first packet is for sensors which can only measure temperature while the
- * latter is for the sensors equipped with both temperature and light sensors.
- * 
- */
-public class MultiFormatWrapper extends AbstractWrapper {
-  private DataField[] collection = new DataField[] { new DataField("packet_type", "int", "packet type"),
-      new DataField("temperature", "double", "Presents the temperature sensor."), new DataField("light", "double", "Presents the light sensor.") };
-  private final transient Logger logger = Logger.getLogger(MultiFormatWrapper.class);
-  private int counter;
-  private AddressBean params;
-  private long rate = 1000;
-
-  public boolean initialize() {
-    setName("MultiFormatWrapper" + counter++);
-    
-    params = getActiveAddressBean();
-    
-    if ( params.getPredicateValue( "rate" ) != null ) {
-      rate = (long) Integer.parseInt( params.getPredicateValue( "rate"));
-      
-      logger.info("Sampling rate set to " + params.getPredicateValue( "rate") + " msec.");
-    }
-    
-    return true;
-  }
-
-  public void run() {
-    Double light = 0.0, temperature = 0.0;
-    int packetType = 0;
-    
-    while (isActive()) {
-      try {
-        // delay 
-        Thread.sleep(rate);
-      } catch (InterruptedException e) {
-        logger.error(e.getMessage(), e);
+    /**
+     * This wrapper presents a MultiFormat protocol in which the data comes from the
+     * system clock. Think about a sensor network which produces packets with
+     * several different formats. In this example we have 3 different packets
+     * produced by three different types of sensors. Here are the packet structures
+     * : [temperature:double] , [light:double] , [temperature:double, light:double]
+     * The first packet is for sensors which can only measure temperature while the
+     * latter is for the sensors equipped with both temperature and light sensors.
+     * 
+     */
+    public class MultiFormatWrapper extends AbstractWrapper {
+      private DataField[] collection = new DataField[] { new DataField("packet_type", "int", "packet type"),
+          new DataField("temperature", "double", "Presents the temperature sensor."), new DataField("light",  "double", "Presents the light sensor.") };
+      private final transient Logger logger = Logger.getLogger(MultiFormatWrapper.class);
+      private int counter;
+      private AddressBean params;
+      private long rate = 1000;
+      public boolean initialize() {
+        setName("MultiFormatWrapper" + counter++);    
+        params = getActiveAddressBean();  
+        if ( params.getPredicateValue( "rate" ) != null ) {
+          rate = (long) Integer.parseInt( params.getPredicateValue( "rate"));     
+          logger.info("Sampling rate set to " + params.getPredicateValue( "rate") + " msec.");
+        }   
+        return true;
       }
-      
-      // create some random readings
-      light = ((int) (Math.random() * 10000)) / 10.0;
-      temperature = ((int) (Math.random() * 1000)) / 10.0;
-      packetType = 2;
-
-      // post the data to GSN
-      postStreamElement(new Serializable[] { packetType, temperature, light });       
+      public void run() {
+        Double light = 0.0, temperature = 0.0;
+        int packetType = 0;   
+        while (isActive()) {
+          try {
+            // delay 
+            Thread.sleep(rate);
+          } catch (InterruptedException e) {
+            logger.error(e.getMessage(), e);
+          }   
+          // create some random readings
+          light = ((int) (Math.random() * 10000)) / 10.0;
+          temperature = ((int) (Math.random() * 1000)) / 10.0;
+          packetType = 2;
+          // post the data to GSN
+          postStreamElement(new Serializable[] { packetType, temperature, light });       
+        }
+      }
+      public DataField[] getOutputFormat() {
+        return collection;
+      }
+      public String getWrapperName() {
+        return "MultiFormat Sample Wrapper";
+      }  
+      public void finalize() {
+        counter--;
+      }
     }
-  }
-
-  public DataField[] getOutputFormat() {
-    return collection;
-  }
-
-  public String getWrapperName() {
-    return "MultiFormat Sample Wrapper";
-  }  
-
-  public void finalize() {
-    counter--;
-  }
-}
 
     
 # Writing new processing classes
@@ -179,9 +167,9 @@ public class MultiFormatWrapper extends AbstractWrapper {
 In GSN, a processing class is a piece of code which acts in the final stage of data processing as sits between the wrapper and the data publishing engine. The processing class is the last processing stage on the data and its inputs are specified in the virtual sensor file.
 All virtual sensors are subclass of the AbstractVirtualSensor (package gsn.vsensor). It requires its subclasses to implement the following three methods:
 
-public boolean initialize();
-public void dataAvailable(String inputStreamName, StreamElement se);
-public void dispose();
+    public boolean initialize();
+    public void dataAvailable(String inputStreamName, StreamElement se);
+    public void dispose();
 
 ## initialize() method
 initialize is the first method to be called after object creation. This method should configure the virtual sensor according to its parameters, if any, and return true in case of success, false if otherwise. If this method returns false, GSN will generate an error message in the log and stops using the processing class hence stops loading the virtual sensor.
@@ -205,5 +193,3 @@ And inside the processing class's initialization method:
 
     String param1 = getVirtualSensorConfiguration().getMainClassInitialParams().get( "param1" );
     String param2 = getVirtualSensorConfiguration().getMainClassInitialParams().get( "param2" );
-
-
