@@ -194,15 +194,15 @@ Note that a processing class should always use the same StreamElement structure 
 This allows to produce different types of StreamElements by the same VS depending on its usage. But one instance of the VS will still be limited to produce the same structure type. If a virtual sensor really needs to produce several different stream elements, user must provide the set of all possibilities in the stream elements and provide Null whenever the data item is not applicable.
 The processing class can read the init parameters from the virtual sensor description file. Example:
 
-<class-name>gsn.vsensor.MyProcessor</class-name>
-  <init-params>
-    <param name="param1">DATA</param>
-    <param name="param2">1234</param> 
-  </init-params> 
+    <class-name>gsn.vsensor.MyProcessor</class-name>
+    <init-params>
+        <param name="param1">DATA</param>
+        <param name="param2">1234</param> 
+    </init-params> 
                
 And inside the processing class's initialization method:
 
-String param1 = getVirtualSensorConfiguration().getMainClassInitialParams().get( "param1" );
-String param2 = getVirtualSensorConfiguration().getMainClassInitialParams().get( "param2" );
+    String param1 = getVirtualSensorConfiguration().getMainClassInitialParams().get( "param1" );
+    String param2 = getVirtualSensorConfiguration().getMainClassInitialParams().get( "param2" );
 
 
