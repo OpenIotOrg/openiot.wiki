@@ -16,6 +16,11 @@
 * [[X-GSN]]
    * [[Use|X-GSN-Use]]
    * [[Develop|X-GSN-Develop]]
+* [[Security]]
+   * Use
+        * [[Server]]
+        * [[Client]]
+   * Develop
 * [[User Interfaces]]
    * [[Request Definition]]
        * [[Use|Request-Definition-Use]]
