@@ -92,21 +92,31 @@ The line `shiro.loginUrl = /login.jsp` is commented since have configured Shiro 
 `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_.
 `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user.
 
-In the `[urls]` section, we can define security rules using URL patterns. In the sample configuration file `/account/** = casOauthRoles[ROLE_USER]` indicates that for accessing all URLS under `/account/` the user must have _ROLE_USER_ which requires that the user be authenticated. `/** = anon` indicates that all other URLs can be accessed without the need for authentication. For more information on configuring Shiro please refere to its [official documents][SHIRO_DOCS].
+In the __[urls]__ section, we can define security rules using URL patterns. In the sample configuration file `/account/** = casOauthRoles[ROLE_USER]` indicates that for accessing all URLS under `/account/` the user must have _ROLE_USER_ which requires that the user be authenticated. `/** = anon` indicates that all other URLs can be accessed without the need for authentication. For more information on configuring Shiro please refere to its [official documents][SHIRO_DOCS].
 
 ### Manual Redirection
-Using access control rules in the `[url]` section of Shiro configuration file, is the easiest way to handle access to different resources of the web application. However, this can also be performed manullay, for example in a servlet.
+Using access control rules in the __[urls]__ section of Shiro configuration file, is the easiest way to handle access to different resources of the web application. However, this can also be performed manullay, for example in a servlet.
 The following code snipet in a servlet checks whether on not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OAuth provider).
 
-```Java
+```
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.subject.Subject;
 import org.openiot.security.client.AccessControlUtil;
-
+...
 Subject subject = SecurityUtils.getSubject();
-    if (!subject.isAuthenticated())
-        AccessControlUtil.getInstance().redirectToLogin(req, resp);
+	if (!subject.isAuthenticated())
+		AccessControlUtil.getInstance().redirectToLogin(req, resp);
 ```
+
+### Checking for Permissions and Roles
+Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission using `org.openiot.security.client.AccessControlUtil` utiltiy:
+
+1. `hasPermission(String perm)`
+2. `hasRole(String role)`
+
+
+
+
 
 
 [SHIRO]: <http://shiro.apache.org/>
