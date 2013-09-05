@@ -1,57 +1,54 @@
-## Main
 * [[Home|https://github.com/OpenIotOrg/openiot/wiki]]
-* [[News]]
-* [[FAQ|Frequently-Asked-Questions]]
-
-## Learn
-* [[Documentation|Documentation]]
-* [[Supported Devices|Supported-Devices]]
+* [[Architecture|OpenIoT-Architecture]]
+* [[Scheduler|Global-Scheduler]]
+   * [[Use|Global-Scheduler-Use]]
+   * [[Develop|Global-Scheduler-Develop]]
+* [[Service Delivery & Utility Manager]]
+   * [[Use|SD&UM-Use]]
+   * [[Develop|SD&UM-Develop]]
+* [[Data Platform (LSM)]]
+   * Use
+        * [[Sensor Data|Sensor-Data-Use]]
+        * [[Functional Data|Functional-Data-Use]]
+   * Develop
+        * [[Sensor Data|Sensor-Data-Develop]]
+        * [[Functional Data|Functional-Data-Develop]]
+* [[X-GSN]]
+   * [[Use|X-GSN-Use]]
+   * [[Develop|X-GSN-Develop]]
+* [[Security]]
+   * Use
+        * [[Server]]
+        * [[Client]]
+   * Develop
+* [[User Interfaces]]
+   * [[Request Definition]]
+       * [[Use|Request-Definition-Use]]
+       * [[Develop|Request-Definition-Develop]]
+   * [[Request-Presentation]]
+      * [[Use|Request-Presentation-Use]]
+	  * [[Develop|Request-Presentation-Develop]]
+   * [[Management, Monitoring & Editors]]
+      * [[Advanced Service Definition Editor]]
+	     * [[Use|Advanced-Service-Definition-Editor-Use]]
+		 * [[Develop|Advanced-Service-Definition-Editor-Develop]]
+      * [[Virtual Sensor RDF Schema Editor]]
+         * Use
+         * Develop
+      * [[Services Monitoring]]
+         * Use
+         * Develop
+      * [[Application Monitoring]]
+         * Use
+         * Develop
+      * [[Virtual Sensor Configuration & Monitoring]]
+         * Use
+         * Develop
+      * [[Billing]]
+         * Use
+         * Develop
+* Standalone Platform Testing tools
+   * X-GSN Sensor Simulators
 * [[Deliverables]]
-* [[References]]
-
-
-## Users
-* [[User Instructions|User-Instructions]]
-* [[Downloads]]
+* [[Glossary]]
 * [[Demos]]
-* [[Why OpenIoT]]
-* [[Licences]]
-
-
-
-## Developers
-* [[Developer Instructions]]
-* [[Source-Git|https://github.com/OpenIotOrg/openiot]]
-* [[Coding Guidelines]]
-* [[Roadmap]]
-* [[Summer of Code]]
-* [[Best Practices]]
-
-
-## Community
-* [[Mailing Lists]]
-* [[Contributors]]
-* [[FP7 OpenIoT Project|http://openiot.eu/]]
-* [[GitHub|https://github.com/OpenIotOrg/openiot]]
-* [[OpenIoT@ohloh|https://www.ohloh.net/p/OpenIoT]]
-* [[Community Rules]]
-* [[OpenIoT Users]]
-* [[Stats]]
-
-## Other
-* [[Logos]]
-* [[Posters]]
-* [[Photo Album]]
-* [[Videos]]
-* [[Useful Links]]
-
-
--------------------------------------------------
-
--------------------------------------------------
-<div id="clustrmaps-widget"></div><script type="text/javascript">var _clustrmaps = {'url' : 'https://github.com/OpenIotOrg/openiot/wiki', 'user' : 1099284, 'server' : '2', 'id' : 'clustrmaps-widget', 'version' : 1, 'date' : '2013-08-26', 'lang' : 'en', 'corners' : 'square' };(function (){ var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = 'http://www2.clustrmaps.com/counter/map.js'; var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);})();</script><noscript><a href="http://www2.clustrmaps.com/user/06410c614"><img src="http://www2.clustrmaps.com/stats/maps-no_clusters/https---github.com-OpenIotOrg-openiot-wiki-thumb.jpg" alt="Locations of visitors to this page" /></a></noscript>
-</a>
-
-
-
-
