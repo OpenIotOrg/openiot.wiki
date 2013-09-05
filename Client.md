@@ -95,8 +95,8 @@ The line `shiro.loginUrl = /login.jsp` is commented since have configured Shiro 
 In the __[urls]__ section, we can define security rules using URL patterns. In the sample configuration file `/account/** = casOauthRoles[ROLE_USER]` indicates that for accessing all URLS under `/account/` the user must have _ROLE_USER_ which requires that the user be authenticated. `/** = anon` indicates that all other URLs can be accessed without the need for authentication. For more information on configuring Shiro please refere to its [official documents][SHIRO_DOCS].
 
 ### Manual Redirection
-Using access control rules in the __[urls]__ section of Shiro configuration file, is the easiest way to handle access to different resources of the web application. However, this can also be performed manullay, for example in a servlet.
-The following code snipet in a servlet checks whether on not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OAuth provider).
+Using access control rules in the __[urls]__ section of Shiro configuration file, is the easiest way to handle access to different resources of the web application. However, this can also be performed manually, for example in a servlet.
+The following code snippet in a servlet checks whether on not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OAuth provider).
 
 ```
 import org.apache.shiro.SecurityUtils;
@@ -109,7 +109,7 @@ Subject subject = SecurityUtils.getSubject();
 ```
 
 ### Checking for Permissions and Roles
-Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission using `org.openiot.security.client.AccessControlUtil` utiltiy:
+Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission using `org.openiot.security.client.AccessControlUtil` utility:
 
 1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
 2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
@@ -121,13 +121,14 @@ There are two main methods in `AuthorizationManager`:
 2. `hasRole(String role, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given role or not
 
 
-`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considers the caller. In other words, when B wants to check for authirazation information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
+`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considers the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
 
 
 ### Running the demo
-1. Download and instal the security-server and security-client modules from OpenIoT github repository.
-2. Download the security-webapp-demo module.
+1. Download and install the [security-server][security-server] and [security-client][security-client] modules from OpenIoT github repository.
+2. Download the [security-webapp-demo][DEMO] module.
 3. Start JBoss and if the security-server is not deployed yet, deploy it by using maven command `mvn jboss-as:deploy` in the root folder of security-server module.
+4. If the security-client module is not installed yet, install it by issuing `mvn install` in its root folder.
 4. In the root folder of the demo use `mvn exec:java` to run the web server that contains the demo webapp.
 5. Go to [[http://localhost:9080]] to see the demo. If you see a security warning by the browser, ignore it and make the browser proceed.
 
@@ -139,3 +140,5 @@ There are two main methods in `AuthorizationManager`:
 [pac4j]: <https://github.com/leleuj/pac4j>
 [DEMO]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-webapp-demo>
 [SHIRO_DOCS]: <http://shiro.apache.org/web.html>
+[security-server]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-server>
+[security-client]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-client>
