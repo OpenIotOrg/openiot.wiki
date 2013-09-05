@@ -124,7 +124,12 @@ There are two main methods in `AuthorizationManager`:
 `OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considers the caller. In other words, when B wants to check for authirazation information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
 
 
-
+### Running the demo
+1. Download and instal the security-server and security-client modules from OpenIoT github repository.
+2. Download the security-webapp-demo module.
+3. Start JBoss and if the security-server is not deployed yet, deploy it by using maven command `mvn jboss-as:deploy` in the root folder of security-server module.
+4. In the root folder of the demo use `mvn exec:java` to run the web server that contains the demo webapp.
+5. Go to [[http://localhost:9080]] to see the demo. If you see a security warning by the browser, ignore it and make the browser proceed.
 
 
 
