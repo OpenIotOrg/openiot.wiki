@@ -111,8 +111,18 @@ Subject subject = SecurityUtils.getSubject();
 ### Checking for Permissions and Roles
 Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission using `org.openiot.security.client.AccessControlUtil` utiltiy:
 
-1. `hasPermission(String perm)`
-2. `hasRole(String role)`
+1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
+2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
+3. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class can be used to obtain more complex authorization information.
+
+There are two main methods in `AuthorizationManager`:
+
+1. `hasPermission(String permStr, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given permission or not
+2. `hasRole(String role, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given role or not
+
+
+`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considers the caller. In other words, when B wants to check for authirazation information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
+
 
 
 
