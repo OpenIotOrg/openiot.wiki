@@ -57,7 +57,7 @@ To **integrate and deploy** the Scheduler in Eclipse one should follow the steps
 1. Choose the scheduler.core and click the Finish button.
 1. Right click on the `scheduler.core` project and choose `Run As>Maven Build…` 
 1. Insert the following to:
-  * Goals: “clean package `jboss-as:deploy`
+  * Goals: `clean package jboss-as:deploy`
   * Profiles: `arq-jbossas-remote`
   * Name: `scheduler.core package-deploy` (or your preferred name)
 
@@ -65,7 +65,7 @@ Click the Run button (the JBoss Server should be already running). The project w
 
 To **Undeploy** the scheduler from the running instance of the JBoss AS follow the steps below: 
 
-1. Right click on the “scheduler.core” project and choose “Run As>Maven Build…” 
+1. Right click on the “scheduler.core” project and choose `Run As>Maven Build…` 
 
 1. Insert the following to:
   * Goals: `jboss-as:undeploy`
