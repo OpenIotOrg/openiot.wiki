@@ -70,7 +70,6 @@ The Figure below illustrates the lifecycle of the IoT services within the OpenIo
 * getAvailableApps (userID: String): OSDSpec
 * getUser (userID: String): OpenIotUser
 
-
  The Table below Implemented Scheduler API
 
 <table class=MsoNormalTable border=1 cellspacing=0 cellpadding=0 width=631
