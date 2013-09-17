@@ -18,8 +18,8 @@
    * [[Develop|X-GSN-Develop]]
 * [[Security]]
    * Use
-        * [[Server]]
-        * [[Client]]
+        * [[Server|Security-Use-Server]]
+        * [[Client|Security-Use-Client]]
    * Develop
 * [[User Interfaces]]
    * [[Request Definition]]
