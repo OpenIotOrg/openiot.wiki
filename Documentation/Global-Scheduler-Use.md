@@ -4,13 +4,13 @@ All you need to run this project is Java 7.0 (Java SDK 1.7) or later and JBoss E
 ## Deployment/Undeployment
 
 ### JBoss AS 6.0
-Deploy: To deploy the scheduler on JBoss AS 6.0, copy the “scheduler.core.war” to the server's “deploy” directory.
+Deploy: To deploy the scheduler on JBoss AS 6.0, copy the `scheduler.core.war` to the server's `deploy` directory.
 
-Undeploy: Remove the app war (scheduler.core.war) from the JBoss deploy directory while the server is running.
+Undeploy: Remove the app war `scheduler.core.war` from the JBoss deploy directory while the server is running.
 ### JBoss AS 7.0
-**Deploy**: To deploy the scheduler on JBoss AS 7.0, copy the “scheduler.core.war” to the server's “standalone/deployments” directory.
+**Deploy**: To deploy the scheduler on JBoss AS 7.0, copy the `scheduler.core.war` to the server's `standalone/deployments` directory.
 
-**Undeploy**: To undeploy the application, you need to remove the “.deployed” marker file that is generated upon successful deployment of the scheduler module.
+**Undeploy**: To undeploy the application, you need to remove the `.deployed` marker file that is generated upon successful deployment of the scheduler module.
 
 You can find more detailed directions on the ins and outs of deployment on JBoss AS7 [here](https://docs.jboss.org/author/display/AS7/Application+deployment).
 
