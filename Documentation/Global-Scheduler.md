@@ -17,8 +17,8 @@ It parses each service request and accordingly it interacts with the rest of the
 
 ## Supported Functionalities/Services
 A brief description of the OpenIoT (Global) Scheduler supported functionalities, are provided below:
-**Resource Discovery**: will discover virtual sensor availability based on the “availableSensors” entity.
 
+**Resource Discovery**: will discover virtual sensor availability based on the “availableSensors” entity.
 **Service User Management**: This service will enable the management of an OpenIoT service lifecycle based on the following Scheduler commands:
 * **Register**: which is responsible to:
  * identify all the required resources from the request and update the “sensorServiceRelation” entity at the cloud database,
@@ -28,8 +28,10 @@ A brief description of the OpenIoT (Global) Scheduler supported functionalities,
 * **Suspend**: which enables the user to suspend a registered service. The service status shall get updated (set “suspended” as true) at the “serviceStatus” entity in the cloud and as a consequence it will not be able to get served from the SD&UM nor will its resources get updated.
 * **Enable from Suspension**:  the service is defined as enabled (“enabled” is true) at the “serviceStatus” entity. The service will be able to get served from the SD&UM and its resources will get updated.
 * **Enable**: provides to the user the ability to enable an unregistered service.
-* **Update**: enables changes over a registered service. When a registered service gets updated, the Scheduler identifies all the required resources from the updated request and updates respectively the “SensorServiceRelation” entity. Moreover, an updated SPARQL script is formulated, based on the updated user request, and is stored, along with the updated user’s specific execution properties at the “ServiceDescription” entity. The service status shall also get updated accordingly at the “serviceStatus” entity 
+* **Update**: enables changes over a registered service. When a registered service gets updated, the Scheduler identifies all the required resources from the updated request and updates respectively the “SensorServiceRelation” entity. Moreover, an updated SPARQL script is formulated, based on the updated user request, and is stored, along with the updated user’s specific execution properties at the “ServiceDescription” entity. The service status shall also get updated accordingly at the “serviceStatus” entity
+
 **Registered Service Status**: enables the user to retrieve the status of a specific service by providing the ServiceID. The Registered Service Status shall check the “serviceStatus” entity and send all the available information back to the user.
+
 **Service Update Resources**:  In a predefined (i.e. administrator controlled) time interval this service/functionality shall 
 * check the enabled services from the “serviceDescription” entity and as a first step identify the ones that are using mobile sensors.
 * check if the mobile sensors fulfil the user’s request (e.g. in respect of a specific location). Note that: 
@@ -38,7 +40,9 @@ A brief description of the OpenIoT (Global) Scheduler supported functionalities,
   * new sensors are searched that possibly fulfils the user’s request (e.g. in respect of a specific location),
 * if a new sensor is found it gets recorded at the “SensorServiceRelation” entity
 * if there are no sensors that fulfil the specific request the unsatisfied field shall get updated with “true” at the “serviceStatus” entity.
+
 **Get Service**: is used to get the description of a registered service by accessing the “serviceDescription” entity.
+
 **Get the Available Services**: provides the ability to a user to collect a list of registered services related with a specific user from the “serviceDescription” entity by providing the UserID.
 **Get User**: is used by the OpenIoT platform’s access control mechanisms so as to retrieve a user’s information and restrictions for implementing data filtering and access rights mechanisms.
 
