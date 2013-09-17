@@ -19,6 +19,7 @@ It parses each service request and accordingly it interacts with the rest of the
 A brief description of the OpenIoT (Global) Scheduler supported functionalities, are provided below:
 
 **Resource Discovery**: will discover virtual sensor availability based on the “availableSensors” entity.
+
 **Service User Management**: This service will enable the management of an OpenIoT service lifecycle based on the following Scheduler commands:
 * **Register**: which is responsible to:
  * identify all the required resources from the request and update the “sensorServiceRelation” entity at the cloud database,
