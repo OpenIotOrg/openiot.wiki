@@ -44,6 +44,7 @@ A brief description of the OpenIoT (Global) Scheduler supported functionalities,
 **Get Service**: is used to get the description of a registered service by accessing the “serviceDescription” entity.
 
 **Get the Available Services**: provides the ability to a user to collect a list of registered services related with a specific user from the “serviceDescription” entity by providing the UserID.
+
 **Get User**: is used by the OpenIoT platform’s access control mechanisms so as to retrieve a user’s information and restrictions for implementing data filtering and access rights mechanisms.
 
 Note that for the user to be able to invoke the “Resource Discovery”, “Service User Management”, “Registered Service Status”, “Service Update Resources”, “Get Service”, “Get User” and “Get the Available Services” services, the user must first get logged-in to the system by authenticating with his/her ID. Moreover, the results provided to the user are prior filtered based on his/her account restrictions and the resources that are accessible based on his/her profile. The “user” and the “accessControl” entities, which are illustrated in following sections, provide the account restrictions data. 
