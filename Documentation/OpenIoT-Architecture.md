@@ -1,4 +1,8 @@
-OpenIoT Architecture is comprised by seven main elements. Figure 1 below illustrates these elements which are listed below:
+OpenIoT Architecture is comprised by seven main elements. Figure below illustrates these elements which are listed below:
+
+
+![OpenIoT Architecture](images/ArchitectureHighLevelWithoutSteps191112.jpg)
+
 
 * The **Sensor Middleware** (Extended Global Sensor Network, X-GSN) collects filters and combines data streams from virtual sensors or physical devices. It acts as a hub between the OpenIoT platform and the physical world.  The Sensor Middleware is deployed on the basis of one or more distributed instances (nodes), which may belong to different administrative entities. The prototype implementation of the OpenIoT platform will use the GSN sensor middleware which will be extended and now called X-GSN (Extended GSN). 
 
