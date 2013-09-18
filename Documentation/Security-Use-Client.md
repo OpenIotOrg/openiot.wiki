@@ -123,6 +123,7 @@ There are two main methods in `AuthorizationManager`:
 
 `OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considers the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
 
+In order to learn more about how to use wildcard permissions please refer to Apache Shiro [documentation][Shiro-Permissions]. 
 
 ### Running the demo
 1. Download and install the [security-server][security-server] and [security-client][security-client] modules from OpenIoT github repository.
@@ -142,3 +143,4 @@ There are two main methods in `AuthorizationManager`:
 [SHIRO_DOCS]: <http://shiro.apache.org/web.html>
 [security-server]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-server>
 [security-client]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-client>
+[Shiro-Permissions]: <http://shiro.apache.org/permissions.html>
