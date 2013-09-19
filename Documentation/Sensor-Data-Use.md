@@ -14,5 +14,5 @@ LSM-LIGHT.client can be downloaded as Java JAR from the LSM Home page or OpenIoT
 2. Copy the lsm-light.server WAR file, lsm-light.server.war, to the TOMCAT_HOME/webapps directory.
 If you're deploying this WAR file to the Tomcat installation that you were developing in, then you will need to back up your development directory and remove it from the TOMCAT_HOME/webapps directory.
 3. Go to Tomcat Manager web page and refresh it.
-### LSM-LIGHT client side (LSM API) deployment
+### LSM-LIGHT client side deployment
 The LSM API is used by the Scheduler, SDUM and X-GSN. In order to communicate with your LSM server side, please attach the LSM API into your project’s library and follow the examples mentioned in Developer-Manual section (3.3.2.1) to insert and retrieve OpenIoT data from LSM server.  
