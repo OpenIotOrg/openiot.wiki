@@ -64,24 +64,24 @@ URL : http://127.0.0.1:8080/manager/ or http://localhost:8080/manager/
 ## Triple storage server connection property file
 In order to deploy LSM-LIGHT server side, please provide all initial parameters in the LSM server connection properties file (src/main/resource/ lsm_DBConnector_config.properties). The connection pool class will read all the configuration values from this file to connect to your triple storage server.  
 
-``
-Property Name	Description	Example value
+```
+Property Name	                                   Description	                       Example value
 
-connection.driver_class	Java JDBC class name	virtuoso.jdbc4.Driver
+connection.driver_class	                       Java JDBC class name	           virtuoso.jdbc4.Driver
 
-connection.url	Server host	jdbc:virtuoso://localhost:1111/
+connection.url	                                   Server host	             jdbc:virtuoso://localhost:1111/
 
-connection.username	Username connection	dba
+connection.username	                        Username connection	                    dba
 
-connection.password	Password connection	dba
+connection.password	                        Password connection	                    dba
 
-minConnection	Minimum number of connection	5
+minConnection	                           Minimum number of connection	                     5
 
-maxConnection	Maximum number of connection	10
+maxConnection	                           Maximum number of connection	                     10
 
 acquireRetryAttempts	After attempting to acquire a connection and failing, try to connect these many times before giving up.
-	5
-``
+	                                                                                      5
+```
 
 ## LSM Sensors Manipulation
 These examples below illustrate some functionalities of LSM api (lsm-light.client module). By following this, the users will know how to communicate with LSM server (lsm-light.server module) and publish their sensor data into it.
