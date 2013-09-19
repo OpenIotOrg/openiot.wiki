@@ -7,11 +7,9 @@
    * [[Use|SD&UM-Use]]
    * [[Develop|SD&UM-Develop]]
 * [[Data Platform (LSM)]]
-   * Use
-        * [[Sensor Data|Sensor-Data-Use]]
+   * [[Use|Sensor-Data-Use]]
         * [[Functional Data|Functional-Data-Use]]
-   * Develop
-        * [[Sensor Data|Sensor-Data-Develop]]
+   * [[Develop|Sensor-Data-Develop]]
         * [[Functional Data|Functional-Data-Develop]]
 * [[X-GSN]]
    * [[Use|X-GSN-Use]]
