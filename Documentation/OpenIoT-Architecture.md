@@ -17,3 +17,5 @@ OpenIoT Architecture is comprised by seven main elements. Figure below illustrat
 * The **Request Presentation** component, which is in charge of the visualization of the outputs of a service that is provided within the OpenIoT platform. This component selects mashups from an appropriate library in order to facilitate service presentation. It is expected that service integrators implementing/integrating solutions with the OpenIoT platform are likely to enhance or even override the functionality of this component on the basis of a GUI pertaining to their solution.
 
 * The **Configuration and Monitoring** component, which enables management and configuration of functionalities over the sensors and the (OpenIoT) services that are deployed within the OpenIoT platform. It is also supported by a GUI.
+
+The OpenIoT Architecture is an instantiation of the reference architecture of the European Research Cluster on the Internet of Things ([IERC](http://www.internet-of-things-research.eu/))
