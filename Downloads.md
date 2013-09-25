@@ -18,17 +18,12 @@
 |       |[core]()               |                         |       |.zip  |      |
 |       |                       |                         |       |      |      |
 |0.01   |User Interface         |                         |       |      |      |
-|       |[ide]()                |                         |       |.zip  |      |
+|       |[ideCore]()                |                         |       |.zip  |      |
 |       |[requestDefinition]()  |                         |       |.zip  |      |
 |       |[requestPresentation]()|                         |       |.zip  |      |
 |       |[sensorSchemaEditor]() |                         |       |.zip  |      |
 |       |                       |                         |       |      |      |
 |0.01   |Utils                  |                         |       |      |      |
 |       |[commons]()            |                         |       |.zip  |      |
-|       |                       |                         |       |      |      |
-|       |                       |                         |       |      |      |
-|       |                       |                         |       |      |      |
-|       |                       |                         |       |      |      |
-|       |                       |                         |       |      |      |
 |       |                       |                         |       |      |      |
 
