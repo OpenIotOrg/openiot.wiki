@@ -1,3 +1,5 @@
+OpenIoT project uses two Google groups as mailing lists. One for Developers and one for Users. You can register by following the links provided in the table below.  
+
 |List          |Description                                       | Link                                |
 |--------------|--------------------------------------------------|-------------------------------------|
 |openiot       |General mailing list                              |[openiot](https://groups.google.com/d/forum/openiot)|
