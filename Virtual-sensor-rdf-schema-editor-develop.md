@@ -39,7 +39,7 @@ Open a command line and navigate to the root directory of the RDF Sensor Schema 
 When you are finished testing, type this command to undeploy the archive: mvn jboss-as:undeploy
 
 ## Run in Eclipse
-Integrating and Starting JBoss server
+### Integrating and Starting JBoss server
 
 You can start JBoss Application Server and deploy the RDF Sensor Schema Editor from Eclipse using JBoss tools. Detailed instructions on how to integrate and start JBoss AS from Eclipse with JBoss Tools are available here.
 
