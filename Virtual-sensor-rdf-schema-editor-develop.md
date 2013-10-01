@@ -57,10 +57,10 @@ Right click on the RDFSensorSchemaEditor project and choose Run As>Maven Build�
 
 Insert the following to:
 
-_Goals: clean package jboss-as:deploy_
-_Profiles: arq-jbossas-remote_
-_Name: RDFSensorSchemaEditor package-deploy (or your preferred name)_
-_Click the Run button (the JBoss Server should be already running)._ 
+* _Goals: clean package jboss-as:deploy_
+* _Profiles: arq-jbossas-remote_
+* _Name: RDFSensorSchemaEditor package-deploy (or your preferred name)_
+* _Click the Run button (the JBoss Server should be already running)._ 
 
 The project will automatically build itself, get deployed and run at the JBoss AS running instance. From now on this configuration should be available at the Eclipse Run Configurations under Maven Build.
 
@@ -70,9 +70,9 @@ Right click on the “RDFSensorSchemaEditor” project and choose Run As>Maven B
 
 Insert the following to:
 
-_Goals: jboss-as:undeploy_
-_Profiles: arq-jbossas-remote_
-_Name: RDFSensorSchemaEditor undeploy (or your preferred name)_
-_Click the Run button (the JBoss Server should be already running). _
+* _Goals: jboss-as:undeploy_
+* _Profiles: arq-jbossas-remote_
+* _Name: RDFSensorSchemaEditor undeploy (or your preferred name)_
+* _Click the Run button (the JBoss Server should be already running). _
 
 The project will automatically be undeployed from the JBoss AS running instance. From now on this configuration should be available at the Eclipse Run Configurations under Maven Build.
