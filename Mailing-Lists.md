@@ -1,2 +1,5 @@
-[[http://angrybrownbutch.com/images/construction.gif|align=center| width=170px]]
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+
+|List          |Description                                       | Link                                |
+|--------------|--------------------------------------------------|-------------------------------------|
+|openiot       |General mailing list                              |[openiot](https://groups.google.com/d/forum/openiot)|
+|openiot-dev   |Developer's mailing list for technical discussions|[openiot-dev](https://groups.google.com/d/forum/openiot-dev)| 
