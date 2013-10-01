@@ -12,5 +12,5 @@ In case you don't have and don't want to create a Google account so as to regist
         `http://groups.google.com/openiot/mojolicious/boxsubscribe?email=your-email-address-here`
     * for `openiot-dev` mailing list:
         `http://groups.google.com/openiot-dev/mojolicious/boxsubscribe?email=your-email-address-here`
-
-1. Replace `your-email-address-here` with your actual email address. Press Enter. This will link you to the Group and you’ll see this Message: `Almost there! In order to confirm your request to join ....... Until then you can...` Then check your email. You should have received one from the Administrator. Just follow the instructions…
+1. Replace `your-email-address-here` with your actual email address. Press Enter. This will link you to the Group and you’ll see this Message: `Almost there! In order to confirm your request to join ....... Until then you can...` 
+1. Check your email. You should have received one from the Administrator. Just follow the instructions…
