@@ -111,8 +111,9 @@ Subject subject = SecurityUtils.getSubject();
 ### Checking for Permissions and Roles
 Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission using `org.openiot.security.client.AccessControlUtil` utility:
 
-1. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
-2. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class can be used to obtain more complex authorization information.
+1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
+2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
+3. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class can be used to obtain more complex authorization information.
 
 There are two main methods in `AuthorizationManager`:
 
