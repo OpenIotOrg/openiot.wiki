@@ -8,7 +8,7 @@ _JBoss AS 7.1.X_
 _Deploy_: To deploy the RDF Schema Editor on JBoss AS 7.X, copy the sensorschema.war to the server's standalone/deployments directory.
 _Undeploy_: To undeploy the application, you need to remove the .deployed marker file that is generated upon successful deployment of the RDF Schema Editor module.
 
-You can find more detailed directions on the ins and outs of deployment on JBoss AS7 [here](https://docs.jboss.org/author/display/AS7/Starting+JBoss+AS+from+Eclipse+with+JBoss+Tools).
+You can find more detailed directions on deploying application on JBoss AS7 [here](https://docs.jboss.org/author/display/AS7/Application+deployment).
 
 ## Running the software
 Please open the following link in your favourite web browser.
