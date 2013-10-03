@@ -1,6 +1,6 @@
 A list of papers/documents on the main theoretical underpinnings of OpenIoT and its implementation follows. Other important reference material can be found in the "Deliverables" section of this Wiki.
 
-**Scientific Papers Producted in the Scope of the [OpenIoT](openiot.eu) Project:**
+**Scientific Papers Producted in the Scope of the [OpenIoT](http://www.openiot.eu) Project:**
 * John Soldatos, Martin Serrano, Manfred Hauswirth: Convergence of Utility Computing with the Internet-of-Things. IMIS 2012: 874-879
 * Anh Lê Tuán, Hoan N. Mau Quoc, Martin Serrano, Manfred Hauswirth, John Soldatos, Thanasis G. Papaioannou, Karl Aberer: Global Sensor Modeling and Constrained Application Methods Enabling Cloud-Based Open Space Smart Services. UIC/ATC 2012: 196-203
 * Martin Serrano, Hoan Quoc Nguyen-Mau, Manfred Hauswirth, Wei Wang, Payam M. Barnaghi, Philippe Cousin: Open services for IoT cloud applications in the future internet. WOWMOM 2013: 1-6
