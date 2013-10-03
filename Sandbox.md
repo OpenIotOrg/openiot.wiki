@@ -7,7 +7,8 @@ Image pointing to link:
 [![Foo](images/openiotlogo_centre.jpg)](http://www.openiot.eu)
 
 Pointing to a link with size control:
-[<align="center"><img src="images/openiotlogo_centre.jpg" width="250">](images/openiotlogo_centre.jpg)
+
+[<img src="images/openiotlogo_centre.jpg" width="250">](images/openiotlogo_centre.jpg)
 
 Pointing to a link with size control centered:
 <p align="center">
