@@ -28,7 +28,7 @@
       * [[Advanced Service Definition Editor]]
 	     * [[Use|Advanced-Service-Definition-Editor-Use]]
 		 * [[Develop|Advanced-Service-Definition-Editor-Develop]]
-      * [[Virtual-Sensor-RDF-Schema-Editor]]
+      * [[Virtual Sensor RDF Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
          * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
          * [[Develop|Virtual-Sensor-RDF-Schema-Editor-Develop]]
       * [[Services Monitoring]]
