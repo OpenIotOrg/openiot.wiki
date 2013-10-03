@@ -1,2 +1,19 @@
-[[http://angrybrownbutch.com/images/construction.gif|align=center| width=170px]]
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+[[images/openiotlogo_centre.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_icon1.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_icon2.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_icon3.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_icon4.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_left.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_left_IDE.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_leftlarge.jpg|align=center| width=250px]]
+
+[[images/openiotlogo_right.jpg|align=center| width=250px]]
+
+
