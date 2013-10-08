@@ -194,11 +194,11 @@ Once the connection is established, the recordTime endpoint will appear on the s
  
 ### Group Node
 This node allows us to partition one or more sensor attributes into time period buckets. Each grouped value may then be connected to an aggregation node to calculate an aggregate for each generated bucket. To setup this node, drag & drop it into the workspace and then connect one or more sensor attributes to it.
-Each connected sensor attribute will generate a new output endpoint (with the grp_ prefix). This endpoint represents each aggregated bucket's contents and can be connected in turn to an aggregation node to apply an aggregation function to each bucket.
+Each connected sensor attribute will generate a new output endpoint (with the `grp_` prefix). This endpoint represents each aggregated bucket's contents and can be connected in turn to an aggregation node to apply an aggregation function to each bucket.
 
 To select the grouping options click the group node and press the grouping options button in the property pane. This will launch the grouping options dialog. The left list contains the available grouping fields while the right list contains the fields that will be used for grouping. Fields can be added and removed from the right list using the provided controls, while the actual group order can be changed by rearranging the group field order.
 
-Keep in mind that grouping order is important for getting back proper data (grouping by YEAR, MONTH, DAY is different thatn grouping by DAY, MONTH, YEAR). Once you have decided which fields should be used for grouping click the apply button. Depending on the group fields that you selected, one or more time-bucket output endpoints will appear on the group node. These endpoints can be connected to any sink node that accepts time-based inputs (currently only the line chart supports this kind of connections).
+Keep in mind that grouping order is important for getting back proper data (grouping by YEAR, MONTH, DAY is different than grouping by DAY, MONTH, YEAR). Once you have decided which fields should be used for grouping click the apply button. Depending on the group fields that you selected, one or more time-bucket output endpoints will appear on the group node. These endpoints can be connected to any sink node that accepts time-based inputs (currently only the line chart supports this kind of connections).
 
 <p align="center">
 [<align="center"><img src="Documentation/images/request-definition/20-selection-filter-node.png" width="500">](Documentation/images/request-definition/20-selection-filter-node.png)
@@ -221,7 +221,7 @@ obs_record_time OPERATOR absolute_date
 
 ### Compare relative date node
 This node allows us to filter the observation data relative to the query execution time. This filter will ensure that we select the observations that match the following condition:
-NOW() - obs_record_time OPERATOR value unit
+`NOW() - obs_record_time OPERATOR value unit`
  To set up this node connect it to a filtering node and then fill in the values for the node's properties. 
 * Operator: The operator to use for comparing the record time to the given absolute date `<, <=, =, >, >=`
 * Value: A number which will be combined with the unit to generate a comparison value.
@@ -233,8 +233,7 @@ The following example will select observations that have been recorded during th
 [<align="center"><img src="Documentation/images/request-definition/23-compare-abs-date.png" width="500">](Documentation/images/request-definition/23-compare-abs-date.png)
 
 ### Compare between absolute dates node
-This node allows us to select observation data between two absolute dates. This filter is useful when we need to query historical data between two dates. Observation selection is performed using the following condition:
-from_date <= obs_record_time <= to_date
+This node allows us to select observation data between two absolute dates. This filter is useful when we need to query historical data between two dates. Observation selection is performed using the following condition: `from_date <= obs_record_time <= to_date`
  
  To set up this node connect it to a filtering node and then fill in the values for the node's properties. 
 * From date: The earliest date to select observations from.
