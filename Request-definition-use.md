@@ -5,7 +5,7 @@ In order to use the request definition UI, a valid openIoT account is required. 
 After a successful login or registration, the user will be redirected to the mail application UI.
 
 <p align="center">
-[<align="center"><img src="Documentation/images/request-definition/00-login-or-register.png" width="500">](Documentation/images/request-definition/00-login-or-register.png) 
+[<align="center"><img src="Documentation/images/request-definition/00-login-or-register.png" width="300">](Documentation/images/request-definition/00-login-or-register.png) 
 
 2	UI overview
 
@@ -28,10 +28,10 @@ To convert a property field into a variable click the convert to variable button
 To revert this action, click again the convert to variable button next to the property field and uncheck the convert to variable checkbox
 
  <p align="center">
-[<align="center"><img src="Documentation/images/request-definition/03-variable-editor.png" width="500">](Documentation/images/request-definition/03-variable-editor.png)
+[<align="center"><img src="Documentation/images/request-definition/03-variable-editor.png" width="300">](Documentation/images/request-definition/03-variable-editor.png)
 
 <p align="center">
-[<align="center"><img src="Documentation/images/request-definition/04-variable-editor-2.png" width="500">](Documentation/images/request-definition/04-variable-editor-2.png)
+[<align="center"><img src="Documentation/images/request-definition/04-variable-editor-2.png" width="250">](Documentation/images/request-definition/04-variable-editor-2.png)
  
 
 2.3	The design view
@@ -49,7 +49,7 @@ The console pane allows users to read and edit the application's description, id
  
 
 <p align="center">
-[<align="center"><img src="Documentation/images/request-definition/05-file-menu.png" width="500">](Documentation/images/request-definition/05-file-menu.png)
+[<align="center"><img src="Documentation/images/request-definition/05-file-menu.png" width="300">](Documentation/images/request-definition/05-file-menu.png)
 
 
 
@@ -78,7 +78,7 @@ This menu option allows the user to export the currently loaded set of applicati
 3.2	The current application menu
  
 <p align="center">
-[<align="center"><img src="Documentation/images/request-definition/08-app-menu.png" width="500">](Documentation/images/request-definition/08-app-menu.png)
+[<align="center"><img src="Documentation/images/request-definition/08-app-menu.png" width="300">](Documentation/images/request-definition/08-app-menu.png)
 
 3.2.1	Clear design
 This menu option allows the user to clear the currently opened application. Any unsaved changes will be lost.
@@ -199,7 +199,7 @@ Keep in mind that grouping order is important for getting back proper data (grou
 [<align="center"><img src="Documentation/images/request-definition/20-selection-filter-node.png" width="500">](Documentation/images/request-definition/20-selection-filter-node.png)
 
 <p align="center">
-[<align="center"><img src="Documentation/images/request-definition/21-group-node-dialog.png" width="500">](Documentation/images/request-definition/21-group-node-dialog.png)  
+[<align="center"><img src="Documentation/images/request-definition/21-group-node-dialog.png" width="400">](Documentation/images/request-definition/21-group-node-dialog.png)  
 
 9	Selection filter nodes
 These nodes are used to specify a time-based filter for selecting sensor observation data. They are designed to work in conjunction with a filtering node.
