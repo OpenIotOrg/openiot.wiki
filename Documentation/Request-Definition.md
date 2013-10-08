@@ -1,5 +1,3 @@
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=200px]]
-
 The request definition module is a web application that allows end-users to visually model their OpenIoT-based services using a node-based WYSIWYG (What-You-See-Is-What-You-Get) UI (User Interface). Modelled service graphs are grouped into “applications” (OAMOs). These applications are able to group a collection of different services (OSMOs) which comprises/describes a real life application (i.e. weather reports). This enables end-users to manage (describe/register/edit/update) different (unrelated) applications from a single point. 
 All modelled services are stored by the OpenIoT Scheduler and are automatically loaded when a user accesses the web application.
 
