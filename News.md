@@ -1,26 +1,7 @@
-[[http://angrybrownbutch.com/images/construction.gif|align=center| width=170px]]
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+## OpenIoT will be demonstrating Use Cases and Open Source Tools at ICT 2013.
+
+OpenIoT has been selected from the more than 270 proposals for an exhibition stand at the ICT2013 in Vilnius on 6-8 November 2013 alike OpenIoT has been invited to coordinate a Networking Get Together Booth. http://ec.europa.eu/digital-agenda/ict-2013. The booth will be conveniently located in the networking area of the conference. It will be available to you to contact OpenIoT staff members for 90 minutes and will give you the opportunity to network in smaller and more open settings with OpenIoT technical and non-technical staff members. 
+
+***
 
 
-
-
-<script type="text/javascript" src="http://www.ohloh.net/p/632998/widgets/project_users.js?style=blue"></script>
-
-
-<script type="text/javascript" src="http://www.ohloh.net/p/632998/widgets/project_partner_badge.js"></script>
-
-
-
-<script type="text/javascript" src="http://www.ohloh.net/p/632998/widgets/project_languages.js"></script>
-
-
-
-<script type="text/javascript" src="http://www.ohloh.net/p/632998/widgets/project_factoids_stats.js"></script>
-
-<wiki:gadget url="http://www.ohloh.net/p/632998/widgets/project_factoids_stats.xml" height="270" border="1"/>
-
-
-<script type="text/javascript" src="http://www.ohloh.net/p/632998/widgets/project_cocomo.js"></script>
-
-
-<script type="text/javascript" src="http://www.ohloh.net/p/632998/widgets/project_basic_stats.js"></script>
