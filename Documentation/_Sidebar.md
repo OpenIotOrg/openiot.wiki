@@ -1,3 +1,4 @@
+* [[Documentation|Documentation]]
 * [[Home|https://github.com/OpenIotOrg/openiot/wiki]]
 * [[Architecture|OpenIoT-Architecture]]
 * [[Scheduler|Global-Scheduler]]
