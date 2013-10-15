@@ -1,3 +1,8 @@
+
+* [[Use|SD&UM-Use]]
+* [[Develop|SD&UM-Develop]]
+
+
 The Service Delivery & Utility Manager (see Figure Below) has (as its name indicates) a dual functionality. On the one hand (as a service manager), it is the module enabling data retrieval from the selected sensors comprising the OpenIoT service. On the other hand, the utility manager maintains and retrieves information structures regarding service usage and supports metering, charging and resource management processes. So the role of the SD&UM is to provide means for:
 * Executing and delivering the requested services,
 * Accessing and processing data streams from the cloud,
