@@ -1,5 +1,9 @@
 Global Scheduler (see Figure below) formulates the request based on the user inputs (request definition). 
 
+* [[Use|Global-Scheduler-Use]]
+* [[Develop|Global-Scheduler-Develop]]
+
+
 ![OpenIoT Architecture](Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg)
 
 
