@@ -44,5 +44,5 @@
 * Standalone Platform Testing tools
    * X-GSN Sensor Simulators
 * [[Deliverables]]
-* [[Glossary]]
+* [[Glossary and Terminology]]
 * [[Demos]]

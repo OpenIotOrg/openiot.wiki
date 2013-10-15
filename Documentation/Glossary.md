@@ -1,5 +1,4 @@
-GLOSSARY AND TERMINOLOGY
-
+## GLOSSARY
 
 |Term	| Meaning|
 |-------| ----------------------|
