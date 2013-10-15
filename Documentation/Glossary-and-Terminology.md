@@ -22,3 +22,8 @@
 | Global Sensor Networks (GSN) |	An open source sensor middleware platform enabling the development and deployment of sensor services with almost zero-programming effort. |
 | Data Stream	| A stream of digital information stemming from a physical or virtual sensor. |
 | Linked Sensor Data |	A set of Semantic Web technologies for exposing, sharing, and connecting sensor data, information, and knowledge. | 
+
+## TERMS AND ACRONYMS
+
+[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=200px]]
+
