@@ -11,3 +11,4 @@
 1. How can I contribute to OpenIoT?
 1. Why OpenIoT?
 1. Which other open source projects is OpenIoT based on?
+1. I am using GSN, how can I migrate to OpenIoT?
