@@ -599,7 +599,7 @@ OpenIoT Sensor Model Object
 **OSMO Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/OSMO_Schema_Graph.jpg" width="800">](images/Objects/OSMO_Schema_Graph.jpg)
+[<align="center"><img src="Documentation/images/Objects/OSMO_Schema_Graph.jpg" width="800">](Documentation/images/Objects/OSMO_Schema_Graph.jpg)
 
 The schema of OSMO is included in [OSDSpec](https://github.com/OpenIotOrg/openiot/wiki/Global-Scheduler#osdspec)
 
