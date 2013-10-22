@@ -18,7 +18,7 @@ OpenIoT is developing a bluepring middleware infrastructure for implementing/int
 * Visualizing IoT data based on appropriate mashups (charts, graphs, maps etc.)
 * Optimizing resources within the OpenIoT middleware and cloud computing infrastructure.
 
-OpenIoT will combine and enhance results from leading edge middleware projects, such as the [Global Sensor Networks (GSN)](sourceforge.net/apps/trac/gsn) and the [Linked Sensor Middleware (LSM)](http://lsm.deri.ie) projects.
+OpenIoT will combine and enhance results from leading edge middleware projects, such as the [Global Sensor Networks (GSN)](http://sourceforge.net/apps/trac/gsn) and the [Linked Sensor Middleware (LSM)](http://code.google.com/p/deri-lsm/) projects.
 
 ----------------------------
 ----------------------------
