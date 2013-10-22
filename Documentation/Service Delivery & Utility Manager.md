@@ -61,11 +61,11 @@ Service Delivery & Utility Manager implemented API definition
 
 |Service Name|	Input|	Output |	Info|
 |-------|----------|----------|-----------|
-|pollForReport	|String serviceID	|SdumServiceResultSet |Invokes a previously defined Service having the specified applicationID. This call will produce only one Result Set.|
-|getService	|String serviceID	|OSMO	|Used to retrieve the description (OSMO) of an available service. Requires as input a Service ID.|
-|getApplication	|String applicationID	|OAMO	|Used to retrieve the description (OAMO) of an available Application. Requires as input an Application ID.|
-|getAvailableAppIDs	|String userID	|DescriptiveIDs	|Used to retrieve the available applications (a list of applicationID/ServiceName/ServiceDescription triplet) already registered by a specific user. Requires as input a User ID.|
-|getAvailableServiceIDs	|String serviceID	|DescriptiveIDs	|Used to retrieve the available services (a list of serviceID/ServiceName/ServiceDescription triplet) already registered by a specific user. Requires as input a Service ID.|
+|pollForReport	|String serviceID	|[SdumServiceResultSet](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-%26-Utility-Manager#sdumserviceresultset) |Invokes a previously defined Service having the specified applicationID. This call will produce only one Result Set.|
+|getService	|String serviceID	|[OSMO](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-%26-Utility-Manager#osmo)	|Used to retrieve the description (OSMO) of an available service. Requires as input a Service ID.|
+|getApplication	|String applicationID	|[OAMO](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-%26-Utility-Manager#osdspec)	|Used to retrieve the description (OAMO) of an available Application. Requires as input an Application ID.|
+|getAvailableAppIDs	|String userID	|[DescriptiveIDs](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-%26-Utility-Manager#descriptiveids)	|Used to retrieve the available applications (a list of applicationID/ServiceName/ServiceDescription triplet) already registered by a specific user. Requires as input a User ID.|
+|getAvailableServiceIDs	|String serviceID	|[DescriptiveIDs](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-%26-Utility-Manager#descriptiveids)|Used to retrieve the available services (a list of serviceID/ServiceName/ServiceDescription triplet) already registered by a specific user. Requires as input a Service ID.|
 |getUser	|String userID	|OpenIotUser	|Used to retrieve the user’s information for implementing access control mechanisms.|
 
 ### Objects
