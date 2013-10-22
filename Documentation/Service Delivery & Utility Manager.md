@@ -77,7 +77,7 @@ OpenIoT Service Description Specification
 **OSDSpec Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/OSDSpec_Schema_graph.jpg" width="800">](images/Objects/OSDSpec_Schema_graph.jpg)
+[<align="center"><img src="Documentation/images/Objects/OSDSpec_Schema_graph.jpg" width="800">](Documentation/images/Objects/OSDSpec_Schema_graph.jpg)
 
 **OSDSpec Schema**
 
@@ -234,7 +234,7 @@ OpenIoT Service Description Specification
 
 OpenIoT Sensor Model Object
 
-**SdumServiceResultSet Schema graph**
+**OSMO Schema graph**
 
 <p align="center">
 [<align="center"><img src="images/Objects/OSMO_Schema_Graph.jpg" width="800">](images/Objects/OSMO_Schema_Graph.jpg)
