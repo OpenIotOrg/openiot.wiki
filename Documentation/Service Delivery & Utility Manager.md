@@ -77,7 +77,7 @@ OpenIoT Service Description Specification
 **OSDSpec Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/OSDSpec_Schema_graph.jpg" width="250">](images/Objects/OSDSpec_Schema_graph.jpg)
+[<align="center"><img src="images/Objects/OSDSpec_Schema_graph.jpg" width="800">](images/Objects/OSDSpec_Schema_graph.jpg)
 
 **OSDSpec Schema**
 
@@ -237,9 +237,9 @@ OpenIoT Sensor Model Object
 **SdumServiceResultSet Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/OSMO_Schema_Graph.jpg" width="250">](images/Objects/OSMO_Schema_Graph.jpg)
+[<align="center"><img src="images/Objects/OSMO_Schema_Graph.jpg" width="800">](images/Objects/OSMO_Schema_Graph.jpg)
 
-The schema of OSMO is included in [OSDSpec]()
+The schema of OSMO is included in [OSDSpec](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-&-Utility-Manager#osdspec)
 
 
 #### SdumServiceResultSet 
@@ -249,7 +249,7 @@ Service Delivery & Utility Manager Result Set
 **SdumServiceResultSet Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/SdumServiceResultSet_Schema_graph.jpg" width="250">](images/Objects/SdumServiceResultSet_Schema_graph.jpg)
+[<align="center"><img src="Documentation/images/Objects/SdumServiceResultSet_Schema_graph.jpg" width="800">](Documentation/images/Objects/SdumServiceResultSet_Schema_graph.jpg)
 
 **SdumServiceResultSet Schema**
 ```
@@ -303,7 +303,7 @@ Service Delivery & Utility Manager Result Set
 **SensorTypes Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/SensorTypes_Schema_graph.jpg" width="250">](images/Objects/SensorTypes_Schema_graph.jpg)
+[<align="center"><img src="Documentation/images/Objects/SensorTypes_Schema_graph.jpg" width="800">](Documentation/images/Objects/SensorTypes_Schema_graph.jpg)
 
 **SensorTypes Schema**
 
@@ -369,7 +369,7 @@ Service Delivery & Utility Manager Result Set
 **DescriptiveIDs Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/DescriptiveIDs_Schema_graph.jpg" width="250">](images/Objects/DescriptiveIDs_Schema_graph.jpg)
+[<align="center"><img src="Documentation/images/Objects/DescriptiveIDs_Schema_graph.jpg" width="500">](Documentation/images/Objects/DescriptiveIDs_Schema_graph.jpg)
 
 **DescriptiveIDs Schema**
 
@@ -402,7 +402,3 @@ elementFormDefault="qualified">
 
 ```
 
-#### 
-
-<p align="center">
-[<align="center"><img src="images/Objects/OSDSpec_Schema_graph.jpg" width="250">](images/Objects/OSDSpec_Schema_graph.jpg)
