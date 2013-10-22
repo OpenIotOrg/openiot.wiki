@@ -430,156 +430,282 @@ Info
  </tr>
 </table>
 
+### Objects
+
+#### OSDSpec
+
+OpenIoT Service Description Specification
+
+**OSDSpec Schema graph**
+
+<p align="center">
+[<align="center"><img src="images/Objects/OSDSpec_Schema_graph.jpg" width="800">](images/Objects/OSDSpec_Schema_graph.jpg)
+
+**OSDSpec Schema**
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  elementFormDefault="qualified" targetNamespace="urn:openiot:osdspec:xsd:1"
+  xmlns:osd="urn:openiot:osdspec:xsd:1" xmlns:prt="http://www.w3.org/2007/SPARQL/protocol-types#">
+
+  <xs:import namespace="http://www.w3.org/2007/SPARQL/protocol-types#"
+    schemaLocation="sparql/protocol-types.xsd" />
+
+  <xs:element name="OSDSpec">
+    <xs:annotation>
+      <xs:documentation>OpenIoT Service Description Specification
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="osd:OAMO" />
+      </xs:sequence>
+      <xs:attribute name="userID" use="required" type="xs:anyURI" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="OAMO">
+    <xs:annotation>
+      <xs:documentation>OpenIoT Application Model Object
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" ref="osd:description" />
+        <xs:element minOccurs="0" maxOccurs="1" ref="osd:graphMeta" />
+        <xs:element maxOccurs="unbounded" ref="osd:OSMO" />
+      </xs:sequence>
+      <xs:attribute name="id" use="optional" type="xs:anyURI" />
+      <xs:attribute name="name" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="graphMeta" type="xs:string" />
+  <xs:element name="description" type="xs:string" />
+
+  <xs:element name="OSMO">
+    <xs:annotation>
+      <xs:documentation>OpenIoT Sensor Model Object</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" ref="osd:description" />
+        <xs:element ref="osd:queryControls" />
+        <xs:element ref="osd:requestPresentation" />
+        <xs:element ref="prt:query-request" />
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0"
+            ref="osd:dynamicAttrMaxValue" />
+        </xs:sequence>
+      </xs:sequence>
+      <xs:attribute name="id" use="optional" type="xs:anyURI" />
+      <xs:attribute name="name" type="xs:NCName" use="required" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="serviceID">
+    <xs:complexType>
+      <xs:sequence>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="serviceName">
+    <xs:complexType>
+      <xs:sequence>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="serviceDescription">
+    <xs:complexType>
+      <xs:sequence>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="queryControls">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="osd:QuerySchedule" />
+        <xs:element name="trigger" type="xs:anyURI"
+          minOccurs="0" />
+        <xs:element name="initialRecordTime" type="xs:dateTime"
+          minOccurs="0" />
+        <xs:element name="reportIfEmpty" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="QuerySchedule">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="second" type="xs:string" minOccurs="0" />
+        <xs:element name="minute" type="xs:string" minOccurs="0" />
+        <xs:element name="hour" type="xs:string" minOccurs="0" />
+        <xs:element name="dayOfMonth" type="xs:string"
+          minOccurs="0" />
+        <xs:element name="month" type="xs:string" minOccurs="0" />
+        <xs:element name="dayOfWeek" type="xs:string"
+          minOccurs="0" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="requestPresentation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="osd:widget" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="widget">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="osd:presentationAttr" />
+      </xs:sequence>
+      <xs:attribute name="widgetID" use="required" type="xs:anyURI" />
+    </xs:complexType>
+  </xs:element>
 
 
-    <?xml version="1.0" encoding="UTF-8"?>
+  <xs:element name="presentationAttr">
+    <xs:complexType>
+      <xs:attribute name="name" use="required" type="xs:string" />
+      <xs:attribute name="value" use="required" type="xs:string" />
+    </xs:complexType>
+  </xs:element>
 
-    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-      elementFormDefault="qualified" targetNamespace="urn:openiot:osdspec:xsd:1"
-      xmlns:osd="urn:openiot:osdspec:xsd:1" xmlns:prt="http://www.w3.org/2007/SPARQL/protocol-types#">
-    
-      <xs:import namespace="http://www.w3.org/2007/SPARQL/protocol-types#"
-        schemaLocation="sparql/protocol-types.xsd" />
-    
-      <xs:element name="OSDSpec">
-        <xs:annotation>
-          <xs:documentation>OpenIoT Service Description Specification
-          </xs:documentation>
-        </xs:annotation>
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element maxOccurs="unbounded" ref="osd:OAMO" />
-          </xs:sequence>
-          <xs:attribute name="userID" use="required" type="xs:anyURI" />
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="OAMO">
-        <xs:annotation>
-          <xs:documentation>OpenIoT Application Model Object
-          </xs:documentation>
-        </xs:annotation>
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element minOccurs="0" maxOccurs="1" ref="osd:description" />
-            <xs:element minOccurs="0" maxOccurs="1" ref="osd:graphMeta" />
-            <xs:element maxOccurs="unbounded" ref="osd:OSMO" />
-          </xs:sequence>
-          <xs:attribute name="id" use="optional" type="xs:anyURI" />
-          <xs:attribute name="name" type="xs:NCName" use="required" />
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="graphMeta" type="xs:string" />
-      <xs:element name="description" type="xs:string" />
-    
-      <xs:element name="OSMO">
-        <xs:annotation>
-          <xs:documentation>OpenIoT Sensor Model Object</xs:documentation>
-        </xs:annotation>
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element minOccurs="0" maxOccurs="1" ref="osd:description" />
-            <xs:element ref="osd:queryControls" />
-            <xs:element ref="osd:requestPresentation" />
-            <xs:element ref="prt:query-request" />
-            <xs:sequence>
-              <xs:element maxOccurs="unbounded" minOccurs="0"
-                ref="osd:dynamicAttrMaxValue" />
-            </xs:sequence>
-          </xs:sequence>
-          <xs:attribute name="id" use="optional" type="xs:anyURI" />
-          <xs:attribute name="name" type="xs:NCName" use="required" />
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="serviceID">
-        <xs:complexType>
-          <xs:sequence>
-          </xs:sequence>
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="serviceName">
-        <xs:complexType>
-          <xs:sequence>
-          </xs:sequence>
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="serviceDescription">
-        <xs:complexType>
-          <xs:sequence>
-          </xs:sequence>
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="queryControls">
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element ref="osd:QuerySchedule" />
-            <xs:element name="trigger" type="xs:anyURI"
-              minOccurs="0" />
-            <xs:element name="initialRecordTime" type="xs:dateTime"
-              minOccurs="0" />
-            <xs:element name="reportIfEmpty" type="xs:boolean" />
-          </xs:sequence>
-        </xs:complexType>
-      </xs:element>
+  <xs:element name="dynamicAttrMaxValue">
+    <xs:annotation>
+      <xs:documentation>Maximum/Area of Interest for the defined dynamic
+        value
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attribute name="name" use="required" type="xs:string" />
+      <xs:attribute name="value" use="required" type="xs:string" />
+    </xs:complexType>
+</xs:element>
+</xs:schema>
+```
+##### OSMO
 
-      <xs:element name="QuerySchedule">
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element name="second" type="xs:string" minOccurs="0" />
-            <xs:element name="minute" type="xs:string" minOccurs="0" />
-            <xs:element name="hour" type="xs:string" minOccurs="0" />
-            <xs:element name="dayOfMonth" type="xs:string"
-              minOccurs="0" />
-            <xs:element name="month" type="xs:string" minOccurs="0" />
-            <xs:element name="dayOfWeek" type="xs:string"
-              minOccurs="0" />
-          </xs:sequence>
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="requestPresentation">
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element maxOccurs="unbounded" ref="osd:widget" />
-          </xs:sequence>
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="widget">
-        <xs:complexType>
-          <xs:sequence>
-            <xs:element maxOccurs="unbounded" ref="osd:presentationAttr" />
-          </xs:sequence>
-          <xs:attribute name="widgetID" use="required" type="xs:anyURI" />
-        </xs:complexType>
-      </xs:element>
-    
-    
-     <xs:element name="presentationAttr">
-        <xs:complexType>
-          <xs:attribute name="name" use="required" type="xs:string" />
-          <xs:attribute name="value" use="required" type="xs:string" />
-        </xs:complexType>
-      </xs:element>
-    
-      <xs:element name="dynamicAttrMaxValue">
-        <xs:annotation>
-          <xs:documentation>Maximum/Area of Interest for the defined dynamic
-            value
-          </xs:documentation>
-        </xs:annotation>
-        <xs:complexType>
-          <xs:attribute name="name" use="required" type="xs:string" />
-          <xs:attribute name="value" use="required" type="xs:string" />
-        </xs:complexType>
-    </xs:element>
-    </xs:schema>
+OpenIoT Sensor Model Object
+
+**SdumServiceResultSet Schema graph**
+
+<p align="center">
+[<align="center"><img src="images/Objects/OSMO_Schema_Graph.jpg" width="800">](images/Objects/OSMO_Schema_Graph.jpg)
+
+The schema of OSMO is included in [OSDSpec](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-&-Utility-Manager#osdspec)
 
 
 
 
+#### SensorTypes
+
+**SensorTypes Schema graph**
+
+<p align="center">
+[<align="center"><img src="Documentation/images/Objects/SensorTypes_Schema_graph.jpg" width="800">](Documentation/images/Objects/SensorTypes_Schema_graph.jpg)
+
+**SensorTypes Schema**
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  elementFormDefault="qualified">
+
+  <xs:element name="SensorTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="SensorType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="SensorType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0"
+            ref="CoreMetaData" />
+        </xs:sequence>
+        <xs:sequence>
+          <xs:element maxOccurs="unbounded" minOccurs="0"
+            ref="MeasurementCapability" />
+        </xs:sequence>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:Name" />
+      <xs:attribute name="id" type="xs:anyURI" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="CoreMetaData" nillable="false">
+    <xs:complexType>
+      <xs:attribute name="name" type="xs:anyURI" />
+      <xs:attribute name="value" type="xs:string" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="MeasurementCapability" nillable="false">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="Unit" />
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:anyURI" use="optional" />
+      <xs:attribute fixed="" name="type" type="xs:string" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Unit">
+    <xs:complexType>
+      <xs:attribute name="name" type="xs:string" />
+      <xs:attribute name="type" type="xs:string" />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+```
+
+
+#### DescriptiveIDs 
+
+**DescriptiveIDs Schema graph**
+
+<p align="center">
+[<align="center"><img src="Documentation/images/Objects/DescriptiveIDs_Schema_graph.jpg" width="500">](Documentation/images/Objects/DescriptiveIDs_Schema_graph.jpg)
+
+**DescriptiveIDs Schema**
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+elementFormDefault="qualified">
+
+  <xs:element name="DescreptiveIDs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="DescriptiveID" maxOccurs="unbounded" />
+      </xs:sequence>
+    </xs:complexType>
+</xs:element>
+
+  <xs:element name="DescriptiveID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="description"
+          type="xs:string" />
+        <xs:element minOccurs="0" maxOccurs="1" name="name"
+          type="xs:NCName" />
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:anyURI" />
+    </xs:complexType>
+</xs:element>
+</xs:schema>
+
+```
