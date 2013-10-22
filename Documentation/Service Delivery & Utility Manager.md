@@ -237,7 +237,7 @@ OpenIoT Sensor Model Object
 **OSMO Schema graph**
 
 <p align="center">
-[<align="center"><img src="images/Objects/OSMO_Schema_Graph.jpg" width="800">](images/Objects/OSMO_Schema_Graph.jpg)
+[<align="center"><img src="Documentation/images/Objects/OSMO_Schema_Graph.jpg" width="800">](Documentation/images/Objects/OSMO_Schema_Graph.jpg)
 
 The schema of OSMO is included in [OSDSpec](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-&-Utility-Manager#osdspec)
 
@@ -297,71 +297,6 @@ Service Delivery & Utility Manager Result Set
 </xs:schema>
 ```
 
-
-#### SensorTypes
-
-**SensorTypes Schema graph**
-
-<p align="center">
-[<align="center"><img src="Documentation/images/Objects/SensorTypes_Schema_graph.jpg" width="800">](Documentation/images/Objects/SensorTypes_Schema_graph.jpg)
-
-**SensorTypes Schema**
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  elementFormDefault="qualified">
-
-  <xs:element name="SensorTypes">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element maxOccurs="unbounded" ref="SensorType" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="SensorType">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:sequence>
-          <xs:element maxOccurs="unbounded" minOccurs="0"
-            ref="CoreMetaData" />
-        </xs:sequence>
-        <xs:sequence>
-          <xs:element maxOccurs="unbounded" minOccurs="0"
-            ref="MeasurementCapability" />
-        </xs:sequence>
-      </xs:sequence>
-      <xs:attribute name="name" type="xs:Name" />
-      <xs:attribute name="id" type="xs:anyURI" />
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="CoreMetaData" nillable="false">
-    <xs:complexType>
-      <xs:attribute name="name" type="xs:anyURI" />
-      <xs:attribute name="value" type="xs:string" />
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="MeasurementCapability" nillable="false">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element maxOccurs="unbounded" minOccurs="1" ref="Unit" />
-      </xs:sequence>
-      <xs:attribute name="id" type="xs:anyURI" use="optional" />
-      <xs:attribute fixed="" name="type" type="xs:string" />
-    </xs:complexType>
-  </xs:element>
-
-  <xs:element name="Unit">
-    <xs:complexType>
-      <xs:attribute name="name" type="xs:string" />
-      <xs:attribute name="type" type="xs:string" />
-    </xs:complexType>
-  </xs:element>
-</xs:schema>
-```
 
 
 #### DescriptiveIDs 
