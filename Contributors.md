@@ -1,5 +1,38 @@
-[Contributors](https://www.ohloh.net/p/OpenIoT/contributors)
+[Contributors@Ohloh](https://www.ohloh.net/p/OpenIoT/contributors)
+
+[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=200px]]
+
+## Members
+
+|Name | Organization | GitHub ID | Role | Links |
+|-----|--------------|-----------|------|-------|
+|Nikos Kefalakis| [Athens Information Technology](http://www.ait.edu.gr/)|[nkef](https://github.com/nkef)||[email](nkef@ait.edu.gr), [LinkedIn](http://www.linkedin.com/in/kefnik), [AIT](http://www.ait.edu.gr/ait_web_site/Researcher/nkef/kefalakis.html)|
+|||[sarni](https://github.com/sarni)|||
+|||[lpdanh](https://github.com/lpdanh)|||
+|||[stavrosp](https://github.com/stavrosp)|||
+|||[aanag](https://github.com/aanag)|||
+|||[nmqhoan](https://github.com/nmqhoan)|||
+|||[premjayaraman](https://github.com/premjayaraman)|||
+|||[jsoldat](https://github.com/jsoldat)|||
+|||[keithsptr](https://github.com/keithsptr)|||
+|||[aleant](https://github.com/aleant)|||
+|||[cgeo7](https://github.com/cgeo7)|||
+|||[iammyr](https://github.com/iammyr)|||
+|||[kpripuzic](https://github.com/kpripuzic)|||
+|||[llefort](https://github.com/llefort)|||
+|||[mdii](https://github.com/mdii)|||
+|||[mmarjanovic](https://github.com/mmarjanovic)|||
 
 
-[[http://angrybrownbutch.com/images/construction.gif|align=center| width=170px]]
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+
+
+
+
+
+## Contributors
+
+
+
+## Organizations
+
+|Name |Info| Links|
