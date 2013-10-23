@@ -1,2 +1,9 @@
-[[http://angrybrownbutch.com/images/construction.gif|align=center| width=170px]]
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+
+
+OpenIoT project release its source code under the [LGPL V3.0](http://www.gnu.org/licenses/lgpl.html) license 
+
+<p align="left">
+[<img src="http://www.gnu.org/graphics/lgplv3-147x51.png" width="120">](http://www.gnu.org/graphics/lgplv3-147x51.png)
+
+
+
