@@ -29,7 +29,7 @@
 
 
 
-## Contributors
+## Third Party Contributors
 
 |Name | Organization | GitHub ID | Links |
 |-----|--------------|-----------|-------|
@@ -38,7 +38,7 @@
 |||||
 |||||
 
-## Organizations
+## Member Organizations
 
 |Name |Info| Links|
 |-----|----|------|
