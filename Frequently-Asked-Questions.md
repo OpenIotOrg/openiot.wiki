@@ -1,3 +1,6 @@
+
+[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=200px]]
+
 1. What is OpenIoT?
 1. Who is behind OpenIoT open source project?
 1. Who should download and use OpenIoT?
