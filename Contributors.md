@@ -6,8 +6,8 @@
 
 |Name | Organization | GitHub ID | Role | Links |
 |-----|--------------|-----------|------|-------|
-|Nikos Kefalakis| [Athens Information Technology](http://www.ait.edu.gr/)|[nkef](https://github.com/nkef)||[email](nkef@ait.edu.gr), [LinkedIn](http://www.linkedin.com/in/kefnik), [AIT](http://www.ait.edu.gr/ait_web_site/Researcher/nkef/kefalakis.html)|
-|||[sarni](https://github.com/sarni)|||
+|[Nikos Kefalakis](https://www.ohloh.net/p/OpenIoT/contributors/2718705708459135)| [Athens Information Technology](http://www.ait.edu.gr/)|[nkef](https://github.com/nkef)|Manager|[email](mailto:nkef@ait.edu.gr), [LinkedIn](http://www.linkedin.com/in/kefnik), [AIT](http://www.ait.edu.gr/ait_web_site/Researcher/nkef/kefalakis.html)|
+|Sofiane Sarni|EPFL|[sarni](https://github.com/sarni)|Manager||
 |||[lpdanh](https://github.com/lpdanh)|||
 |||[stavrosp](https://github.com/stavrosp)|||
 |||[aanag](https://github.com/aanag)|||
