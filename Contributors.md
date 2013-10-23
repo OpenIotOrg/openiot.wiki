@@ -31,8 +31,22 @@
 
 ## Contributors
 
-
+|Name | Organization | GitHub ID | Links |
+|-----|--------------|-----------|-------|
+|||||
+|||||
+|||||
+|||||
 
 ## Organizations
 
 |Name |Info| Links|
+|-----|----|------|
+|DERI|||
+|EPFL|||
+|IOSB|||
+|AIT|||
+|CSIRO|||
+|SENSAP|||
+|AL|||
+|FER|||
