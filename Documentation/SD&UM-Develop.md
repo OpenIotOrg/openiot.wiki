@@ -15,6 +15,7 @@ If you have not yet done so, you must Configure Maven before testing the schedul
 
 ### Start the JBoss
 Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile
+
 1. Open a command line and navigate to the root of the JBoss server directory.
 1. The following shows the command line to start the server with the web profile:
     * For Linux:   `JBOSS_HOME/bin/standalone.sh`
@@ -32,6 +33,8 @@ Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web P
 
 1. This will deploy target/scheduler.core.war to the running instance of the server.
 
+### Properties Set-Up/Configuration
+The SD&UM uses the global properties file. Directions on how to use and configure can be found [here](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#properties)
 
 ### Access the application 
 The application will be running at the following URL: http://localhost:8080/sdum.core/.
