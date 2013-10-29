@@ -41,7 +41,7 @@
       * [[Billing]]
          * Use
          * Develop
-* [[OpenIoT Commons|OpenIoT-Commons-File]]
+* [[OpenIoT Commons & Properties|Openiot-Commons-Library]]
 * Standalone Platform Testing tools
    * X-GSN Sensor Simulators
 * [[Deliverables]]
