@@ -14,6 +14,9 @@ Undeploy: Remove the app war `scheduler.core.war` from the JBoss deploy director
 
 You can find more detailed directions on the ins and outs of deployment on JBoss AS7 [here](https://docs.jboss.org/author/display/AS7/Application+deployment).
 
+## Properties Set-Up/Configuration
+The Scheduler uses the global properties file. Directions on how to use and configure can be found [here](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#properties) 
+
 ## Manual
 This module is expected to be used from the OpenIoT Request Definition user interface. Instructions on how to install and use this interface can be found in [Request-Definition](/OpenIotOrg/openiot/wiki/Request-Definition). In case you would like to use a third party application use the restful web services from the URLs listed below (the inputs and the outputs of these services are defined in API Specifications Table [here](/OpenIotOrg/openiot/wiki/Global-Scheduler#api-specifications)):
 * Welcome Message listing the available services:
