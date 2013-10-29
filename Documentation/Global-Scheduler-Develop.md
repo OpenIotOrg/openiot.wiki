@@ -16,6 +16,7 @@ If you have not yet done so, you must Configure Maven before testing the schedul
 
 ### Start the JBoss
 Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile
+
 1. Open a command line and navigate to the root of the JBoss server directory.
 1. The following shows the command line to start the server with the web profile:
    * For Linux:   `JBOSS_HOME/bin/standalone.sh`
