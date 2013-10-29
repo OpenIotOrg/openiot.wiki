@@ -78,7 +78,7 @@ _TODO:Add Description_
 
 ## Developer
 
-For using the central properties add the flowing to your code:
+The following example shows how to use the global properties file to your code:
  
 ```
 import org.openiot.commons.util.PropertyManagement;
@@ -119,7 +119,7 @@ public class TestProperties {
 	}
 }
 ```
-
+Moreover you have to add the new properties to the properties file mentioned above and edit the [PropertyManagement](https://github.com/OpenIotOrg/openiot/blob/master/utils/utils.commons/src/main/java/org/openiot/commons/util/PropertyManagement.java) class by adding the new properties constant names and getters and setters for the new properties.
 
 
 
