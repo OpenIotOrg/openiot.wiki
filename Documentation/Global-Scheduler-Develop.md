@@ -19,8 +19,8 @@ Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web P
 
 1. Open a command line and navigate to the root of the JBoss server directory.
 1. The following shows the command line to start the server with the web profile:
-   * For Linux:   `JBOSS_HOME/bin/standalone.sh`
-   * For Windows: `JBOSS_HOME\bin\standalone.bat`
+    * For Linux:   `JBOSS_HOME/bin/standalone.sh`
+    * For Windows: `JBOSS_HOME\bin\standalone.bat`
 
 ### Build and Deploy the Scheduler
 
