@@ -1,5 +1,5 @@
 ## System requirements
-All you need to build this project is Java 7.0 (Java SDK 1.7) or later, Maven 3.0 or later and LSM-Light client library installed to your local maven repository. The application this project produces is designed to be run on JBoss Enterprise Application Platform 6 or JBoss AS 7.1. 
+All you need to build this project is Java 7.0 (Java SDK 1.7) or later, [Maven 3.0](http://maven.apache.org/download.cgi#Installation) or later and LSM-Light client library installed to your local maven repository. The application this project produces is designed to be run on JBoss Enterprise Application Platform 6 or JBoss AS 7.1. 
 
 To install LSM-Light client library go to OpenIoT GitHub under [utils/lib/lsmApiLibraryMavenInstall](https://github.com/OpenIotOrg/openiot/tree/develop/utils/lib/lsmApiLibraryMavenInstall)  and download “lsmlibs.jar”. Go to the folder you downloaded the jar file thru the command line and execute the following maven command:
 
