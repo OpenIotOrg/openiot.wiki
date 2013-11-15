@@ -4,7 +4,8 @@ Global Scheduler (see Figure below) formulates the request based on the user inp
 * [[Develop|Global-Scheduler-Develop]]
 
 
-![OpenIoT Architecture](Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg)
+<p align="center">
+[<align="center"><img src="Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg" width="500">](Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg)
 
 
 It parses each service request and accordingly it interacts with the rest of the OpenIoT platform through the Cloud Database (DB). In particular, the Scheduler performs the following functions:
