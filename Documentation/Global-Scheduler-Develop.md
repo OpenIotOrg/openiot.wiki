@@ -1,5 +1,5 @@
 ## System requirements
-All you need to build this project is Java 7.0 (Java SDK 1.7) or later, Maven 3.0 or later and LSM-Light client library installed to your local maven repository. The application this project produces is designed to be run on JBoss Enterprise Application Platform 6 or JBoss AS 7.1. 
+All you need to build this project is Java 7.0 (Java SDK 1.7) or later, [Maven 3.0](http://maven.apache.org/download.cgi#Installation) or later and LSM-Light client library installed to your local maven repository. The application this project produces is designed to be run on JBoss Enterprise Application Platform 6 or JBoss AS 7.1. 
 
 To install LSM-Light client library go to OpenIoT GitHub under [utils/lib/lsmApiLibraryMavenInstall](https://github.com/OpenIotOrg/openiot/tree/develop/utils/lib/lsmApiLibraryMavenInstall)  and download “lsmlibs.jar”. Go to the folder you downloaded the jar file thru the command line and execute the following maven command:
 
@@ -16,6 +16,7 @@ If you have not yet done so, you must Configure Maven before testing the schedul
 
 ### Start the JBoss
 Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile
+
 1. Open a command line and navigate to the root of the JBoss server directory.
 1. The following shows the command line to start the server with the web profile:
     * For Linux:   `JBOSS_HOME/bin/standalone.sh`
@@ -33,6 +34,8 @@ Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web P
 
 1. This will deploy target/scheduler.core.war to the running instance of the server.
 
+### Properties Set-Up/Configuration
+The Scheduler uses the global properties file. Directions on how to use and configure can be found [here](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#properties)
 
 ### Access the application 
 The application will be running at the following URL: http://localhost:8080/scheduler.core/.

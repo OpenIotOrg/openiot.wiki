@@ -14,6 +14,10 @@ Undeploy: Remove the app war `sdum.core.war` from the JBoss deploy directory whi
 
 You can find more detailed directions on the ins and outs of deployment on JBoss AS7 [here](https://docs.jboss.org/author/display/AS7/Application+deployment).
 
+## Properties Set-Up/Configuration
+The SD&UM uses the global properties file. Directions on how to use and configure can be found [here](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#properties)
+
+
 ## Manual
 This module is expected to be used from the OpenIoT Request Presentation user interface. Instructions on how to install and use this interface can be found in [Request-Presentation](/OpenIotOrg/openiot/wiki/Request-Presentation). In case you would like to use a third party application use the restful web services from the URLs listed below (the inputs and the outputs of these services are defined in API Specifications Table [here](/OpenIotOrg/openiot/wiki/Service-Delivery-%26-Utility-Manager#supported-services)):
 * Welcome message listing the available services:

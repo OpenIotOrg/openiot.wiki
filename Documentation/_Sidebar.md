@@ -8,7 +8,7 @@
    * [[Use|SD&UM-Use]]
    * [[Develop|SD&UM-Develop]]
 * [[Data Platform (LSM)]]
-   * [[Use|Sensor-Data-Use]]        
+   * [[Use|Sensor-Data-Use]]
    * [[Develop|Sensor-Data-Develop]]        
 * [[X-GSN]]
    * [[Use|X-GSN-Use]]
@@ -24,7 +24,7 @@
        * [[Develop|Request-Definition-Develop]]
    * [[Request-Presentation]]
       * [[Use|Request-Presentation-Use]]
-	  * [[Develop|Request-Presentation-Develop]]
+      * [[Develop|Request-Presentation-Develop]]
    * [[Virtual Sensor RDF Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
       * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
       * [[Develop|Virtual-Sensor-RDF-Schema-Editor-Develop]]
@@ -41,7 +41,7 @@
       * [[Billing]]
          * Use
          * Develop
-* [[OpenIoT Commons|OpenIoT-Commons-File]]
+* [[OpenIoT Commons & Properties|Openiot-Commons-Library]]
 * Standalone Platform Testing tools
    * X-GSN Sensor Simulators
 * [[Deliverables]]

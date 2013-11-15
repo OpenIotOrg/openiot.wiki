@@ -76,6 +76,50 @@ _TODO:Add Description_
 
 _TODO:Add Description_
 
+## Developer
+
+The following example shows how to use the global properties file to your code:
+ 
+```
+import org.openiot.commons.util.PropertyManagement;
+
+public class TestProperties {
+
+	private PropertyManagement propertyManagement = null;
+
+	public TestProperties() {
+		propertyManagement = new PropertyManagement();
+	}
+
+	public void readFromProperties() {
+
+		// ============For Scheduler=========================
+
+		// reading proeprty LSM_META_GRAPH
+		System.out.println("lsmMetaGraph: " + propertyManagement.getSchedulerLsmMetaGraph());
+
+		// reading proeprty LSM_DATA_GRAPH
+		System.out.println("lsmDataGraph: " + propertyManagement.getSchedulerLsmDataGraph());
+
+		// reading proeprty LSM_FUNCTIONAL_GRAPH
+		System.out.println("lsmFunctionalGraph: " + propertyManagement.getSchedulerLsmFunctionalGraph());
+
+		// reading proeprty LSM_USER_NAME
+		System.out.println("lsmUserName: " + propertyManagement.getSchedulerLsmUserName());
+
+		// reading proeprty LSM_PASSWORD
+		System.out.println("lsmPassword: " + propertyManagement.getSchedulerLsmPassword());
+
+		// ============For SD&UM=============================
+		// reading proeprty LSM_FUNCTIONAL_GRAPH
+		System.out.println("lsmFunctionalGraph: " + propertyManagement.getSdumLsmFunctionalGraph());
+
+		// reading proeprty LSM_SPARQL_END_POINT
+		System.out.println("lsmSparqlEndPoint: " + propertyManagement.getSdumLsmSparqlEndPoint());
+	}
+}
+```
+Moreover you have to add the new properties to the properties file mentioned above and edit the [PropertyManagement](https://github.com/OpenIotOrg/openiot/blob/master/utils/utils.commons/src/main/java/org/openiot/commons/util/PropertyManagement.java) class by adding the new properties constant names and getters and setters for the new properties.
 
 
 
