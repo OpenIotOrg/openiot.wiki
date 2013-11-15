@@ -13,7 +13,8 @@ The Service Delivery & Utility Manager (see Figure Below) has (as its name indic
 * Managing and maintaining utility data records.
 * Implementing accounting and billing schemes based on the utility data records.
 
-![OpenIoT Architecture](Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg)
+<p align="center">
+[<align="center"><img src="Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg" width="500">](Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg)
 
 ## Supported Services 
 Service Delivery & Utility Manager supports the following functionalities: 
