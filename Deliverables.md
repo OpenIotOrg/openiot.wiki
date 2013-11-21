@@ -1,3 +1,6 @@
+FP7 OpenIoT Public Deliverables can be from the project's [web site](http://openiot.eu/?q=node/77). The full list of project's deliverables follows.
+
+***
 
 |Del. no.| 	Deliverable name|
 |-------|-------------------------|
@@ -42,5 +45,4 @@
 |D7.3b|	Business Models and Stakeholders Exploitation and Business Plans|
 |D7.3c|	Business Models and Stakeholders Exploitation and Business Plans|
 |D7.4|	Report on expertise building and integration into EU ICT R&D|
-
 
