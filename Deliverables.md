@@ -1,6 +1,4 @@
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=200px]]
-
-
+FP7 OpenIoT Public Deliverables can be from the project's [web site](http://openiot.eu/?q=node/77). The full list of project's deliverables follows.
 |Del. no.| 	Deliverable name|
 |-------|-------------------------|
 |D1.5|	Annual Public Management Reports|
