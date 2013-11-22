@@ -1,2 +1,8 @@
-[[http://angrybrownbutch.com/images/construction.gif|align=center| width=170px]]
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+* OpenIoT Project Web Site: [http://openiot.eu](http://openiot.eu)
+* Global Sensor Networks: [http://sourceforge.net/projects/gsn/](http://sourceforge.net/projects/gsn/)
+* Linked Sensor Middleware: [https://code.google.com/p/deri-lsm/](https://code.google.com/p/deri-lsm/)
+* AspireRFID: [http://wiki.aspire.ow2.org](http://wiki.aspire.ow2.org)
+* W3C SSN: [http://www.w3.org/2005/Incubator/ssn/](http://www.w3.org/2005/Incubator/ssn/)
+* Open Geospatial Consortium: [http://www.opengeospatial.org/](http://www.opengeospatial.org/)
+* European Research Cluster on the Internet-of-Things:[IERC Cluster http://www.internet-of-things-research.eu] (http://www.internet-of-things-research.eu/)
+* Internet-of-Things Europe: [http://www.internet-of-things.eu/](http://www.internet-of-things.eu/)

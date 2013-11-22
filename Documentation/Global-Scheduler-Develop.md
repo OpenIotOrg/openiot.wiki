@@ -8,9 +8,11 @@ To install LSM-Light client library go to OpenIoT GitHub under [utils/lib/lsmApi
 
 ## Download
 To download Scheduler’s source code use your favorite git client and retrieve the code from one of the following URLs:
-* HTTPS: https://github.com/OpenIotOrg/openiot.git
-* SSH: git@github.com:OpenIotOrg/openiot.git
- The scheduler is available under the `openiot/modules/scheduler/` folder.
+* HTTPS: `https://github.com/OpenIotOrg/openiot.git`
+* SSH: `git@github.com:OpenIotOrg/openiot.git`
+
+The scheduler is available under the `openiot/modules/scheduler/` folder.
+
 ## Deploy from the source code
 If you have not yet done so, you must Configure Maven before testing the scheduler deployment. After that: 
 

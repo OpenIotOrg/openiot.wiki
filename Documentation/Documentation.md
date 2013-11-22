@@ -1,3 +1,6 @@
+<p align="center">
+[<align="center"><img src="Documentation/images/ArchitectureHighLevelWithColorLayers011113.jpg" width="450">](Documentation/images/ArchitectureHighLevelWithColorLayers011113.jpg)
+
 * [[Architecture|OpenIoT-Architecture]]
 * [[Scheduler|Global-Scheduler]]
    * [[Use|Global-Scheduler-Use]]
@@ -47,5 +50,3 @@
 * [[Deliverables]]
 * [[Glossary]]
 * [[Demos]]
-
-![OpenIoT Architecture](Documentation/images/ArchitectureHighLevelWithoutSteps191112.jpg)

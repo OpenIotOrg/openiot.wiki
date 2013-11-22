@@ -1,2 +1,1 @@
-[[http://angrybrownbutch.com/images/construction.gif|align=center| width=170px]]
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+OpenIoT includes X-GSN and therefore supports all Virtual Sensors and Wrapper developed for the GSN middleware. A list is available as part of the [GSN Documentation](http://sourceforge.net/apps/trac/gsn/wiki/Documentation)
