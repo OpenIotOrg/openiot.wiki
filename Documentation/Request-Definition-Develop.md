@@ -39,6 +39,42 @@ The application will be running at the following URL: `http://servername:8080/ui
 * Open a command line and navigate to the root directory of the request definition Project.
 * When you are finished testing, type this command to undeploy the archive: `mvn jboss-as:undeploy`
 
+
+## Run in Eclipse
+
+### Integrating and Starting JBoss server
+
+You can start JBoss Application Server and deploy the Request Definition from Eclipse using JBoss tools. Detailed instructions on how to integrate and start JBoss AS from Eclipse with JBoss Tools are available [here](https://docs.jboss.org/author/display/AS7/Starting+JBoss+AS+from+Eclipse+with+JBoss+Tools) .
+
+### Integrating and deploying Request Definition
+
+To **integrate and deploy** the Request Definition in Eclipse one should follow the steps below:
+
+1. Import Existing maven project `File>Import>Maven>Existing Maven Projects`
+
+1. Click the “Browse” button and navigate to the ui.requestDefinition’s source code directory that has been previously downloaded.
+
+1. Choose the ui.requestDefinition and click the Finish button.
+1. Right click on the `ui.requestDefinition` project and choose `Run As>Maven Build…` 
+1. Insert the following to:
+  * Goals: `clean package jboss-as:deploy`
+  * Profiles: `arq-jbossas-remote`
+  * Name: `ui.requestDefinition package-deploy` (or your preferred name)
+
+Click the Run button (the JBoss Server should be already running). The project will automatically build itself, get deployed and run at the JBoss AS running instance. From now on this configuration should be available at the Eclipse Run Configurations under Maven Build.
+
+To **Undeploy** the ui.requestDefinition from the running instance of the JBoss AS follow the steps below: 
+
+1. Right click on the “ui.requestDefinition” project and choose `Run As>Maven Build…` 
+
+1. Insert the following to:
+  * Goals: `jboss-as:undeploy`
+  * Profiles: `arq-jbossas-remote`
+  * Name: `ui.requestDefinition undeploy` (or your preferred name)
+	
+Click the Run button (the JBoss Server should be already running). The project will automatically be undeployed from the JBoss AS running instance. From now on this configuration should be available at the Eclipse Run Configurations under Maven Build.
+
+
 ## Programming
 
 ### Defining new nodes
