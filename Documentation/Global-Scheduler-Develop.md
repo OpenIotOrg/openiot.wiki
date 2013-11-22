@@ -11,6 +11,7 @@ To download Scheduler’s source code use your favorite git client and retrieve 
 * HTTPS: https://github.com/OpenIotOrg/openiot.git
 * SSH: git@github.com:OpenIotOrg/openiot.git
  The scheduler is available under the `openiot/modules/scheduler/` folder.
+
 ## Deploy from the source code
 If you have not yet done so, you must Configure Maven before testing the scheduler deployment. After that: 
 
