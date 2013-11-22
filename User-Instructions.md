@@ -12,7 +12,6 @@
    * Use
         * [[Server|Security-Use-Server]]
         * [[Client|Security-Use-Client]]
-   * Develop
 * [[User Interfaces]]
    * [[Request Definition]]
        * [[Use|Request-Definition-Use]]
