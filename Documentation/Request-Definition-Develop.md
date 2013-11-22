@@ -1,3 +1,11 @@
+## Download
+To download Request Definition’s source code use your favourite git client and retrieve the code from one of the following URLs:
+
+* HTTPS: `https://github.com/OpenIotOrg/openiot.git`
+* SSH: `git@github.com:OpenIotOrg/openiot.git`
+
+The Request Definition is available under the `openiot/ui/ui.requestDefinition/` folder and the Request common files under `openiot/ui/ui.requestCommons/`.
+
 ## Deploy from source
 Start JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile:
 * Open a command line and navigate to the root of the JBoss server directory.
