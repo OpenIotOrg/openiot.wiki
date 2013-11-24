@@ -31,6 +31,7 @@ A list of papers/documents on the main theoretical underpinnings of OpenIoT and 
 ***
 **Papers from the IERC Cluster where OpenIoT participates:**:
 * [IERC-AC2-D1] Martin Bauer (IOT-A), Paul Chartier (CEN TC225),  Klauss Moessner (IOT.est), Nechifor, Cosmin-Septimiu (iCore), Claudio Pastrone (ebbits), Josiane Xavier Parreira (GAMBAS), Richard Rees (CEN TC225),  Domenico Rotondi (IoT@Work), Antonio Skarmeta (IoT6), Francesco Sottile (BUTLER), John Soldatos (OpenIoT), Harald Sundmaeker (SmartAgriFood), «Catalogue of IoT Naming, Addressing and Discovery Schemes in IERC Projects», electronically available at: http://www.theinternetofthings.eu, [Download](http://www.theinternetofthings.eu/sites/default/files/%5Buser-name%5D/IERC-AC2-D1-v1.7.pdf))
+* [IERC-AC2-PositionPaper-2013] Martin Bauer (IOT-A), Klauss Moessner (IOT.est), Claudio Pastrone (ebbits), Domenico Rotondi (IoT@Work), Antonio Skarmeta (IoT6), Francesco Sottile (BUTLER), John Soldatos (OpenIoT), Josiane Parreira (GAMBAS), Harald Sundmaeker (SmartAgriFood), et. al. «Position Paper on IoT Naming, Addressing, Discovery», October 2013 (work-in-progress, living document).
 
 ***
 
