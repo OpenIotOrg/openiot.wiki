@@ -36,3 +36,177 @@ Since OpenIoT will be offered as open source project it is important that its va
 
 * Logging.
    * [Logback](http://logback.qos.ch/)  : Logback is intended as a successor to the popular log4j project, picking up where log4j leaves off. Logback's architecture is sufficiently generic so as to apply under different circumstances. At present time, logback is divided into three modules, logback-core, logback-classic and logback-access.
+
+
+## OpenIoT Modules Library list
+Find below and indicative list of libraries used by the different OpenIoT modules. For an updated version of this list please check the dependencies section at each of the modules pom file
+
+### Scheduler
+The Scheduler libraries and containers are listed in the Table below.
+
+|Container/Library Name| Version|
+|----------------------|--------|
+|JBoss|7.1.x|
+|RESTEasy|2.3.6|
+|Apache Maven	|3.x.x|
+|Logback|	1.0.11|
+|JUnit	||
+|Jboss maven plugin|	7.3|
+|Sesame	|2.7.0|
+|Java	|1.6+|
+|(OpenIoT) utils.commons|	0.0.1|
+|org.eclipse.persistence.eclipselink|	2.5.0|
+|JavaMelody	|1.45.0|
+|com.hp.hpl.jena	|2.6.4|
+|lsm.api	|0.0.1|
+|org.openrdf.sesame	|2.7.0|
+
+
+### Service Delivery & Utility Manager 
+The SD&UM’s libraries and containers are listed in the Table below.
+
+
+|Container/Library Name| Version|
+|----------------------|--------|
+|JBoss|7.1.x|
+|RESTEasy|2.3.6|
+|Apache Maven	|3.x.x|
+|Logback|	1.0.11|
+|JUnit	||
+|Jboss maven plugin|	7.3|
+|Sesame	|2.7.0|
+|Java	|1.6+|
+|(OpenIoT) utils.commons|	0.0.1|
+|org.eclipse.persistence.eclipselink|	2.5.0|
+|JavaMelody	|1.45.0|
+|com.hp.hpl.jena	|2.6.4|
+|lsm.api	|0.0.1|
+|org.openrdf.sesame	|2.7.0|
+
+### X-GSN
+The X-GSN’s libraries and containers are listed in the Table below.
+
+
+|Container/Library Name| Version|
+|----------------------|--------|
+|Java	|1.6|
+|antlr |	2.7.7 |
+|webcam-capture-driver-jmf 	|0.3.9 |
+|json-simple 	|1.1 |
+|h2 |	1.1.116 |
+|xstream 	|1.3.1 |
+|jts |	1.8 |
+|commons-codec |	1.3 |
+|commons-dbcp |	1.4 |
+|commons-fileupload |	1.2 |
+|commons-io |	2.1 |
+|commons-lang |	2.2 |
+|commons-math |	1.2 |
+|httpunit |	1.6.2 |
+|joda-time 	|1.6 |
+|junit |	4.10 |
+|log4j |	1.2.15 |
+|mysql-connector-java 	|5.1.26 |
+|REngine 	|0.6-1 |
+|Rserve 	|0.6-1 |
+|opencsv 	|1.8 |
+|stringtemplate |	3.0 |
+|ant 	|1.7.0 |
+|axis2 |	1.4.1 |
+|commons-email |	1.2 |
+|org.apache.commons.collections |	3.2.1 |
+|httpclient 	|4.0.1 |
+|httpcore |	4.0.1 |
+|httpcore-nio 	|4.0.1 |
+|httpmime 	|4.0.1 |
+|mina-core 	|1.1.7 |
+|asterisk-java 	|0.3 |
+|groovy-all 	|1.7.1 |
+|easymock 	|2.5.1 |
+|easymockclassextension 	|2.2 |
+|jetty-all-server |	7.0.2.v20100331 |
+|jansi |	1.10 |
+|jfreechart 	|1.0.14 |
+|jibx-run 	|1.1.6 |
+|postgis-jdbc |	1.3.0 |
+|rxtx 	|2.1.7 |
+|rome 	|0.9 |
+|cos 	|05Nov2002 |
+|xercesImpl 	|2.8.1 |
+|lsm 	|j6_2013-06-28 |
+|net.tinyos |	1.x |
+|tinyos-java 	|2.1 |
+|jasperreports 	|3.0.0 |
+|layout 	|x |
+|Twitter 	|2.x |
+
+### LSM-Light
+The LSM-Light’s libraries and containers are listed in the Table below.
+
+|Container/Library Name| Version|
+|----------------------|--------|
+|Java|	1.7|
+|Ant|	|
+|Apache Commons	|1.8.2|
+|Virtuoso Jena Provider	|2.6.2|
+|com.hp.hpl.jena	|2.6.4|
+|JBoss	||
+|Log4j	|1.2.14|
+|Dom4j	|1.6.1|
+|Jaxen	|1.1 beta|
+|Saxon9he	||
+|Apache Tomcat|	7.0.32|
+|jUnit	|3.8.1|
+|JFreeChart	|1.0.6|
+|Httpclient	|4.0|
+|Bonecp	|0.7.1|
+|Virtjdbc	|4|
+|Json	|20090211|
+
+### User Interface
+
+#### Request Presentation
+
+The Request Presentation’s libraries and containers are listed in the Table below.
+
+|Container/Library Name| Version|
+|----------------------|--------|
+|Java	|1.6+|
+|Json	|20090211|
+|Primefaces	|3.5|
+|Primefaces-extensions|	0.6.3|
+|Primefaces-extensions (codemirror addon)|	0.6.3|
+|Apache commons-lang3	|3.0|
+|Jsf-api|	2.1.20|
+|El-api|	2.2|
+|Jaxb-api|	2.1|
+|Jaxb-impl	|2.1|
+|Resteasy-jaxrs	|2.3.1.GA|
+|Javamelody-core	|1.45.0|
+|(OpenIoT) utils.commons	|0.0.1|
+|(OpenIoT) utils.requestCommons	|0.0.1|
+
+#### Request Definition
+The Request Definition’s libraries and containers are listed in the Table below.
+
+
+|Container/Library Name| Version|
+|----------------------|--------|
+|Java	|1.6+|
+|Json	|20090211|
+|Primefaces	|3.5|
+|Primefaces-extensions	|0.6.3|
+|Apache commons-lang3	|3.0|
+|Apache commons-io	|1.3.2|
+|Jsf-api	|2.1.20|
+|El-api	|2.2|
+|Jaxb-api	|2.1|
+|Jaxb-impl	|2.1|
+|Resteasy-jaxrs	|2.3.1.GA|
+|Javamelody-core	|1.45.0|
+|JsPlumb	|1.4.0|
+|(OpenIoT) utils.commons	|0.0.1|
+|(OpenIoT) utils.requestCommons	|0.0.1|
+
+
+
