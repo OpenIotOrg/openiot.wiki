@@ -23,7 +23,7 @@
 * [[Developer Instructions]]
 * [[Source-Git|https://github.com/OpenIotOrg/openiot]]
 * [[Coding Guidelines]]
-* [[Containers, Tools & Libraries Used]]
+* [[Containers, Tools & Libs]]
 * [[Roadmap]]
 * [[Summer of Code]]
 * [[Best Practices]]
