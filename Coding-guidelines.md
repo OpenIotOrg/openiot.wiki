@@ -56,11 +56,11 @@ the TicTac project (http://code.tic.org/tac).
 licensed under the LGPL v2.1.
 
 III. License Summary
-- LGPL v2.1
+- LGPL v3.0
 ```
 
 #### LICENSE file
-A copy of the license file that should be provided with every OpenIoT library distribution Details are provided in the [chapter|https://github.com/OpenIotOrg/openiot/wiki/Coding-guidelines#license-disclaimers) below.
+A copy of the license file that should be provided with every OpenIoT library distribution Details are provided in the [[chapter|Coding-guidelines#license-disclaimers]] below.
 
 
 ### Beginning comments
