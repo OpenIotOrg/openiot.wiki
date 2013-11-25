@@ -20,6 +20,7 @@ A list of papers/documents on the main theoretical underpinnings of OpenIoT and 
 * Arkady Zaslavsky, Charith Perera, Dimitrios Georgakopoulos "Sensing-as-a-Service and Big Data", International Conference on Advances in Cloud Computing (ACC-2012)  July 26-28, 2012 Bangalore, India http://www.acc-2012.org/index.php, Sensing-as-a-Service and Big Data ACC-2012-13jun2012-az.pdf
 * B. Agir, T. G. Papaioannou, R. Narendula, K. Aberer and J.-P. Hubaux. User-side adaptive protection of location privacy in participatory sensing, in Geoinformatica, 2013.
 * T. Guo, T. G. Papaioannou and K. Aberer. Model-View Sensor Data Management in the Cloud. IEEE International Conference on Big Data 2013 (IEEE BigData 2013), Santa Clara, California, USA, October, 6-9,2013.
+* M. Riahi, T. G. Papaioannou, I. Trummer and K. Aberer. Utility-driven Data Acquisition in Participatory Sensing. 16th International Conference on Extending Database Technology (EDBT), Genoa, Italy, March 18-22, 2013.
 
 ***
 
