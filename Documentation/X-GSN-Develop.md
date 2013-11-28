@@ -9,9 +9,11 @@ https://github.com/OpenIotOrg/openiot.git
 
 X-GSN module can be found under `modules/x-gsn`
 
-3.4.2.1.3	Deploy from source code
-X-GSN relies on Maven or its deployment. If you have not yet done so, you must configure Maven before testing deployment.
-Once Maven is correctly deployed, you can generate the X-GSN jar file by calling the “package” phase, as follows:
+# Deploy from source code
+
+X-GSN relies on Maven for its deployment. If you have not yet done so, you must configure Maven before testing deployment.
+
+Once Maven is correctly configured, you can generate the X-GSN jar file and fetch necessary libraries by calling the “package” phase, as follows:
 
 ```
 mvn package
@@ -23,6 +25,15 @@ This phase automatically runs all the necessary phases for preparing X-GSN to be
 * Generating JAR file
 * Copying all dependencies from local Maven repository to target folder in order to be included in the class path for the execution of X-GSN.
 
+Once all JAR files are in place, you can run X-GSN with the following commands:
+
+```
+gsn-start	Starts the X-GSN server
+gsn-stop	Stops the X-GSN server
+lsm-register	Registers sensor metadata to LSM
+```
+
+The X-GSN web server will be running and listening on default port 22001. You can see it running by browsing the page at: http://localhost:22001
 
 # Writing new wrappers
 All standard wrappers are subclasses of gsn.wrapper.AbstractWrapper. Subclasses must implement the following four (4) methods:
