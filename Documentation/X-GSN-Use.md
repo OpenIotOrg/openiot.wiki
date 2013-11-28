@@ -9,6 +9,7 @@ gsn-start	Starts the X-GSN server
 gsn-stop	Stops the X-GSN server
 lsm-register	Registers sensor metadata to LSM
 ```
+The X-GSN web server will be running and listening on default port 22001. You can see it running by browsing the page at: http://localhost:22001
 
 # Semantic annotation of sensor data
 ## Configuring GSN for integration with LSM
