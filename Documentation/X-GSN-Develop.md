@@ -1,6 +1,27 @@
 # System requirements
 X-GSN requires Java JDK 1.6 to run and is not compatible with higher Java versions. If you are using Java 1.7 or higher, you have to explicitly compile X-GSN with 1.6 as the source and target versions. If you use the Maven build file, this will be done automatically through the compiler plugin.
+
 X-GSN relies on a number of other libraries but all are specified in the maven dependencies. In particular, it has an embedded web server based on Jetty.
+
+# Download
+Source code can be cloned using GIT from OpenIoT’s repository on GitHub at the following address:
+https://github.com/OpenIotOrg/openiot.git
+
+X-GSN module can be found under `modules/x-gsn`
+
+3.4.2.1.3	Deploy from source code
+X-GSN relies on Maven or its deployment. If you have not yet done so, you must configure Maven before testing deployment.
+Once Maven is correctly deployed, you can generate the X-GSN jar file by calling the “package” phase, as follows:
+
+```
+mvn package
+```
+
+This phase automatically runs all the necessary phases for preparing X-GSN to be executed including the following procedures:
+* Compile
+* Binding XML beans descriptions to Java through JiBX
+* Generating JAR file
+* Copying all dependencies from local Maven repository to target folder in order to be included in the class path for the execution of X-GSN.
 
 
 # Writing new wrappers
