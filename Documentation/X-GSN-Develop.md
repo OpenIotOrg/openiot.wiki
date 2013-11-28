@@ -40,6 +40,7 @@ X-GSN can be started with the gsn-start command (see previous paragraph). If you
 
 * class to run: org.openiot.gsn.Main
   * command line argument (control port number): 22232
+* classpath: make sure to include all the necessary JAR files (prepared by maven phases)
 * JVM arguments: 
   * -Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.Log4JLogger        
   * -Dorg.mortbay.log.LogFactory.noDiscovery=false
