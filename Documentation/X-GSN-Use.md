@@ -1,3 +1,13 @@
+# System requirements
+X-GSN requires Java JDK 1.6 to run. If you have a higher version of Java, there is no problem as the binary version of X-GSN is already compiled against the right version.
+
+# Running GSN
+X-GSN can be controlled from the command line with the commands provided hereafter:
+
+gsn-start	Starts the X-GSN server
+gsn-stop	Stops the X-GSN server
+lsm-register	Registers sensor metadata to LSM
+
 # Semantic annotation of sensor data
 ## Configuring GSN for integration with LSM
 In order to connect GSN with LSM, you need to edit the file **conf/lsm_config.properties**. There, you need to specify user credentials and LSM schema to use. See following sample:
