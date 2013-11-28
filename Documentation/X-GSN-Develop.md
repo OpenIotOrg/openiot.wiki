@@ -35,6 +35,15 @@ lsm-register	Registers sensor metadata to LSM
 
 The X-GSN web server will be running and listening on default port 22001. You can see it running by browsing the page at: http://localhost:22001
 
+# Running or debugging in Eclipse
+X-GSN can be started with the gsn-start command (see previous paragraph). If you want to run or debug it it within Eclipse, you have to specify the class to run, the classpath and set a few JVM arguments, as follows:
+
+* class to run: org.openiot.gsn.Main
+  * command line argument (control port number): 22232
+* JVM arguments: 
+  * -Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.Log4JLogger        
+  * -Dorg.mortbay.log.LogFactory.noDiscovery=false
+
 # Writing new wrappers
 All standard wrappers are subclasses of gsn.wrapper.AbstractWrapper. Subclasses must implement the following four (4) methods:
 
