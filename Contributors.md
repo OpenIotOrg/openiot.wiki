@@ -20,7 +20,7 @@
 |||[iammyr](https://github.com/iammyr)|||
 |||[kpripuzic](https://github.com/kpripuzic)|||
 |||[llefort](https://github.com/llefort)|||
-|[Mehdi Riahi](https://www.ohloh.net/p/OpenIoT/contributors/2718705708882069)|[EPFL](http://epfl.ch/)|[mdii](https://github.com/mdii)||[EPFL](http://people.epfl.ch/mehdi.riahi?lang=en)|
+|[Mehdi Riahi](https://www.ohloh.net/p/OpenIoT/contributors/2718705708882069)|[EPFL](http://epfl.ch/)|[mdii](https://github.com/mdii)|Contributor|[EPFL](http://people.epfl.ch/mehdi.riahi?lang=en)|
 |||[mmarjanovic](https://github.com/mmarjanovic)|||
 
 
@@ -43,7 +43,7 @@
 |Name |Info| Links|
 |-----|----|------|
 |DERI|||
-|EPFL|||
+|EPFL|École Polytechnique Fédérale de Lausanne|[EPFL](http://epfl.ch)|
 |IOSB|||
 |AIT|||
 |CSIRO|||
