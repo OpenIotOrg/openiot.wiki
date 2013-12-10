@@ -1,8 +1,8 @@
 ## System requirements
 LSM-LIGHT server requires Java JDK 1.7. In order to setup LSM-LIGHT modules, there are some several required components need to be installed on your local system.
 ## Virtuoso Server
-Virtuoso Universal Server is a middleware and database engine hybrid that combines the functionality of a traditional RDBMS, ORDBMS, virtual database, RDF, XML, free-text, web application server and file server functionality in a single system. For OpenIoT, we use the open source edition of Virtuoso Universal Server (it is also known as OpenLink Virtuoso).
-If you want to install a virtuoso server instance in your local server, please follow the instructions available at: http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/
+Virtuoso Universal Server is a middleware and database engine hybrid that combines the functionality of a traditional RDBMS, ORDBMS, virtual database, RDF, XML, free-text, web application server and file server functionality in a single system. For OpenIoT, we use the open source edition (VOS stable/version 7) of Virtuoso Universal Server (it is also known as OpenLink Virtuoso).
+If you want to install a virtuoso server instance in your local server, please follow the instructions available at: https://github.com/openlink/virtuoso-opensource/tree/stable/7
 
 ## Apache Tomcat server
 For the server side of LSM-LIGHT, we use Java Servlets, which are implemented on a Tomcat server. Please visit “http://tomcat.apache.org/” to download and install the latest Tomcat server version.
