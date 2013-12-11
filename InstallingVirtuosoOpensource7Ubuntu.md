@@ -1,5 +1,6 @@
 Notes on installing Virtuoso-Opensource7 on Ubuntu
 
+
     git clone git@github.com:openlink/virtuoso-opensource.git Virtuoso-Opensource
     cd Virtuoso-Opensource
     git checkout stable/7
@@ -9,13 +10,17 @@ Notes on installing Virtuoso-Opensource7 on Ubuntu
     make
     sudo checkinstall make install
 
-* Now virtuoso is installed.
+
+Now virtuoso is installed.
+Next is setting up a user and starting virtuoso:
 
     useradd virtuoso --home /usr/local/virtuoso-opensource
     chown -R virtuoso /usr/local/virtuoso-opensource
     cd /usr/local/virtuoso-opensource/var/lib/virtuoso/db
     sudo -H -u virtuoso ../../../../bin/virtuoso-t -f &
 
+Now Virtuoso should be running.
+Next is setting up virtuoso for use by LSM:
 * Go to `http://localhost:8890/conductor/`
 * Log in using dba / dba
 * Go to `System Admin -> User Accounts` and edit `SPARQL`
