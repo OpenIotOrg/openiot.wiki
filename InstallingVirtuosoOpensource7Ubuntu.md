@@ -23,9 +23,10 @@ Now Virtuoso should be running.
 Next is setting up virtuoso for use by LSM:
 * Go to `http://localhost:8890/conductor/`
 * Log in using dba / dba
-* Go to `System Admin -> User Accounts` and edit `SPARQL`
-* Add the role `SPARQL_UPDATE`
-
+* Go to `System Admin -> User Accounts` and edit user `dba`
+* Change the password (2x) and click `Save`
+* edit user `SPARQL`
+* Add the role `SPARQL_UPDATE` and click `Save`
 * Go to `Linked Data` and execute the query:
     CREATE GRAPH <http://lsm.deri.ie/OpenIoT/sensormeta#>
     CREATE GRAPH <http://lsm.deri.ie/OpenIoT/sensordata#>
