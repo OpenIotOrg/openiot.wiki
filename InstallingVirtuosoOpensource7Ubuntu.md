@@ -7,4 +7,21 @@ Notes on installing Virtuoso-Opensource7 on Ubuntu
     ./autogen.sh
     ./configure
     make
+    sudo checkinstall make install
+
+    useradd virtuoso --home /usr/local/virtuoso-opensource
+    chown -R virtuoso /usr/local/virtuoso-opensource
+    cd /usr/local/virtuoso-opensource/var/lib/virtuoso/db
+    sudo -H -u virtuoso ../../../../bin/virtuoso-t -f &
+
+Go to `http://localhost:8890/conductor/`
+Log in using dba / dba
+Go to `System Admin -> User Accounts` and edit `SPARQL`
+Add the role `SPARQL_UPDATE`
+
+Go to `Linked Data` and execute the query:
+    CREATE GRAPH <http://lsm.deri.ie/OpenIoT/sensormeta#>
+    CREATE GRAPH <http://lsm.deri.ie/OpenIoT/sensordata#>
+    CREATE GRAPH <http://lsm.deri.ie/OpenIoT/functionaldata#>
+
 
