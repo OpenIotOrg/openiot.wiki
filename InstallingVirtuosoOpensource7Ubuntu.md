@@ -1,6 +1,5 @@
 Notes on installing Virtuoso-Opensource7 on Ubuntu
 
-    `
     git clone git@github.com:openlink/virtuoso-opensource.git Virtuoso-Opensource
     cd Virtuoso-Opensource
     git checkout stable/7
@@ -8,5 +7,4 @@ Notes on installing Virtuoso-Opensource7 on Ubuntu
     ./autogen.sh
     ./configure
     make
-    `
 
