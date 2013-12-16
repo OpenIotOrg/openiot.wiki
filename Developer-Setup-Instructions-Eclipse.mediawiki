@@ -120,9 +120,9 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 '''Note: To solve a JAXB exception, in the pom files of the <nowiki>ui.re</nowiki>questDefinition and <nowiki>ui.re</nowiki>questPresentation insert the following lines somewhere in the &lt;dependencies&gt; section'''
         <!-- To Solve JAXB Dependency. Need Moxy persistence API which is not part of eclipse -->
         <dependency>
-        <groupId&gt;<nowiki>org.eclipse.pe</nowiki>rsistence&lt;/groupId>
-        <artifactId&gt;<nowiki>org.eclipse.persistence.mo</nowiki>xy&lt;/artifactId>
-        <version&gt;2.5.1&lt;/version>
+        <groupId><nowiki>org.eclipse.pe</nowiki>rsistence</groupId>
+        <artifactId><nowiki>org.eclipse.persistence.mo</nowiki>xy</artifactId>
+        <version>2.5.1</version>
         </dependency>
 
 =Running the openiot platform=
@@ -142,7 +142,7 @@ The following are the LSM configuration properties used
 
 <center>[[image:Picture 56|440x185px]]</center>
 
-<center>'''Figure 2. LSM Configuration properties'''</center>
+<center>'''Figure 1. LSM Configuration properties'''</center>
 
 ==Creating virtual sensor xml file==
 
@@ -160,13 +160,11 @@ For testing purposes, a CSV file was used as the source for test data to upload 
 
 <center>'''Figure 4. Virtual Sensor Description'''</center>
 
-'''Setting up new sensor in <nowiki>wrappers.pr</nowiki>operties'''
+Setting up new sensor in <nowiki>wrappers.pr</nowiki>operties
 
 [[image:Picture 59|604x465px]]
 
 <center>'''Figure 5. <nowiki>wapper.pr</nowiki>operties file'''</center>
-
-
 
 ==Registering new sensor with LSM – through xGSN==
 
@@ -175,8 +173,6 @@ The wiki provides documentation on how to register a sensor using the existing b
 [[image:Picture 60|595x56px]]
 
 <center>'''Figure 6. Sensor registration'''</center>
-
-
 
 The following command is executed against the file.
 
@@ -204,14 +200,11 @@ To run xGSN from command prompt (windows), please update the entire .bat file wi
 
 
 
-'''java –classpath “./target.*;./target/dependencies/*” -splash:lib<nowiki>/logo.pn</nowiki>g <nowiki>-Dorg.apache.commons.lo</nowiki>gging.Log=<nowiki>org.apache.commons.logging.im</nowiki>pl.Log4JLogger <nowiki>-Dorg.mortbay.log.LogFactory.no</nowiki>Discovery=false <nowiki>org.openiot.gs</nowiki>n.Main 22232'''
-
-
+    java –classpath “./target.*;./target/dependencies/*” -splash:lib<nowiki>/logo.pn</nowiki>g <nowiki>-Dorg.apache.commons.lo</nowiki>gging.Log=<nowiki>org.apache.commons.logging.im</nowiki>pl.Log4JLogger <nowiki>-Dorg.mortbay.log.LogFactory.no</nowiki>Discovery=false <nowiki>org.openiot.gs</nowiki>n.Main 22232
 
 The following command is executed to start xGSN
 
-'''''''''<nowiki>gsn-start.ba</nowiki>t'''
-
+    <nowiki>gsn-start.ba</nowiki>t'''
 
 
 ==Debugging / Running xGSN through development environment==
