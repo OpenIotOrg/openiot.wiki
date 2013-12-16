@@ -50,14 +50,9 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 ==Pre-requisites==
 # Install maven
 
-
-
-Download maven from [http://maven.apache.org/ http://maven.apache.org/]
-
+:# Download maven from [http://maven.apache.org/ http://maven.apache.org/]
 :# Set the path to the maven bin directory
 :# Ensure you can run the mvn –version command from terminal or command prompt
-
-
 
 # Install Eclipse Juno (or latest version). The following eclipse plugins needs to be installed to get a working environment without any errors. If you use a different version of eclipse, please update the following tools with corresponding version.
 
