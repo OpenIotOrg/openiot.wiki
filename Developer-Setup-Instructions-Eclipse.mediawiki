@@ -6,13 +6,10 @@
 * [https://subversion.deri.ie/openiot/ https://subversion.deri.ie/openiot/]
 ==Development Platform==
 
-Eclipse Integrated Development Environment (IDE) – Latest Version
-
-Java SDK 1.7+ - Latest Version
-
-JBOSS AS 7.1.1 (Please use only this version)
-
-Maven 3.1 (Or Latest)
+* Eclipse Integrated Development Environment (IDE) – Latest Version
+* Java SDK 1.7+ - Latest Version
+* JBOSS AS 7.1.1 (Please use only this version)
+* Maven 3.1 (Or Latest)
 
 ==Environmental Path==
 * The following variables needs to be set for successful running of maven, JBOSS and java
@@ -26,102 +23,68 @@ The following is a useful link on how to setup maven.
 
 [http://www.mkyong.com/maven/how-to-install-maven-in-windows/ http://www.mkyong.com/maven/how-to-install-maven-in-windows/]
 
-=ECLIPSE Install Guide=
+==ECLIPSE Install Guide==
 
 This document aims to provide a step-by-step instruction to deploy the OpenIoT components. This document will not focus on LSM installation. The current document is developed to use the LSM on deri’s server. The following iterations will include instructions on installing and configuring LSM.
 
-==Open Modules Required for Integration==
-:* Under UI Folder
-*:* <nowiki>ui.re</nowiki>questCommons
-*:* <nowiki>ui.re</nowiki>questDefinition
-*:* <nowiki>ui.re</nowiki>questPresentation
-*:* ide<nowiki>/ide.co</nowiki>re
-** Under modules
-*** Scheduler
-**** <nowiki>scheduler.co</nowiki>re
-**** <nowiki>scheduler.cl</nowiki>ient
-*** SDUM
-**** <nowiki>sdum.co</nowiki>re
-**** <nowiki>sdum.cl</nowiki>ient
-*** LSM Lite (If this gives error, don’t worry. For now ignore LSM as we will use DERI’s LSM server. I will update the document when I successfuly install and configure LSM locally).
-*** x-gsn
-** Under utils
-*** <nowiki>Utils.com</nowiki>mons
-==Pre-requisites==
+===OpenIoT Modules Required for Integration===
+* Under UI Folder
+** <nowiki>ui.re</nowiki>questCommons
+** <nowiki>ui.re</nowiki>questDefinition
+** <nowiki>ui.re</nowiki>questPresentation
+** ide<nowiki>/ide.co</nowiki>re
+* Under modules
+** Scheduler
+*** <nowiki>scheduler.co</nowiki>re
+*** <nowiki>scheduler.cl</nowiki>ient
+** SDUM
+*** <nowiki>sdum.co</nowiki>re
+*** <nowiki>sdum.cl</nowiki>ient
+** LSM Lite (If this gives error, don’t worry. For now ignore LSM as we will use DERI’s LSM server. I will update the document when I successfuly install and configure LSM locally).
+** x-gsn
+* Under utils
+** <nowiki>Utils.com</nowiki>mons
+
+===Pre-requisites===
 # Install maven
-
-:# Download maven from [http://maven.apache.org/ http://maven.apache.org/]
-:# Set the path to the maven bin directory
-:# Ensure you can run the mvn –version command from terminal or command prompt
-
+#* Download maven from [http://maven.apache.org/ http://maven.apache.org/]
+#* Set the path to the maven bin directory
+#* Ensure you can run the mvn –version command from terminal or command prompt
 # Install Eclipse Juno (or latest version). The following eclipse plugins needs to be installed to get a working environment without any errors. If you use a different version of eclipse, please update the following tools with corresponding version.
-
-
-
-:# Maven 2 Eclipse plugin – This is required to run maven commands from Eclipse and also import POM files into Eclipse as a eclipse-maven project.
-
-<nowiki>http://download.eclipse.org/technology/m2e/releases</nowiki>
-
-:# Install JBOSS Maven Support and JBOSS Web and Java EE Development tools – <nowiki>http://download.jboss.org/jbosstools/updates/stable/juno</nowiki>
-
-For JBOSS Web and Java EE Development Tools, only install
-
-* Context and Dependency Injection Tools
-* Forge Tools
-* JBOSS JAX-RS Rools
-* JBOSS Tools Java Standard Tools
-* JBoss Tools JSF
-* JBoss Tools RichFaces
-* JBoss Tools Visual Page Editor
-* JBoss WebService Tools
-* JBossAS Tools
-*# JIBX Eclipse plugin 1.1.6a from
-
-<nowiki>http://jibx.sourceforge.net/eclipse/</nowiki>
-
-:# Web Tools Platform 3.4.2
-
-<nowiki>http://download.eclipse.org/webtools/repository/juno/</nowiki>
-
-All these plugins can be installed from eclipse “''install new software”'' option from under '''Help''' menu.
-
-'''Note: If you use a more recent version of eclipse, please replace the URl with corresponding version specific plugins.'''
-
-'''Note: When using Eclipse Kepler, as much as possible, install the above plugins from the Eclipse Marketplace by searching for plugins by name.'''
-
-
-
+#* Maven 2 Eclipse plugin – This is required to run maven commands from Eclipse and also import POM files into Eclipse as a eclipse-maven project -<nowiki>http://download.eclipse.org/technology/m2e/releases</nowiki>
+#* Install JBOSS Maven Support and JBOSS Web and Java EE Development tools – <nowiki>http://download.jboss.org/jbosstools/updates/stable/juno</nowiki>
+#*JIBX Eclipse plugin 1.1.6a from <nowiki>http://jibx.sourceforge.net/eclipse/</nowiki>
+#* Web Tools Platform 3.4.2 - <nowiki>http://download.eclipse.org/webtools/repository/juno/</nowiki>
+:::'''Note 1:
+:::For JBOSS Web and Java EE Development Tools, only install
+:::* Context and Dependency Injection Tools
+:::* Forge Tools
+:::* JBOSS JAX-RS Rools
+:::* JBOSS Tools Java Standard Tools
+:::* JBoss Tools JSF
+:::* JBoss Tools RichFaces
+:::* JBoss Tools Visual Page Editor
+:::* JBoss WebService Tools
+:::* JBossAS Tools
+:::'''Note 2: 
+:::If you use a more recent version of eclipse, please replace the URl with corresponding version specific plugins.'''
+:::'''Note 3: 
+:::When using Eclipse Kepler, as much as possible, install the above plugins from the Eclipse Marketplace by searching for plugins by name.'''
+:::'''Note 4:
+:::All these plugins can be installed from eclipse “''install new software”'' option from under '''Help''' menu.
 # Download JBoss 7.1. 
 ## Unzip JBOSS to a directory in your hard drive.
-
-
-
 # In Eclipse, under Windows-&gt;Show View-&gt;Other, search for servers.
 ## In the server window, right click and select new.
 ## If you have all the above plugin and tools installed, you will see an option for JBOSS 7.1 under the server options
 ## Select the location of JBOSS (the location on your drive previously unzipped).
 ## Start the JBOSS server from eclipse (a small play icon in the server window) to test and ensure JBOSS is starting and running successfully.
-
-
-
-# Download the OpenIoT sources from github using your favorite git client or if using bash using the command
-
-
-
-'''''git clone <nowiki>https://github.com/OpenIotOrg/openiot.git</nowiki>'''''
-
-
-
+# Download the OpenIoT sources from github using your favorite git client or if using bash using the command - '''git clone <nowiki>https://github.com/OpenIotOrg/openiot.git</nowiki>
 # Install the LSMLib into the maven store
 ## The lsm lib is under the utils directory of the OpenIoT source.
 ## There is a bat file with the command to install a jar file into your local maven repository.
 ## Run this and ensure the maven output results in '''Success'''.
 ==Eclipse Workspace and Project setup==
-
-
-
-
-
 # Start eclipse and create a new workspace.
 # Import the following projects into eclipse using the file-&gt;import-&gt;maven project option.
 ## <nowiki>scheduler.co</nowiki>re
