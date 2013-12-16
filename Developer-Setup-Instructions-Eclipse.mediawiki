@@ -55,23 +55,23 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 #* Install JBOSS Maven Support and JBOSS Web and Java EE Development tools – <nowiki>http://download.jboss.org/jbosstools/updates/stable/juno</nowiki>
 #*JIBX Eclipse plugin 1.1.6a from <nowiki>http://jibx.sourceforge.net/eclipse/</nowiki>
 #* Web Tools Platform 3.4.2 - <nowiki>http://download.eclipse.org/webtools/repository/juno/</nowiki>
-:::'''Note 1:
-:::For JBOSS Web and Java EE Development Tools, only install
-:::* Context and Dependency Injection Tools
-:::* Forge Tools
-:::* JBOSS JAX-RS Rools
-:::* JBOSS Tools Java Standard Tools
-:::* JBoss Tools JSF
-:::* JBoss Tools RichFaces
-:::* JBoss Tools Visual Page Editor
-:::* JBoss WebService Tools
-:::* JBossAS Tools
-:::'''Note 2: 
-:::If you use a more recent version of eclipse, please replace the URl with corresponding version specific plugins.'''
-:::'''Note 3: 
-:::When using Eclipse Kepler, as much as possible, install the above plugins from the Eclipse Marketplace by searching for plugins by name.'''
-:::'''Note 4:
-:::All these plugins can be installed from eclipse “''install new software”'' option from under '''Help''' menu.
+#*'''Note 1:
+#**For JBOSS Web and Java EE Development Tools, only install
+#**** Context and Dependency Injection Tools
+#**** Forge Tools
+#**** JBOSS JAX-RS Rools
+#**** JBOSS Tools Java Standard Tools
+#**** JBoss Tools JSF
+#**** JBoss Tools RichFaces
+#**** JBoss Tools Visual Page Editor
+#**** JBoss WebService Tools
+#**** JBossAS Tools
+#*'''Note 2: 
+#**If you use a more recent version of eclipse, please replace the URl with corresponding version specific plugins.'''
+#*'''Note 3: 
+#**When using Eclipse Kepler, as much as possible, install the above plugins from the Eclipse Marketplace by searching for plugins by name.'''
+#*'''Note 4:
+#**All these plugins can be installed from eclipse “''install new software”'' option from under '''Help''' menu.
 # Download JBoss 7.1. 
 ## Unzip JBOSS to a directory in your hard drive.
 # In Eclipse, under Windows-&gt;Show View-&gt;Other, search for servers.
@@ -84,7 +84,8 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 ## The lsm lib is under the utils directory of the OpenIoT source.
 ## There is a bat file with the command to install a jar file into your local maven repository.
 ## Run this and ensure the maven output results in '''Success'''.
-==Eclipse Workspace and Project setup==
+
+===Eclipse Workspace and Project setup===
 # Start eclipse and create a new workspace.
 # Import the following projects into eclipse using the file-&gt;import-&gt;maven project option.
 ## <nowiki>scheduler.co</nowiki>re
@@ -95,66 +96,34 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 ## <nowiki>ui.re</nowiki>questPresentation
 ## <nowiki>utils.com</nowiki>mons
 ## x-gsn
-
-Note: If maven complains about a JIXB plugin go ahead and import the project. This error is temporary and we will fix it later.
-
-
-
+#*'''Note: If maven complains about a JIXB plugin go ahead and import the project. This error is temporary and we will fix it later.
 # Each project should import successfully, download all the POM dependencies. 
-
-Note: At this stage, there will be some errors shown by eclipse IDE. Complete step 9 to ensure all errors are fixed except for xGSN errors which is a eclipse bug and not an error.
-
-
-
+#*'''Note: At this stage, there will be some errors shown by eclipse IDE. Complete step 9 to ensure all errors are fixed except for xGSN errors which is a eclipse bug and not an error.
 #  The above projects are dependent on the <nowiki>utils.com</nowiki>mons and <nowiki>ui.re</nowiki>questCommons (Note: First run <nowiki>utils.com</nowiki>mons and then requestCommons to avoid any errors in maven build).
 ## Other project might pop up a missing dependency error. Don’t worry yet.
 ## Right click on the <nowiki>utils.com</nowiki>mons project and choose run as-&gt; maven build … (choose the one with three dots)
 ## In the new window, for goals enter the word “install”
 ## This will compile the project, generate the jar and install it in the maven repository.
 ## Repeat the same steps for the <nowiki>ui.re</nowiki>questCommons project.
-
-
-
 # Right Click on the other projects and run maven-&gt;update project
-
-
-
-# Now all errors should be resolved and only x-gsn will indicate an error. Ignore this as the error is due to incompatibility to eclipse maven plugin with some x-gsn configurations.
-
-
-
+# Now all errors should be resolved and only x-gsn will indicate couple of error. Ignore this as the error is due to incompatibility to eclipse maven plugin with some x-gsn configurations.
 # Copy the <nowiki>openiot.pr</nowiki>operties file from the <nowiki>utils.com</nowiki>mon/src/main/resources/properties to the jboss folder standalone/configuration
-
-
-
 # For the below projects, right click on project name, select maven build  … and enter the following for the goal “jboss-as:deploy”
 ## <nowiki>ui.re</nowiki>questDefinition
 ## <nowiki>ui.re</nowiki>questPresentation
 ## <nowiki>sdum.co</nowiki>re
 ## <nowiki>scheduler.co</nowiki>re
-
-
-
 # Check the JBOSS console for any errors. If no errors are generated, you have successfully deployed the OpenIoT platform on your local JBOSS server.
-==Troubleshooting Setup==
+
+===Troubleshooting Setup===
 
 '''Note: To solve a JAXB exception, in the pom files of the <nowiki>ui.re</nowiki>questDefinition and <nowiki>ui.re</nowiki>questPresentation insert the following lines somewhere in the &lt;dependencies&gt; section'''
-
-
-
-&lt;!-- To Solve JAXB Dependency. Need Moxy persistence API which is not part of eclipse --&gt;
-
-&lt;dependency&gt;
-
-&lt;groupId&gt;<nowiki>org.eclipse.pe</nowiki>rsistence&lt;/groupId&gt;
-
-        &lt;artifactId&gt;<nowiki>org.eclipse.persistence.mo</nowiki>xy&lt;/artifactId&gt;
-
-        &lt;version&gt;2.5.1&lt;/version&gt;
-
-&lt;/dependency&gt;
-
-
+        <!-- To Solve JAXB Dependency. Need Moxy persistence API which is not part of eclipse -->
+        <dependency>
+        <groupId&gt;<nowiki>org.eclipse.pe</nowiki>rsistence&lt;/groupId>
+        <artifactId&gt;<nowiki>org.eclipse.persistence.mo</nowiki>xy&lt;/artifactId>
+        <version&gt;2.5.1&lt;/version>
+        </dependency>
 
 =Running the openiot platform=
 
