@@ -204,7 +204,7 @@ To run xGSN from command prompt (windows), please update the entire .bat file wi
 
 The following command is executed to start xGSN
 
-    <nowiki>gsn-start.ba</nowiki>t'''
+    gsn-start.bat
 
 
 ==Debugging / Running xGSN through development environment==
