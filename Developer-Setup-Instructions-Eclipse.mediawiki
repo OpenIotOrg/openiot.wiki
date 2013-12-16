@@ -26,7 +26,7 @@ The following is a useful link on how to setup maven.
 
 [http://www.mkyong.com/maven/how-to-install-maven-in-windows/ http://www.mkyong.com/maven/how-to-install-maven-in-windows/]
 
-=ECLIPSE Install Guide FOR openiot code=
+=ECLIPSE Install Guide=
 
 This document aims to provide a step-by-step instruction to deploy the OpenIoT components. This document will not focus on LSM installation. The current document is developed to use the LSM on deri’s server. The following iterations will include instructions on installing and configuring LSM.
 
