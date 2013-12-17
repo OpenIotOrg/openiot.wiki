@@ -140,7 +140,6 @@ The first component setup was xGSN. This was to ensure that there was sensor dat
 
 The following are the LSM configuration properties used
 
-<center>[[image:Picture 56|440x185px]]</center>
 
 <center>'''Figure 1. LSM Configuration properties'''</center>
 
@@ -148,31 +147,29 @@ The following are the LSM configuration properties used
 
 During tested it was observed that the only “SensorType” and “SourceType” property that worked was “GSN”. This also leads to the issue discussed later on all sensor sources are visible on the request definition map as sensor type GSN. This makes it difficult to differentiate between sources.
 
-<center>[[image:Picture 57|317x208px]]</center>
 
-<center>'''Figure 3. Metatdata Description of Virtual Sensor in XML'''</center>
+
+<center>'''Figure 2. Metatdata Description of Virtual Sensor in XML'''</center>
 
 ==Creating virtual sensor metadata file==
 
 For testing purposes, a CSV file was used as the source for test data to upload to LSM. This can be seen in the wrapper below. The CSV file is in the GSN folder under data directory
 
-<center>'''''''''[[image:Picture 58|577x406px]]'''</center>
 
-<center>'''Figure 4. Virtual Sensor Description'''</center>
+<center>'''Figure 3. Virtual Sensor Description'''</center>
 
 Setting up new sensor in <nowiki>wrappers.pr</nowiki>operties
 
-[[image:Picture 59|604x465px]]
 
-<center>'''Figure 5. <nowiki>wapper.pr</nowiki>operties file'''</center>
+<center>'''Figure 4. <nowiki>wapper.pr</nowiki>operties file'''</center>
 
 ==Registering new sensor with LSM – through xGSN==
 
 The wiki provides documentation on how to register a sensor using the existing batch file in the xGSN folder. However due to issues with class path length, the code within the batch file was re-written to the following. 
 
-[[image:Picture 60|595x56px]]
 
-<center>'''Figure 6. Sensor registration'''</center>
+
+<center>'''Figure 5. Sensor registration'''</center>
 
 The following command is executed against the file.
 
@@ -180,9 +177,9 @@ The following command is executed against the file.
 
 When the metadata configuration file is passed to this method we have the following results
 
-[[image:Picture 61|632x186px]]
 
-<center>'''Figure 7. Sensor registration Successful'''</center>
+
+<center>'''Figure 6. Sensor registration Successful'''</center>
 
 
 
@@ -190,9 +187,9 @@ Once this is complete the new sensor ID is provided by the LSM registration proc
 
 
 
-<center>[[image:Picture 62|463x259px]]</center>
 
-<center>'''Figure 8. Change Sensor ID'''</center>
+
+<center>'''Figure 7. Change Sensor ID'''</center>
 
 ==Running xGSN from Command Prompt==
 
@@ -213,9 +210,9 @@ To run the Main method within the project, the port number on which the server w
 
 
 
-<center>[[image:Picture 98|553x414px]]</center>
 
-<center>'''Figure '''9'''. Run/Debug Setup'''</center>
+
+<center>'''Figure 8. Run/Debug Setup'''</center>
 
 
 
@@ -223,9 +220,8 @@ When executed the following debug shows a successful pushing of data to the LSM 
 
 
 
-[[image:Picture 64|604x277px]]
 
-<center>'''Figure 10. successful logging of data'''</center>
+<center>'''Figure 9. successful logging of data'''</center>
 
 =Scheduler Core/Client=
 
@@ -247,9 +243,7 @@ Login – the second register user section will test if a user is valid by authe
 
 Oamo and Osmo – These functions are used to get rdf information of users and services from the LSM store. More details on this needs to be updated by  Nikos.
 
-[[image:Picture 84|604x407px]]
-
-<center>'''Figure 11. Scheduler client'''</center>
+<center>'''Figure 10. Scheduler client'''</center>
 
 
 
@@ -273,9 +267,7 @@ Poll – the poll for service will take a service id and get the rdf data relate
 
 
 
-[[image:Picture 85|600x203px]]
-
-<center>'''Figure 12. Sdum client'''</center>
+<center>'''Figure 11. Sdum client'''</center>
 
 =Request Definition=
 
