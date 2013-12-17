@@ -29,21 +29,21 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 
 ===OpenIoT Modules Required for Integration===
 * Under UI Folder
-** <nowiki>ui.re</nowiki>questCommons
-** <nowiki>ui.re</nowiki>questDefinition
-** <nowiki>ui.re</nowiki>questPresentation
-** ide<nowiki>/ide.co</nowiki>re
+** ui.requestCommons
+** ui.requestDefinition
+** ui.requestPresentation
+** ide/ide.core
 * Under modules
 ** Scheduler
-*** <nowiki>scheduler.co</nowiki>re
-*** <nowiki>scheduler.cl</nowiki>ient
+*** scheduler.core
+*** scheduler.client
 ** SDUM
-*** <nowiki>sdum.co</nowiki>re
-*** <nowiki>sdum.cl</nowiki>ient
+*** sdum.core
+*** sdum.client
 ** LSM Lite (If this gives error, don’t worry. For now ignore LSM as we will use DERI’s LSM server. I will update the document when I successfuly install and configure LSM locally).
 ** x-gsn
 * Under utils
-** <nowiki>Utils.com</nowiki>mons
+** Utils.commons
 
 ===Pre-requisites===
 # Install maven
@@ -51,10 +51,10 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 #* Set the path to the maven bin directory
 #* Ensure you can run the mvn –version command from terminal or command prompt
 # Install Eclipse Juno (or latest version). The following eclipse plugins needs to be installed to get a working environment without any errors. If you use a different version of eclipse, please update the following tools with corresponding version.
-#* Maven 2 Eclipse plugin – This is required to run maven commands from Eclipse and also import POM files into Eclipse as a eclipse-maven project -<nowiki>http://download.eclipse.org/technology/m2e/releases</nowiki>
-#* Install JBOSS Maven Support and JBOSS Web and Java EE Development tools – <nowiki>http://download.jboss.org/jbosstools/updates/stable/juno</nowiki>
-#*JIBX Eclipse plugin 1.1.6a from <nowiki>http://jibx.sourceforge.net/eclipse/</nowiki>
-#* Web Tools Platform 3.4.2 - <nowiki>http://download.eclipse.org/webtools/repository/juno/</nowiki>
+#* Maven 2 Eclipse plugin – This is required to run maven commands from Eclipse and also import POM files into Eclipse as a eclipse-maven project -http://download.eclipse.org/technology/m2e/releases
+#* Install JBOSS Maven Support and JBOSS Web and Java EE Development tools – http://download.jboss.org/jbosstools/updates/stable/juno
+#*JIBX Eclipse plugin 1.1.6a from http://jibx.sourceforge.net/eclipse/
+#* Web Tools Platform 3.4.2 - http://download.eclipse.org/webtools/repository/juno/
 #*'''Note 1:
 #**For JBOSS Web and Java EE Development Tools, only install
 #**** Context and Dependency Injection Tools
@@ -79,7 +79,7 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 ## If you have all the above plugin and tools installed, you will see an option for JBOSS 7.1 under the server options
 ## Select the location of JBOSS (the location on your drive previously unzipped).
 ## Start the JBOSS server from eclipse (a small play icon in the server window) to test and ensure JBOSS is starting and running successfully.
-# Download the OpenIoT sources from github using your favorite git client or if using bash using the command - '''git clone <nowiki>https://github.com/OpenIotOrg/openiot.git</nowiki>
+# Download the OpenIoT sources from github using your favorite git client or if using bash using the command - '''git clone https://github.com/OpenIotOrg/openiot.git
 # Install the LSMLib into the maven store
 ## The lsm lib is under the utils directory of the OpenIoT source.
 ## There is a bat file with the command to install a jar file into your local maven repository.
@@ -88,40 +88,40 @@ This document aims to provide a step-by-step instruction to deploy the OpenIoT c
 ===Eclipse Workspace and Project setup===
 # Start eclipse and create a new workspace.
 # Import the following projects into eclipse using the file-&gt;import-&gt;maven project option.
-## <nowiki>scheduler.co</nowiki>re
-## <nowiki>scheduler.cl</nowiki>ient
-## <nowiki>sdum.co</nowiki>re
-## <nowiki>ui.re</nowiki>questCommons
-## <nowiki>ui.re</nowiki>questDefinition
-## <nowiki>ui.re</nowiki>questPresentation
-## <nowiki>utils.com</nowiki>mons
+## scheduler.core
+## scheduler.client
+## sdum.core
+## ui.requestCommons
+## ui.requestDefinition
+## ui.requestPresentation
+## utils.commons
 ## x-gsn
 #*'''Note: If maven complains about a JIXB plugin go ahead and import the project. This error is temporary and we will fix it later.
 # Each project should import successfully, download all the POM dependencies. 
 #*'''Note: At this stage, there will be some errors shown by eclipse IDE. Complete step 9 to ensure all errors are fixed except for xGSN errors which is a eclipse bug and not an error.
-#  The above projects are dependent on the <nowiki>utils.com</nowiki>mons and <nowiki>ui.re</nowiki>questCommons (Note: First run <nowiki>utils.com</nowiki>mons and then requestCommons to avoid any errors in maven build).
+#  The above projects are dependent on the utils.commons and ui.requestCommons (Note: First run utils.commons and then requestCommons to avoid any errors in maven build).
 ## Other project might pop up a missing dependency error. Don’t worry yet.
-## Right click on the <nowiki>utils.com</nowiki>mons project and choose run as-&gt; maven build … (choose the one with three dots)
+## Right click on the utils.commons project and choose run as-&gt; maven build … (choose the one with three dots)
 ## In the new window, for goals enter the word “install”
 ## This will compile the project, generate the jar and install it in the maven repository.
-## Repeat the same steps for the <nowiki>ui.re</nowiki>questCommons project.
+## Repeat the same steps for the ui.requestCommons project.
 # Right Click on the other projects and run maven-&gt;update project
 # Now all errors should be resolved and only x-gsn will indicate couple of error. Ignore this as the error is due to incompatibility to eclipse maven plugin with some x-gsn configurations.
-# Copy the <nowiki>openiot.pr</nowiki>operties file from the <nowiki>utils.com</nowiki>mon/src/main/resources/properties to the jboss folder standalone/configuration
+# Copy the openiot.properties file from the utils.common/src/main/resources/properties to the jboss folder standalone/configuration
 # For the below projects, right click on project name, select maven build  … and enter the following for the goal “jboss-as:deploy”
-## <nowiki>ui.re</nowiki>questDefinition
-## <nowiki>ui.re</nowiki>questPresentation
-## <nowiki>sdum.co</nowiki>re
-## <nowiki>scheduler.co</nowiki>re
+## ui.requestDefinition
+## ui.requestPresentation
+## sdum.core
+## scheduler.core
 # Check the JBOSS console for any errors. If no errors are generated, you have successfully deployed the OpenIoT platform on your local JBOSS server.
 
 ===Troubleshooting Setup===
 
-'''Note: To solve a JAXB exception, in the pom files of the <nowiki>ui.re</nowiki>questDefinition and <nowiki>ui.re</nowiki>questPresentation insert the following lines somewhere in the &lt;dependencies&gt; section'''
+'''Note: To solve a JAXB exception, in the pom files of the ui.requestDefinition and ui.requestPresentation insert the following lines somewhere in the &lt;dependencies&gt; section'''
         <!-- To Solve JAXB Dependency. Need Moxy persistence API which is not part of eclipse -->
         <dependency>
-        <groupId><nowiki>org.eclipse.pe</nowiki>rsistence</groupId>
-        <artifactId><nowiki>org.eclipse.persistence.mo</nowiki>xy</artifactId>
+        <groupId>org.eclipse.persistence</groupId>
+        <artifactId>org.eclipse.persistence.moxy</artifactId>
         <version>2.5.1</version>
         </dependency>
 
@@ -158,10 +158,10 @@ For testing purposes, a CSV file was used as the source for test data to upload 
 
 <center>'''Figure 3. Virtual Sensor Description'''</center>
 
-Setting up new sensor in <nowiki>wrappers.pr</nowiki>operties
+Setting up new sensor in wrappers.properties
 
 
-<center>'''Figure 4. <nowiki>wapper.pr</nowiki>operties file'''</center>
+<center>'''Figure 4. wapper.properties file'''</center>
 
 ==Registering new sensor with LSM – through xGSN==
 
@@ -173,7 +173,7 @@ The wiki provides documentation on how to register a sensor using the existing b
 
 The following command is executed against the file.
 
-* ''“<nowiki>lsm-register.ba</nowiki>t virtual-sensors\<nowiki>netatomo_csiro_ws01_az.xml.me</nowiki>tadata”''
+* ''“lsm-register.bat virtual-sensors\netatomo_csiro_ws01_az.xml.metadata”''
 
 When the metadata configuration file is passed to this method we have the following results
 
@@ -197,7 +197,7 @@ To run xGSN from command prompt (windows), please update the entire .bat file wi
 
 
 
-    java –classpath “./target.*;./target/dependencies/*” -splash:lib<nowiki>/logo.pn</nowiki>g <nowiki>-Dorg.apache.commons.lo</nowiki>gging.Log=<nowiki>org.apache.commons.logging.im</nowiki>pl.Log4JLogger <nowiki>-Dorg.mortbay.log.LogFactory.no</nowiki>Discovery=false <nowiki>org.openiot.gs</nowiki>n.Main 22232
+    java –classpath “./target.*;./target/dependencies/*” -splash:lib/logo.png -Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.Log4JLogger -Dorg.mortbay.log.LogFactory.noDiscovery=false org.openiot.gsn.Main 22232
 
 The following command is executed to start xGSN
 
@@ -227,9 +227,9 @@ When executed the following debug shows a successful pushing of data to the LSM 
 
 The scheduler core is the core service that will be deployed on JBOSS. The scheduler service can be tested by opening the following URL
 
-'''http://localhost:8080<nowiki>/scheduler.co</nowiki>re/rest/services'''
+'''http://localhost:8080/scheduler.core/rest/services'''
 
-The scheduler client is a java application with Swing UI to test the services of the <nowiki>scheduler.co</nowiki>re service.
+The scheduler client is a java application with Swing UI to test the services of the scheduler.core service.
 
 The wiki / cookbook does not seem to provide any documentation on this client application. Here is a quick summary of the function. Some of the functions are still unclear.
 
@@ -251,15 +251,15 @@ Oamo and Osmo – These functions are used to get rdf information of users and s
 
 The SDUM core is the core service that will be deployed on JBOSS. The SDUM service can be tested by opening the following URL
 
-'''http://localhost:8080<nowiki>/sdum.co</nowiki>re/rest/services'''
+'''http://localhost:8080/sdum.core/rest/services'''
 
-The sdum client is a java application with Swing UI to test the services of the <nowiki>sdum.co</nowiki>re service.
+The sdum client is a java application with Swing UI to test the services of the sdum.core service.
 
 Similar to the scheduler client application, the wiki / cookbook does not seem to provide any documentation on this client application. This makes it difficult for user to start using. 
 
 From experimentation, the following is the function of the client UI
 
-Welcome – will test if the <nowiki>sdum.co</nowiki>re service has been successfully deployed
+Welcome – will test if the sdum.core service has been successfully deployed
 
 Poll – the poll for service will take a service id and get the rdf data related to the service id 
 
@@ -271,7 +271,7 @@ Poll – the poll for service will take a service id and get the rdf data relate
 
 =Request Definition=
 
-The request definition interface can be access from http://localhost:8080<nowiki>/ui.re</nowiki>questDefinition
+The request definition interface can be access from http://localhost:8080/ui.requestDefinition
 
 # Create a new user
 # Login with the new user
@@ -283,7 +283,7 @@ Please refer to the OpenIoT Wiki on more detailed procedures. Please explore bot
 
 =Request Presentation=
 
-The request definition interface can be access from http://localhost:8080<nowiki>/ui.re</nowiki>questPresentation
+The request definition interface can be access from http://localhost:8080/ui.requestPresentation
 
 # Login with same user id
 # Load your application
@@ -291,6 +291,3 @@ The request definition interface can be access from http://localhost:8080<nowiki
 # Data should become available in the selected output format
 
 Please refer to the OpenIoT Wiki on more detailed procedures. Please explore both user and develop sections.
-
-
-
