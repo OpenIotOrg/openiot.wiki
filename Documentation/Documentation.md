@@ -2,6 +2,7 @@
 [<align="center"><img src="Documentation/images/ArchitectureHighLevelWithColorLayers011113.jpg" width="450">](Documentation/images/ArchitectureHighLevelWithColorLayers011113.jpg)
 
 * [[Architecture|OpenIoT-Architecture]]
+    * [[Developer Setup Instructions Eclipse]]
 * [[Scheduler|Global-Scheduler]]
    * [[Use|Global-Scheduler-Use]]
    * [[Develop|Global-Scheduler-Develop]]
