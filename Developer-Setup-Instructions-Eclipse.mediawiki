@@ -140,7 +140,7 @@ The first component setup was xGSN. This was to ensure that there was sensor dat
 
 The following are the LSM configuration properties used
 
-
+<center>[[Documentation/images/eclipse-install/image010.jpg]]</center>
 <center>'''Figure 1. LSM Configuration properties'''</center>
 
 ==Creating virtual sensor xml file==
@@ -148,19 +148,19 @@ The following are the LSM configuration properties used
 During tested it was observed that the only “SensorType” and “SourceType” property that worked was “GSN”. This also leads to the issue discussed later on all sensor sources are visible on the request definition map as sensor type GSN. This makes it difficult to differentiate between sources.
 
 
-
+<center>[[Documentation/images/eclipse-install/image012.jpg]]</center>
 <center>'''Figure 2. Metatdata Description of Virtual Sensor in XML'''</center>
 
 ==Creating virtual sensor metadata file==
 
 For testing purposes, a CSV file was used as the source for test data to upload to LSM. This can be seen in the wrapper below. The CSV file is in the GSN folder under data directory
 
-
+<center>[[Documentation/images/eclipse-install/image014.jpg]]</center>
 <center>'''Figure 3. Virtual Sensor Description'''</center>
 
 Setting up new sensor in wrappers.properties
 
-
+<center>[[Documentation/images/eclipse-install/image016.jpg]]</center>
 <center>'''Figure 4. wapper.properties file'''</center>
 
 ==Registering new sensor with LSM – through xGSN==
@@ -168,7 +168,7 @@ Setting up new sensor in wrappers.properties
 The wiki provides documentation on how to register a sensor using the existing batch file in the xGSN folder. However due to issues with class path length, the code within the batch file was re-written to the following. 
 
 
-
+<center>[[Documentation/images/eclipse-install/image018.jpg]]</center>
 <center>'''Figure 5. Sensor registration'''</center>
 
 The following command is executed against the file.
@@ -178,7 +178,7 @@ The following command is executed against the file.
 When the metadata configuration file is passed to this method we have the following results
 
 
-
+<center>[[Documentation/images/eclipse-install/image020.jpg]]</center>
 <center>'''Figure 6. Sensor registration Successful'''</center>
 
 
@@ -188,7 +188,7 @@ Once this is complete the new sensor ID is provided by the LSM registration proc
 
 
 
-
+<center>[[Documentation/images/eclipse-install/image022.jpg]]</center>
 <center>'''Figure 7. Change Sensor ID'''</center>
 
 ==Running xGSN from Command Prompt==
@@ -211,7 +211,7 @@ To run the Main method within the project, the port number on which the server w
 
 
 
-
+<center>[[Documentation/images/eclipse-install/image024.jpg]]</center>
 <center>'''Figure 8. Run/Debug Setup'''</center>
 
 
@@ -220,7 +220,7 @@ When executed the following debug shows a successful pushing of data to the LSM 
 
 
 
-
+<center>[[Documentation/images/eclipse-install/image026.jpg]]</center>
 <center>'''Figure 9. successful logging of data'''</center>
 
 =Scheduler Core/Client=
@@ -241,8 +241,9 @@ Register user – will register a new user with LSM (the new user will be stored
 
 Login – the second register user section will test if a user is valid by authenticating the user against LSM.
 
-Oamo and Osmo – These functions are used to get rdf information of users and services from the LSM store. More details on this needs to be updated by  Nikos.
+Oamo and Osmo – These functions are used to get rdf information of users and services from the LSM store.
 
+<center>[[Documentation/images/eclipse-install/image028.jpg]]</center>
 <center>'''Figure 10. Scheduler client'''</center>
 
 
@@ -266,7 +267,7 @@ Poll – the poll for service will take a service id and get the rdf data relate
 '''note: currently, there is no way to find the service id when using the user interfaces. The scheduler API if used directly without the request definition ui can provide the user with service id’s'''
 
 
-
+<center>[[Documentation/images/eclipse-install/image030.jpg]]</center>
 <center>'''Figure 11. Sdum client'''</center>
 
 =Request Definition=
