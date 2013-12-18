@@ -23,6 +23,7 @@
 * [[Developer Instructions]]
 * [[Source-Git|https://github.com/OpenIotOrg/openiot]]
 * [[Coding Guidelines]]
+* [[Eclipse Setup|Developer Setup Instructions Eclipse]]
 * [[Containers, Tools & Libs]]
 * [[Roadmap]]
 * [[Summer of Code]]
