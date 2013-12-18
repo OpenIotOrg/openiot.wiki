@@ -165,13 +165,13 @@ Setting up new sensor in wrappers.properties
 
 ==Registering new sensor with LSM – through xGSN==
 
-The wiki provides documentation on how to register a sensor using the existing batch file in the xGSN folder. However due to issues with class path length, the code within the batch file was re-written to the following. 
+The wiki provides documentation on how to register a sensor using the existing batch file in the xGSN folder. However due to issues with class path length, the code within the batch file has to be re-written to the following. 
 
 
 <center>[[Documentation/images/eclipse-install/image018.jpg]]</center>
 <center>'''Figure 5. Sensor registration'''</center>
 
-The following command is executed against the file.
+The following command is executed against the file. Execute this command from the xGSN parent folder.
 
 * ''“lsm-register.bat virtual-sensors\netatomo_csiro_ws01_az.xml.metadata”''
 
@@ -199,7 +199,7 @@ To run xGSN from command prompt (windows), please update the entire .bat file wi
 
     java –classpath “./target.*;./target/dependencies/*” -splash:lib/logo.png -Dorg.apache.commons.logging.Log=org.apache.commons.logging.impl.Log4JLogger -Dorg.mortbay.log.LogFactory.noDiscovery=false org.openiot.gsn.Main 22232
 
-The following command is executed to start xGSN
+The following command is executed to start xGSN.  Execute this command from the xGSN parent folder.
 
     gsn-start.bat
 
