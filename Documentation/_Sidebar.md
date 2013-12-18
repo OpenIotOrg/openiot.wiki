@@ -13,28 +13,33 @@
 * [[X-GSN]]
    * [[Use|X-GSN-Use]]
    * [[Develop|X-GSN-Develop]]
+* [[Optimizations]]
+   * [[Dynamic Sensor Control|Dynamic-Sensor-Control]]
 * [[Security]]
    * Use
         * [[Server|Security-Use-Server]]
         * [[Client|Security-Use-Client]]
    * Develop
 * [[User Interfaces]]
+   * [[IDE Core|IDE-Core]]
+       * [[Use|IDE-Core-Use]]
+       * [[Develop|IDE-Core-Develop]]
    * [[Request Definition]]
        * [[Use|Request-Definition-Use]]
        * [[Develop|Request-Definition-Develop]]
    * [[Request-Presentation]]
       * [[Use|Request-Presentation-Use]]
       * [[Develop|Request-Presentation-Develop]]
-   * [[Virtual Sensor RDF Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
+   * [[Virtual Sensor Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
       * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
       * [[Develop|Virtual-Sensor-RDF-Schema-Editor-Develop]]
    * [[Management, Monitoring & Editors]]
       * [[Services Monitoring]]
          * Use
          * Develop
-      * [[Application Monitoring]]
-         * Use
-         * Develop
+      * [[Application Monitoring|Application-RunTime-Monitoring]]
+         * [[Use|Application-Monitoring-Use]]
+         * [[Develop|Application-Monitoring-Develop]]
       * [[Virtual Sensor Configuration & Monitoring]]
          * Use
          * Develop
