@@ -140,7 +140,11 @@ The first component setup was xGSN. This was to ensure that there was sensor dat
 
 The following are the LSM configuration properties used
 
-<center>[[Documentation/images/eclipse-install/image010.jpg]]</center>
+<center>
+<img src="Documentation/images/eclipse-install/image010.jpg" width="550">
+
+
+
 <center>'''Figure 1. LSM Configuration properties'''</center>
 
 ==Creating virtual sensor xml file==
