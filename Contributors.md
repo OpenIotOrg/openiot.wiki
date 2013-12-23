@@ -19,7 +19,9 @@
 |Myriam Leggieri|DERI|[iammyr](https://github.com/iammyr)|Developer||
 |Krešimir Pripužić|FER|[kpripuzic](https://github.com/kpripuzic)|Developer||
 |Laurent Lefort|CSIRO|[llefort](https://github.com/llefort)|Developer||
+|Jean-Paul Calbimonte|EPFL|[mmarjanovic](https://github.com/mmarjanovic)|Contributor||
 |[Mehdi Riahi](https://www.ohloh.net/p/OpenIoT/contributors/2718705708882069)|[EPFL](http://epfl.ch/)|[mdii](https://github.com/mdii)|Contributor|[EPFL](http://people.epfl.ch/mehdi.riahi?lang=en)|
+|Hylke van der Schaaf|IOSB|[kpripuzic](https://github.com/kpripuzic)|Developer||
 |Martina Marjanović|FER|[mmarjanovic](https://github.com/mmarjanovic)|Contributor||
 
 
