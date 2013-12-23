@@ -1,7 +1,5 @@
 [Contributors@Ohloh](https://www.ohloh.net/p/OpenIoT/contributors)
 
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=200px]]
-
 ## Members
 
 |Name | Organization | GitHub ID | Role | Links |
