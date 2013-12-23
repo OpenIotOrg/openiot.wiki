@@ -4,7 +4,7 @@
 
 |Name | Organization | GitHub ID | Role | Links |
 |-----|--------------|-----------|------|-------|
-|[Nikos Kefalakis](https://www.ohloh.net/p/OpenIoT/contributors/2718705708459135)| [Athens Information Technology](http://www.ait.edu.gr/)|[nkef](https://github.com/nkef)|Manager|[email](mailto:nkef@ait.edu.gr), [LinkedIn](http://www.linkedin.com/in/kefnik), [AIT](http://www.ait.edu.gr/ait_web_site/Researcher/nkef/kefalakis.html)|
+|[Nikos Kefalakis](https://www.ohloh.net/p/OpenIoT/contributors/2718705708459135)| [Athens Information Technology](http://www.ait.edu.gr/)|[nkef](https://github.com/nkef)|Manager, Developer|[email](mailto:nkef@ait.edu.gr), [LinkedIn](http://www.linkedin.com/in/kefnik), [AIT](http://www.ait.edu.gr/ait_web_site/Researcher/nkef/kefalakis.html)|
 |Sofiane Sarni|EPFL|[sarni](https://github.com/sarni)|Developer||
 |Danh le Phuoc|DERI|[lpdanh](https://github.com/lpdanh)|Developer||
 |Stavros Petris|AIT|[stavrosp](https://github.com/stavrosp)|Developer||
@@ -18,7 +18,7 @@
 |Krešimir Pripužić|FER|[kpripuzic](https://github.com/kpripuzic)|Developer||
 |Laurent Lefort|CSIRO|[llefort](https://github.com/llefort)|Developer||
 |Jean-Paul Calbimonte|EPFL|[mmarjanovic](https://github.com/mmarjanovic)|Developer||
-|[Mehdi Riahi](https://www.ohloh.net/p/OpenIoT/contributors/2718705708882069)|[EPFL](http://epfl.ch/)|[mdii](https://github.com/mdii)|Contributor|[EPFL](http://people.epfl.ch/mehdi.riahi?lang=en)|
+|[Mehdi Riahi](https://www.ohloh.net/p/OpenIoT/contributors/2718705708882069)|[EPFL](http://epfl.ch/)|[mdii](https://github.com/mdii)|Developer|[EPFL](http://people.epfl.ch/mehdi.riahi?lang=en)|
 |Hylke van der Schaaf|IOSB|[kpripuzic](https://github.com/kpripuzic)|Developer||
 |Martina Marjanović|FER|[mmarjanovic](https://github.com/mmarjanovic)|Developer||
 
