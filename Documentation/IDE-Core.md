@@ -17,7 +17,7 @@ The IDE supports the following functionality and services:
 [Application Runtime Monitoring Section](https://github.com/OpenIotOrg/openiot/wiki/Application-Runtime-Monitoring).
 
 ## Web Resources Layout
-The Web application is implemented according to the single-page-design principle relying on AJAX to render the parts of the page that change. The various components are loaded in the central content pane according to the source pointed to by the navigation Backing Bean (LayoutController.java). Since the various OpenIoT components have different URL endpoints they are loaded within an <iFrame> in the central content pane of the page.
+The Web application is implemented according to the single-page-design principle relying on AJAX to render the parts of the page that change. The various components are loaded in the central content pane according to the source pointed to by the navigation Backing Bean (LayoutController.java). Since the various OpenIoT components have different URL endpoints they are loaded within an `<iFrame>`in the central content pane of the page.
 The layout of the Web application (which is depicted in the figure below) is relatively simple since its responsibilities at the moment are simply navigation:
 
 <p align="center">
@@ -37,7 +37,6 @@ The class diagram for the Web application contains a single class which has the 
 |isLoaded|String|Boolean|Used to scan the HashMap which holds which components are displayed and determines whether to display the link for the particular component|
 |getNavigation|none|String|Retrieves which URL to  render in the central content pane|
 |setNavigation|String|none|Sets which URL to render in the central content pane|
-
 
 
 
