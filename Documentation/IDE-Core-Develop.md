@@ -15,7 +15,7 @@ If you have not yet done so, you must configure Maven before testing the IDE Cor
 Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile.
 
 1. Open a command line and navigate to the root of the JBoss server directory.
-2. Use the following command line to start the server with the Web profile:
+1. Use the following command line to start the server with the Web profile:
     * For Linux:   `JBOSS_HOME/bin/standalone.sh`
     * For Windows: `JBOSS_HOME\bin\standalone.bat`
 
