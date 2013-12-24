@@ -3,8 +3,8 @@ The requirements for this project is Java 7.0 (Java SDK 1.7) or higher, Maven 3.
 
 ## Download
 To download the IDE source code, use your favourite git client and pull the code from one of the following links:
-* HTTPS: https://github.com/OpenIotOrg/openiot.git
-* SSH: git@github.com:OpenIotOrg/openiot.git
+* HTTPS: `https://github.com/OpenIotOrg/openiot.git`
+* SSH: `git@github.com:OpenIotOrg/openiot.git`
 The Core IDE module is available under the `openiot/ui/ide/ide.core/` folder
 
 ### Deploy From the Source Code
