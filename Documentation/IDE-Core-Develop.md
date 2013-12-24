@@ -12,7 +12,8 @@ The Core IDE module is available under the `openiot/ui/ide/ide.core/` folder
 If you have not yet done so, you must configure Maven before testing the IDE Core deployment. After that: 
 
 ### Start the JBoss
-Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile
+Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile.
+
 1. Open a command line and navigate to the root of the JBoss server directory.
 2. Use the following command line to start the server with the Web profile:
     * For Linux:   `JBOSS_HOME/bin/standalone.sh`
