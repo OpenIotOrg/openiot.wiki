@@ -8,7 +8,7 @@ To download the IDE source code, use your favourite git client and pull the code
 
 The Core IDE module is available under the `openiot/ui/ide/ide.core/` folder
 
-### Deploy From the Source Code
+## Deploy From the Source Code
 If you have not yet done so, you must configure Maven before testing the IDE Core deployment. After that: 
 
 * Start JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web profile
@@ -32,5 +32,5 @@ If you have not yet done so, you must configure Maven before testing the IDE Cor
     2. Open a command line terminal and navigate to the root directory of the `ide.core` project.
     3. When you are finished testing, type this command to undeploy the archive: `mvn jboss-as:undeploy`
 
-### Run in Eclipse
+## Run in Eclipse
 You can start the JBoss Application Server and deploy the IDE from Eclipse using JBoss Tools or the integrated JBoss Developer Studio. Detailed instructions on how to integrate and start JBoss AS from Eclipse with JBoss Tools, are available [here](https://docs.jboss.org/author/display/AS7/Starting+JBoss+AS+from+Eclipse+with+JBoss+Tools).
