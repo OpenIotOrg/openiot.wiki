@@ -1,7 +1,4 @@
-<DIV ALIGN=CENTER>
-footer
 
-</a>
 
 
 

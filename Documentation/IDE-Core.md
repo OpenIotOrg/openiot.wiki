@@ -22,3 +22,22 @@ The layout of the Web application (which is depicted in the figure below) is rel
 
 <p align="center">
 [<align="center"><img src="Documentation/images/ide-core/ide-web-resources-layout.png" width="600">](Documentation/images/ide-core/ide-layout.png)
+
+# API Specifications
+## Class Diagram
+The class diagram for the Web application contains a single class which has the responsibility to control navigation and layout as shown below:
+
+<p align="center">
+[<align="center"><img src="Documentation/images/ide-core/ide-class-diagram.png" width="300">](Documentation/images/ide-core/ide-class-diagram.png)
+
+## IDE API
+|Service Name| Input| Output| Info|
+|-----------------------------|----|-----|--------------|
+|init|none|none|Used to initialize the Session Scoped bean with its starting values.|
+|isLoaded|String|Boolean|Used to scan the HashMap which holds which components are displayed and determines whether to display the link for the particular component|
+|getNavigation|none|String|Retrieves which URL to  render in the central content pane|
+|setNavigation|String|none|Sets which URL to render in the central content pane|
+
+
+
+
