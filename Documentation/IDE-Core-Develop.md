@@ -11,8 +11,6 @@ The Core IDE module is available under the `openiot/ui/ide/ide.core/` folder
 ## Deploy From the Source Code
 If you have not yet done so, you must configure Maven before testing the IDE Core deployment. After that: 
 
-### Start the JBoss
-Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile.
 
 ### Start the JBoss
 Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile
@@ -22,12 +20,16 @@ Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web P
     * For Linux:   `JBOSS_HOME/bin/standalone.sh`
     * For Windows: `JBOSS_HOME\bin\standalone.bat`
 
-* Build and deploy the IDE Core. NOTE: The following build command assumes that you have configured your Maven user settings. If you have not, you must include Maven setting arguments in the command line.
-    1. Make sure you have started the JBoss Server as described above.
-    2. Open a command line terminal and navigate to the root directory of the IDE project containing the pom.xml.
-    3. Type this command to build and deploy the archive:
-	`mvn clean package jboss-as:deploy`
-    4. This will deploy `target/ide.core.war` to the running instance of the server.
+### Build and deploy the IDE Core. 
+> NOTE: The following build command assumes that you have configured your Maven user settings. If you have not, you must include Maven setting arguments in the command line.
+
+1. Make sure you have started the JBoss Server as described above.
+
+1. Open a command line terminal and navigate to the root directory of the IDE project containing the pom.xml.
+
+1. Type this command to build and deploy the archive: `mvn clean package jboss-as:deploy`
+
+1. This will deploy `target/ide.core.war` to the running instance of the server.
 
 * Access the application 
     * The application will be running at the following URL: `http://localhost:8080/ide.core/`
