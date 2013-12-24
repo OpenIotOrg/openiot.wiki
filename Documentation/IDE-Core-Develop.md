@@ -10,7 +10,7 @@ The Core IDE module is available under the “openiot/ui/ide/ide.core/” folder
 ### JBoss AS 6.0
 Deploy: To deploy the scheduler on JBoss AS 6.0, copy the `ide.core.war` to the server's `deploy` directory.
 
-Undeploy: Remove the app war `scheduler.core.war` from the JBoss deploy directory while the server is running.
+Undeploy: Remove the app war `ide.core.war` from the JBoss deploy directory while the server is running.
 ### JBoss AS 7.0
 **Deploy**: To deploy the scheduler on JBoss AS 7.0, copy the `ide.core.war` to the server's `standalone/deployments` directory.
 
