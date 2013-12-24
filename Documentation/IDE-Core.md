@@ -21,4 +21,4 @@ The Web application is implemented according to the single-page-design principle
 The layout of the Web application (which is depicted in the figure below) is relatively simple since its responsibilities at the moment are simply navigation:
 
 <p align="center">
-[<align="center"><img src="Documentation/images/ide-core/ide-web-resources-layout.png" width="500">](Documentation/images/ide-core/ide-layout.png)
+[<align="center"><img src="Documentation/images/ide-core/ide-web-resources-layout.png" width="600">](Documentation/images/ide-core/ide-layout.png)
