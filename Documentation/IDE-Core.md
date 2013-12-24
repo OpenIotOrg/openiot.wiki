@@ -32,7 +32,7 @@ The class diagram for the Web application contains a single class which has the 
 
 ## IDE API
 |Service Name| Input| Output| Info|
-|-----------------------------|----|-----|--------------|
+|-------|----|-----|--------------|
 |init|none|none|Used to initialize the Session Scoped bean with its starting values.|
 |isLoaded|String|Boolean|Used to scan the HashMap which holds which components are displayed and determines whether to display the link for the particular component|
 |getNavigation|none|String|Retrieves which URL to  render in the central content pane|
