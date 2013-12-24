@@ -24,11 +24,8 @@ Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web P
 > NOTE: The following build command assumes that you have configured your Maven user settings. If you have not, you must include Maven setting arguments in the command line.
 
 1. Make sure you have started the JBoss Server as described above.
-
 1. Open a command line terminal and navigate to the root directory of the IDE project containing the pom.xml.
-
 1. Type this command to build and deploy the archive: `mvn clean package jboss-as:deploy`
-
 1. This will deploy `target/ide.core.war` to the running instance of the server.
 
 ### Access the application 
