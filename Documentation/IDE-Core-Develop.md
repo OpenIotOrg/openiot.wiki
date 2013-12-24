@@ -5,7 +5,7 @@ The requirements for this project is Java 7.0 (Java SDK 1.7) or higher, Maven 3.
 To download the IDE source code, use your favourite git client and pull the code from one of the following links:
 * HTTPS: https://github.com/OpenIotOrg/openiot.git
 * SSH: git@github.com:OpenIotOrg/openiot.git
-The Core IDE module is available under the “openiot/ui/ide/ide.core/” folder
+The Core IDE module is available under the `openiot/ui/ide/ide.core/` folder
 
 ### JBoss AS 6.0
 Deploy: To deploy the scheduler on JBoss AS 6.0, copy the `ide.core.war` to the server's `deploy` directory.
