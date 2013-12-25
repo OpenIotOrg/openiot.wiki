@@ -14,8 +14,8 @@ Notes on installing Virtuoso-Opensource7 on Ubuntu
 Checkinstall will make a debian package from the changes made by the command `make install`. If you prefer you can also just use `sudo make install` instead.
 Now virtuoso is installed. Next is setting up a user and starting virtuoso:
 
-    useradd virtuoso --home /usr/local/virtuoso-opensource
-    chown -R virtuoso /usr/local/virtuoso-opensource
+    sudo useradd virtuoso --home /usr/local/virtuoso-opensource
+    sudo chown -R virtuoso /usr/local/virtuoso-opensource
     cd /usr/local/virtuoso-opensource/var/lib/virtuoso/db
     sudo -H -u virtuoso ../../../../bin/virtuoso-t -f &
 
