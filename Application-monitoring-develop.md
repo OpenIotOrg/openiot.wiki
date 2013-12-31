@@ -7,9 +7,9 @@ In order to include JavaMelody as a dependency in the IDE, the following code sn
 
 `
 <dependency>
-	<groupId>net.bull.javamelody</groupId>
-	<artifactId>javamelody-core</artifactId>
-	<version>1.47.0</version>
+    <groupId>net.bull.javamelody</groupId>
+    <artifactId>javamelody-core</artifactId>
+    <version>1.47.0</version>
 </dependency>
 `
 In a non-Maven project, the JavaMelody .jar files and the libraries dependencies may be downloaded from the following URL https://code.google.com/p/javamelody/
