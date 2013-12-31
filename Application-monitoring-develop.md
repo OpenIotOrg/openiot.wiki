@@ -15,4 +15,4 @@ In order to include JavaMelody as a dependency in the IDE, the following code sn
 In a non-Maven project, the JavaMelody .jar files and the libraries dependencies may be downloaded from the following URL https://code.google.com/p/javamelody/
 
 ## Deploy From the Source Code
-As mentioned above, JavaMelody is integrated into the IDE host environment, so no separate deployment is necessary. The steps explained in the [IDE-CORE](https://github.com/OpenIotOrg/openiot/wiki/IDE-Core-Develop) section, deploy the JavaMelody library along with the IDE.
+As mentioned above, JavaMelody is integrated into the IDE host environment, so no separate deployment is necessary. The steps explained in the [Ide-Core](https://github.com/OpenIotOrg/openiot/wiki/IDE-Core-Develop) section of this wiki, also deploy the JavaMelody library along with the IDE.
