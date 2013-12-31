@@ -2,8 +2,8 @@
 ##Introduction
 Monitoring is one of the main functionalities of the OpenIoT Host Environment (IDE). The monitoring module uses the JavaMelody library to implement the relevant functionality. [Java Melody](https://code.google.com/p/javamelody/) can be configured to provide monitoring information for the entire Host Environment, as well as each individual component. 
 
- * [[Use|Application-Monitoring-Use]]
- * [[Develop|Application-Monitoring-Develop]]
+ * [Use|Application-Monitoring-Use
+ * [Develop|Application-Monitoring-Develop]
 
 More specifically, JavaMelody can:
 * provide facts about the average response times and number of executions
