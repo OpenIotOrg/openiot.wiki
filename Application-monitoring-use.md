@@ -37,3 +37,15 @@ By clicking on the "details" link in bottom right corner of the above figure, we
 
 <p align="center">
 [<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-statistics-detailed.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-statistics-detailed.png)
+
+Further down, we can view (Figure 49 below) system and thread information as well as execute some JVM and Container commands such as:
+* Execute the Java Garbage Collector
+* Generate a Heap Dump
+* View memory histogram
+* Invalidate HTTP sessions
+* View HTTP sessions
+* View deployment descriptor
+* View MBeans
+* View OS processes
+* JNDI tree
+
