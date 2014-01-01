@@ -21,6 +21,6 @@ In the below, we can see the available monitoring options according to the deplo
 By clicking on a monitoring option, we get a screen such as the one depicted in the figure below.
 
 <p align="center">
-[<align="center"><img src="Documentation/images/runtime-Monitoring/rtm-monitoring-options.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-graphs.png)
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-graphs.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-graphs.png)
 
 
