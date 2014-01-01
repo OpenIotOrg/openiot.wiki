@@ -15,6 +15,7 @@ By deploying the IDE Core module, the integrated Application Monitoring Module i
 ## Manual 
 In the below, we can see the available monitoring options according to the deployed components:
 
+### Module Monitoring
 <p align="center">
 [<align="center"><img src="Documentation/images/runtime-Monitoring/rtm-monitoring-options.png" width="222">](Documentation/images/runtime-monitoring/rtm-monitoring-options.png)
 
@@ -28,6 +29,7 @@ Charts like the ones on the figure the above display various statistics concerni
 <p align="center">
 [<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-graphs-detailed.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-graphs-detailed.png)
 
+### General Statistics
 Further down from the initial monitor screen, we can see various general statistics collected by JavaMelody. An example is in the figure below:
 
 <p align="center">
@@ -38,7 +40,8 @@ By clicking on the "details" link in bottom right corner of the above figure, we
 <p align="center">
 [<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-statistics-detailed.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-statistics-detailed.png)
 
-Further down, we can view (Figure 49 below) system and thread information as well as execute some JVM and Container commands such as:
+### System and Thread Details
+Further down, we can view system and thread information as well as execute some JVM and Container commands such as:
 * Execute the Java Garbage Collector
 * Generate a Heap Dump
 * View memory histogram
@@ -49,3 +52,15 @@ Further down, we can view (Figure 49 below) system and thread information as wel
 * View OS processes
 * JNDI tree
 
+<p align="center">
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-system-info.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-system-info.png)
+
+Additionally we can view further detailed information concerning **System and Threads**. By clicking on “System Details”, we get the screen, below, which provides us with JVM and OS-related information.
+
+<p align="center">
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-details-info.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-system-details.png)
+
+Similarly, we get the following screen by clicking on “Thread Details” which provides information related to the threads running on the OS.
+ 
+<p align="center">
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-details-info.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-thread-details.png)
