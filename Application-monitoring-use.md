@@ -58,9 +58,9 @@ Further down, we can view system and thread information as well as execute some 
 Additionally we can view further detailed information concerning **System and Threads**. By clicking on “System Details”, we get the screen, below, which provides us with JVM and OS-related information.
 
 <p align="center">
-[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-details-info.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-system-details.png)
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-system-details.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-system-details.png)
 
 Similarly, we get the following screen by clicking on “Thread Details” which provides information related to the threads running on the OS.
  
 <p align="center">
-[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-details-info.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-thread-details.png)
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-thread-details.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-thread-details.png)
