@@ -1,6 +1,5 @@
 ## System Requirements
 The requirements for this project is Java 7.0 (Java SDK 1.7) or higher, Maven 3.0 or higher. The application this project produces is designed to be run on JBoss Enterprise Application Platform 6 or JBoss AS 7.1. 
-
 ## Download
 JavaMelody is already declared as a dependency in the Host Environment (IDE) module’s pom.xml. Therefore, no particular action is needed to download JavaMelody for the specific project.
 In order to include JavaMelody as a dependency in the IDE, the following code snippet has been added to pom.xml.
