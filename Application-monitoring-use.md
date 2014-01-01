@@ -23,4 +23,17 @@ By clicking on a monitoring option, we get a screen such as the one depicted in 
 <p align="center">
 [<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-graphs.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-graphs.png)
 
+Charts like the ones on the figure the above display various statistics concerning a particular module. By clicking on one of the charts we get a more detailed statistics representation, such as the one below:
 
+<p align="center">
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-graphs-detailed.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-graphs-detailed.png)
+
+Further down from the initial monitor screen, we can see various general statistics collected by JavaMelody. An example is in the figure below:
+
+<p align="center">
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-statistics.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-statistics.png)
+
+By clicking on the "details" link in bottom right corner of the above figure, we can see more details concerning the various statistic groups as shown below:
+
+<p align="center">
+[<align="center"><img src="Documentation/images/runtime-monitoring/rtm-monitoring-statistics-detailed.png" width="700">](Documentation/images/runtime-monitoring/rtm-monitoring-statistics-detailed.png)
