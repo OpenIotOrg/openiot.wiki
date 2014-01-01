@@ -13,7 +13,7 @@ By deploying the IDE Core module, the integrated Application Monitoring Module i
 **Undeploy**: To undeploy the application, you need to remove the `.deployed` marker file that is generated upon successful deployment of the Core IDE module.
 
 ## Manual 
-In the below, we can see the available monitoring options according to the deployed components:
+In the figure below, we can see the available monitoring options provided by the navigation menu according to the deployed components:
 
 ### Module Monitoring
 <p align="center">
