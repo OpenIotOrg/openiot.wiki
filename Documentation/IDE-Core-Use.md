@@ -1,6 +1,7 @@
 ## System requirements
 The IDE Core supports any modern Web browser (Chrome, Firefox, Safari, Opera, Internet Explorer > IE8).
 
+## Deployment/Undeployment
 ### JBoss AS 6.0
 **Deploy:** To deploy the scheduler on JBoss AS 6.0, copy the `ide.core.war` to the server's `deploy` directory.
 
