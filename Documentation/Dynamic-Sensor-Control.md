@@ -12,7 +12,7 @@ The following UML depicts the classes comprised in the Dynamic Sensor Control Mo
 
 
 <p align="center">
-[<align="center"><img src="Documentation/images/dynamic-sensor-control/dsc-uml.png" width="700">](Documentation/images/dynamic-sensor-control/dsc-uml.png)
+[<align="center"><img src="Documentation/images/dynamic-sensor-control/dsc-uml.png" width="500">](Documentation/images/dynamic-sensor-control/dsc-uml.png)
 
 ###Class Components
 The following section contains tables that analyse various class methods of the module’s components.
