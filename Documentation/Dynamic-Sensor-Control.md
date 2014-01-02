@@ -77,13 +77,14 @@ The **SparqlClient** class is responsible for establishing a connection with the
 
 Concerning the Dynamic Sensor Module itself, there is a limited set of functionalities that can be configured in the `conf/lsm_config.properties` file. The file contains the following lines that concern the specific module.
 
-```xml
+```properties
 #DynamicControl
 functionalGraph = http://lsm.deri.ie/OpenIoT/guest/functionaldata#
 endPoint = http://lsm.deri.ie/sparql
 virtualSensorsDir = virtual-sensors
 availableSensorsDir = virtual-sensors/LSM
 dynamicControl = true
+
 #enter frequency of dynamic sensor control in minutes
 dynamicControlPeriod = 5
 ```
