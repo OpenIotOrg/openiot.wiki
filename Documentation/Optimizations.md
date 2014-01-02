@@ -6,11 +6,11 @@ At the same time, a periodic timed task is running on the X-GSN module, which is
 
 This process is illustrated in the sequence diagram in Figure 26 and flow chart diagram in Figure 27.
 
-### Indirect Dynamic Sensor Control Sequence Diagram.
+#### Indirect Dynamic Sensor Control Sequence Diagram.
 <p align="center">
 [<align="center"><img src="Documentation/images/resource-optimization/ro-sequence-diagram.png" width="610">](Documentation/imagesresource-optimization/ro-sequence-diagram.png)
 
-### Indirect Dynamic Sensor Control Flow Chart.
+#### Indirect Dynamic Sensor Control Flow Chart.
 <p align="center">
 [<align="center"><img src="Documentation/images/resource-optimization/ro-flow-chart.png" width="222">](Documentation/imagesresource-optimization/ro-flow-chart.png)
 
@@ -21,9 +21,9 @@ The above process is expected to result in significant bandwidth conservation, s
 To implement the Dynamic Sensor Control functionality, the X-GSN module needed support a basic API that activates/deactivates virtual-sensors programmatically. The original GSN framework does not support such an API, and sensor activation / deactivation is performed by copying or removing accordingly the virtual sensor .xml and metadata files, from the virtual-sensors directory within the GSN source folder. 
 In order not to temper with the existing code, an independent module for has been implemented that performs the Dynamic Sensor Control functionality.
 The module’s functionality can be described briefly as follows:
-•	By querying the LSM-Light, an ArrayList<String> of active sensor names are obtained
-•	Then the module scans the virtual-sensors directory for all .xml files constructs a HashMap<String, File>, that maps sensor id Strings which are obtained from the name property in the <sensor>.xml.metadata file, with File Objects that correspond the virtual-sensor names
-•	The module scans the available virtual sensors from the LSM-Light folder in the X-GSN module, again mapping sensor id’s with corresponding files.
-•	The ArrayList<String> obtained from the query on the LSM-Light is compared with the first HashMap<String, File>. Any sensor names located in the HashMap but not in the SPARQL query ArrayList are deactivated. This is performed by deleting the corresponding .xml and .xml.metadata files from the directory
-•	Finally the ArrayList<String> obtained from the SPARQL query is compared with the available sensors and activates them by copying the corresponding files to the virtual-sensors directory
-•	This functionality is embedded in a TimerTask class (the DynamicControlTask class) that is executed in predefined intervals
+* By querying the LSM-Light, an`ArrayList<String>` of active sensor names are obtained
+* Then the module scans the virtual-sensors directory for all `.xml` files constructs a `HashMap<String, File>`, that maps sensor id Strings which are obtained from the name property in the `<sensor>.xml.metadata` file, with File Objects that correspond the virtual-sensor names
+* The module scans the available virtual sensors from the LSM-Light folder in the X-GSN module, again mapping sensor id’s with corresponding files.
+* The `ArrayList<String>` obtained from the query on the LSM-Light is compared with the first `HashMap<String, File>`. Any sensor names located in the HashMap but not in the SPARQL query ArrayList are deactivated. This is performed by deleting the corresponding `.xml` and `.xml.metadata` files from the directory
+* Finally the `ArrayList<String>` obtained from the SPARQL query is compared with the available sensors and activates them by copying the corresponding files to the virtual-sensors directory
+* This functionality is embedded in a TimerTask class (the DynamicControlTask class) that is executed in predefined intervals
