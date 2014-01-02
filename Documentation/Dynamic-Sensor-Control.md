@@ -2,7 +2,7 @@
 In the context of Resource Sharing & Management functionalities, a Dynamic Sensor Control module has been developed that extends the X-GSN module. The functionality of this module periodically queries the LSM-Light for the active sensors and activates/deactivates the relevant virtual sensors on the X-GSN module. In order to implement the module it was necessary to provide an extension to the API of X-GSN that would perform these queries that identify the currently active sensors. 
 
 ##Download, Deploy and Run
-The current module is embedded in the X-GSN module, therefore the process to download, install and run this module is already handled when performing the same process with X-GSN. Refer to the [X-GSN section]([[X-GSN]]) for specific details.
+The current module is embedded in the X-GSN module, therefore the process to download, install and run this module is already handled when performing the same process with X-GSN. Refer to the [X-GSN]([[X-GSN]]) for specific details.
 
 ## Source Code Analysis
 This section describes the architecture of the Dynamic Sensor Control code. Figure 30 represents the UML class diagram that facilitates the Sensor Use Identification functionality (identify the X-GSN sensors that are used in the queries, and activate/deactivate virtual-sensors accordingly).
