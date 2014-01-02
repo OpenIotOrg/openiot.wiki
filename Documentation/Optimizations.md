@@ -4,7 +4,7 @@ The module responsible for streaming from sensors to the LSM-Light is X-GSN. In 
 As the name of the module implies, the control (activation/deactivation) of a sensor is not to be controlled directly from the user. Rather, a user announces the creation of a service which makes use of a group of sensors, to the Request Definition module. The request is forwarded to the Scheduler which in turn creates a SPARQL triplet of a “serviceID HAS sensorID” format on the LSM-Light, which is represented by the sensorServiceRelation entity, stating which sensors a particular service is intending to use.
 At the same time, a periodic timed task is running on the X-GSN module, which is responsible for direct sensor management, querying the particular triple on the LSM-Light repository, in order to determine which sensors are being currently announced/ requested by users. The task compares the query results from the triplets, with the list of virtual-sensors that are currently active on the X-GSN module. Then X-GSN  activates virtual sensors that have been found by the query but are not active on the module and deactivate the virtual sensors that are active on the module but have not been found in the query.
 
-This process is illustrated in the sequence and flow chart diagrams below:
+The above process is illustrated in the sequence and flow chart diagrams below:
 
 ### Indirect Dynamic Sensor Control Sequence Diagram.
 <p align="center">
