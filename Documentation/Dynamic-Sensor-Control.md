@@ -19,5 +19,5 @@ The following tables analyse various class methods of the module’s components.
 
 |Service Name| Input          | Output      | Info|
 |------------|----------------|-------------|-----------------------------------------------------------|
-|parse       |TupleQueryResult|Collection<T>|This method should be implemented by any class implementing the Parser<T> Interface|
+|parse       :|TupleQueryResult|Collection<T>|This method should be implemented by any class implementing the Parser<T> Interface|
 // TABLE
