@@ -11,7 +11,8 @@ This section describes the architecture of the Dynamic Sensor Control code. Figu
 The following UML depicts the classes comprised in the Dynamic Sensor Control Module. The Parser interface and the SensorParser implementation class are in charge of parsing the RDF metadata in LSM-Light, and extract the identifiers of the virtual sensors. The DynamicControlTask class encapsulates the operations of activation and de-activation of virtual sensors. It has a SparqlClient attached to be able to pose SPARQL queries, get results (which can be later parsed) and get the virtual sensor identifiers to activate or de-activate.
 
 
-// UML
+<p align="center">
+[<align="center"><img src="Documentation/images/dynamic-sensor-control/dsc-uml.png" width="700">](Documentation/images/dynamic-sensor-control/dsc-uml.png)
 
 ###Class Components
 The following section contains tables that analyse various class methods of the module’s components.
