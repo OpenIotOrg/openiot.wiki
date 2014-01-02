@@ -19,7 +19,7 @@ The following tables analyse various class methods of the module’s components.
 
 |Service Name| Input          | Output      | Info|
 |------------|----------------|-------------|---------------------------------------------|
-|parse       |TupleQueryResult|Collection<T>|This method should be implemented by any class implementing the Parser<T> Interface|
+|parse       |TupleQueryResult|`Collection<T>`|This method should be implemented by any class implementing the Parser<T> Interface|
 
 
 The **Parser **interface is part of the Strategy Design Pattern that is used to manage various Parser subclasses that are used from the SparqlClient. Each class implementing this interface returns a Collection of the type defined at runtime.
