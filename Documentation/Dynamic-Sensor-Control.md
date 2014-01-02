@@ -18,6 +18,50 @@ The following tables analyse various class methods of the module’s components.
 <p align="center">**Parser**
 
 |Service Name| Input          | Output      | Info|
-|------------|----------------|-------------|-----------------------------------------------------------|
-|parse       :|TupleQueryResult|Collection<T>|This method should be implemented by any class implementing the Parser<T> Interface|
-// TABLE
+|------------|----------------|-------------|---------------------------------------------|
+|parse       |TupleQueryResult|Collection<T>|This method should be implemented by any class implementing the Parser<T> Interface|
+
+
+The **Parser **interface is part of the Strategy Design Pattern that is used to manage various Parser subclasses that are used from the SparqlClient. Each class implementing this interface returns a Collection of the type defined at runtime.
+
+<p align="center">**ParserFactory**
+
+|Service Name| Input          | Output      | Info|
+|------------|----------------|-------------|---------------------------------------------|
+|SENSOR_PARSER|void|SensorParser|Sensor parser implements the Parser<String> interface meaning that the parse method returns a Collection of Strings|
+
+**ParserFactory** implements a Static Factory Design pattern that creates objects that implement the   `Parser<T>` interface. 
+
+<p align="center">**SensorParser**
+
+|Service Name| Input          | Output      | Info|
+|------------|----------------|-------------|---------------------------------------------|
+|parse|TupleQueryResult|Collection<String>|Simply calls the parseTQR method|
+|parseTQR|TupleQueryResult|Collection<String>|Implementation of the actual parsing functionality|
+
+SensorParser implements a `Parser<String>` interface and is the only concrete implementation at the moment. Sensor parser parses TupleQueryResults and returns Strings that represent a sensor ID. The parser is executed over the SPARQL query results from LSM-Light.
+
+
+<p align="center">**DynamicControlTask (Singleton)**
+
+|Service Name| Input          | Output      | Info|
+|------------|----------------|-------------|---------------------------------------------|
+|run|void|void|This is the main method of the class that is executed once a timer starts it|
+|activateSensor|File|void|Copies active sensors from the LSM-Light directory to the virtual-sensors directory|
+|deactivateSensor|File|void|Deletes inactive sensors from the virtual-sensors directory|
+|getGSNSensors|String|Map<String, File>|Retrieves GSN sensors from the specified path|
+|loadSparqlClient|void|SparqlClient|Initializes the sparql client|
+|getInstance|void| |Retrieves the singleton instance|
+
+**DynamicControlTask** is the class providing the main dynamic sensor control functionality. Since it is desirable that only a single task of that type is running at a given time, it is implemented as a singleton. Other than that its’ main responsibilities are using the SparqlClient class to query the LSM-Light for active sensors and activate/deactivate the corresponding virtual sensors. The activateSensor and deactivateSensor method implements the copy and activation of sensors, if they are announced in LSM-Light. Conversely, the deactivate Sensor deletes inactive sensors in X-GSN, thus optimizing the use of resources in the system.
+
+<p align="center">**DynamicControlTask (Singleton)**
+
+|Service Name| Input          | Output      | Info|
+|------------|----------------|-------------|---------------------------------------------|
+|run|void|void|This is the main method of the class that is executed once a timer starts it|
+|activateSensor|File|void|Copies active sensors from the LSM-Light directory to the virtual-sensors directory|
+|deactivateSensor|File|void|Deletes inactive sensors from the virtual-sensors directory|
+|getGSNSensors|String|Map<String, File>|Retrieves GSN sensors from the specified path|
+|loadSparqlClient|void|SparqlClient|Initializes the sparql client|
+|getInstance|void| |Retrieves the singleton instance|
