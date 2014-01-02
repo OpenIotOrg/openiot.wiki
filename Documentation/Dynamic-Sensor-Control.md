@@ -14,7 +14,7 @@ The following UML depicts the classes comprised in the Dynamic Sensor Control Mo
 // UML
 
 ###Class Components
-The following tables analyse various class methods of the module’s components.
+The following section contains tables that analyse various class methods of the module’s components.
 <p align="center">**Parser**
 
 |Service Name| Input          | Output      | Info|
@@ -22,7 +22,7 @@ The following tables analyse various class methods of the module’s components.
 |parse       |TupleQueryResult|`Collection<T>`|This method should be implemented by any class implementing the Parser<T> Interface|
 
 
-The **Parser **interface is part of the Strategy Design Pattern that is used to manage various Parser subclasses that are used from the SparqlClient. Each class implementing this interface returns a Collection of the type defined at runtime.
+The **Parser** interface is part of the Strategy Design Pattern that is used to manage various Parser subclasses that are used from the SparqlClient. Each class implementing this interface returns a Collection of the type defined at runtime.
 
 <p align="center">**ParserFactory**
 
