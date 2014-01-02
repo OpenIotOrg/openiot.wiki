@@ -39,7 +39,7 @@ The **Parser** interface is part of the Strategy Design Pattern that is used to 
 |parse|TupleQueryResult|`Collection<String>`|Simply calls the parseTQR method|
 |parseTQR|TupleQueryResult|`Collection<String>`|Implementation of the actual parsing functionality|
 
-SensorParser implements a `Parser<String>` interface and is the only concrete implementation at the moment. Sensor parser parses TupleQueryResults and returns Strings that represent a sensor ID. The parser is executed over the SPARQL query results from LSM-Light.
+**SensorParser** implements a `Parser<String>` interface and is the only concrete implementation at the moment. Sensor parser parses TupleQueryResults and returns Strings that represent a sensor ID. The parser is executed over the SPARQL query results from LSM-Light.
 
 
 <p align="center">**DynamicControlTask (Singleton)**
