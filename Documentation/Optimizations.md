@@ -8,11 +8,11 @@ This process is illustrated in the sequence diagram in Figure 26 and flow chart 
 
 ### Indirect Dynamic Sensor Control Sequence Diagram.
 <p align="center">
-[<align="center"><img src="Documentation/images/resource-optimization/ro-sequence-diagram.png" width="610">](Documentation/imagesresource-optimization/ro-sequence-diagram.png)
+[<align="center"><img src="Documentation/images/resource-optimization/ro-sequence-diagram.png" width="610">](Documentation/images/resource-optimization/ro-sequence-diagram.png)
 
 ### Indirect Dynamic Sensor Control Flow Chart.
 <p align="center">
-[<align="center"><img src="Documentation/images/resource-optimization/ro-flow-chart.png" width="222">](Documentation/imagesresource-optimization/ro-flow-chart.png)
+[<align="center"><img src="Documentation/images/resource-optimization/ro-flow-chart.png" width="222">](Documentation/images/resource-optimization/ro-flow-chart.png)
 
 The above process is expected to result in significant bandwidth conservation, since sensors streams data only when they are actually used, as opposed to them streaming on a constant basis.
 
