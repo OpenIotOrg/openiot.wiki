@@ -90,3 +90,12 @@ dynamicControlPeriod = 5
 ```
 
 The properties that can be configured are explained as follows:
+
+|Property | Explanation
+|------------|----------
+|functionalGraph|The link to the RDF Graph that is to be queried
+|endPoint|An LSM-light endpoint that is used to establish the connection for the SparqlClient class
+|virtualSensorsDir|This is the folder where active virtual sensors (xml files) are expected to be found
+|availableSensorsDir|This is the folder where available virtual sensors (xml files) are expected to be found
+|dynamicControl|This property states if the Dynamic Control actives (True) or inactive (False). The default value is true
+|dynamicControlPeriod|This property states the time interval, which the LSM-Light query for active sensors (in minutes)
