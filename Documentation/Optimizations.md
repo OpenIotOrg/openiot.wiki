@@ -24,6 +24,6 @@ The module’s functionality can be described briefly as follows:
 * By querying the LSM-Light, an `ArrayList<String>` of active sensor names are obtained
 * Then the module scans the virtual-sensors directory for all `.xml` files constructs a `HashMap<String, File>`, that maps sensor id Strings which are obtained from the name property in the `<sensor>.xml.metadata` file, with File Objects that correspond the virtual-sensor names
 * The module scans the available virtual sensors from the LSM-Light folder in the X-GSN module, again mapping sensor id’s with corresponding files.
-* The `ArrayList<String>` obtained from the query on the LSM-Light is compared with the first `HashMap<String, File>`. Any sensor names located in the HashMap but not in the SPARQL query ArrayList are deactivated. This is performed by deleting the corresponding .xml and .xml.metadata files from the directory
+* The `ArrayList<String>` obtained from the query on the LSM-Light is compared with the first `HashMap<String, File>`. Any sensor names located in the HashMap but not in the SPARQL query ArrayList are deactivated. This is performed by deleting the corresponding `.xml` and `.xml.metadata` files from the directory
 * Finally the `ArrayList<String>` obtained from the SPARQL query is compared with the available sensors and activates them by copying the corresponding files to the virtual-sensors directory
 * This functionality is embedded in a TimerTask class (the DynamicControlTask class) that is executed in predefined intervals
