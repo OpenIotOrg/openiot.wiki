@@ -15,8 +15,7 @@ The following UML depicts the classes comprised in the Dynamic Sensor Control Mo
 
 ###Class Components
 The following tables analyse various class methods of the module’s components.
-**<<Interface>> Parser<T>**
-
+<p align="center">**Parser**
 |Service Name| Input| Output| Info|
 |-------|----|-----|--------------|
 |parse|TupleQueryResult|Collection<T>|This method should be implemented by any class implementing the Parser<T> Interface|
