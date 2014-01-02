@@ -1,4 +1,4 @@
-## Bandwidth Optimization through Indirect Sensor Control
+## Indirect Sensor Control
 The most commonly used resource and therefore the most significant source of bandwidth consumption on the OpenIOT platform, is expected to be the data streamed from the sensors to the users. This section describes an optimization strategy that addresses this issue and has been developed in the context Resource Sharing and Management functionalities.
 The module responsible for streaming from sensors to the LSM-Light is X-GSN. In the current implementation of X-GSN, once a sensor is activated it streams data continuously whether the data is actually needed from a service or not. This results in a misuse of available bandwidth. In order to address this issue, a module that applies Indirect Dynamic Sensor functionality has been implemented on top of the X-GSN module.
 As the name of the module implies, the control (activation/deactivation) of a sensor is not to be controlled directly from the user. Rather, a user announces the creation of a service which makes use of a group of sensors, to the Request Definition module. The request is forwarded to the Scheduler which in turn creates a SPARQL triplet of a “serviceID HAS sensorID” format on the LSM-Light, which is represented by the sensorServiceRelation entity, stating which sensors a particular service is intending to use.
@@ -8,7 +8,7 @@ This process is illustrated in the sequence and flow chart diagrams below:
 
 ### Indirect Dynamic Sensor Control Sequence Diagram.
 <p align="center">
-[<align="center"><img src="Documentation/images/resource-optimization/ro-sequence-diagram.png" width="610">](Documentation/images/resource-optimization/ro-sequence-diagram.png)
+[<align="center"><img src="Documentation/images/resource-optimization/ro-sequence-diagram.png" width="500">](Documentation/images/resource-optimization/ro-sequence-diagram.png)
 
 ### Indirect Dynamic Sensor Control Flow Chart.
 <p align="center">
