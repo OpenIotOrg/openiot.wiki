@@ -51,7 +51,7 @@ SensorParser implements a `Parser<String>` interface and is the only concrete im
 |deactivateSensor|File|void|Deletes inactive sensors from the virtual-sensors directory|
 |getGSNSensors|String|`Map<String, File>`|Retrieves GSN sensors from the specified path|
 |loadSparqlClient|void|SparqlClient|Initializes the sparql client|
-|getInstance|void| |Retrieves the singleton instance|
+|getInstance|void|void |Retrieves the singleton instance|
 
 **DynamicControlTask** is the class providing the main dynamic sensor control functionality. Since it is desirable that only a single task of that type is running at a given time, it is implemented as a singleton. Other than that its’ main responsibilities are using the SparqlClient class to query the LSM-Light for active sensors and activate/deactivate the corresponding virtual sensors. The activateSensor and deactivateSensor method implements the copy and activation of sensors, if they are announced in LSM-Light. Conversely, the deactivate Sensor service deletes inactive sensors in X-GSN, thus optimizing the use of resources in the system.
 
