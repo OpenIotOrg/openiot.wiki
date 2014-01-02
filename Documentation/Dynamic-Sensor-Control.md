@@ -8,10 +8,11 @@ The current module is embedded in the X-GSN module, therefore the process to dow
 This section describes the architecture of the Dynamic Sensor Control code. Figure 30 represents the UML class diagram that facilitates the Sensor Use Identification functionality (identify the X-GSN sensors that are used in the queries, and activate/deactivate virtual-sensors accordingly).
 
 ### UML Diagram
-The following UML depicts the classes comprised in the Dynamic Sensor Control Module. The Parser interface and the SensorParser implementation class are in charge of parsing the RDF metadata in LSM-Light, and extract the identifiers of the virtual sensors. The DynamicControlTask class encapsulates the operations of activation and de-activation of virtual sensors. It has a SparqlClient attached to be able to pose SPARQL queries, get results (which can be later parsed) and get the virtual sensor identifiers to activate or de-activate.
+The following UML diagram depicts the classes that comprise the Dynamic Sensor Control Module. The Parser interface and the SensorParser implementation class are in charge of parsing the RDF metadata in LSM-Light, and extract the identifiers of the virtual sensors. The DynamicControlTask class encapsulates the operations of activation and de-activation of virtual sensors. It has a SparqlClient attached to be able to pose SPARQL queries, get results (which can be later parsed) and get the virtual sensor identifiers to activate or de-activate.
 
 
-// UML
+<p align="center">
+[<align="center"><img src="Documentation/images/dynamic-sensor-control/dsc-uml.png" width="500">](Documentation/images/dynamic-sensor-control/dsc-uml.png)
 
 ###Class Components
 The following section contains tables that analyse various class methods of the module’s components.
