@@ -1,5 +1,5 @@
 ## Main Released Functionalities and Services
-In the context of T5.2 Resource Sharing & Management, a Dynamic Sensor Control module has been developed in order to extend the X-GSN module’s functionality. The functionality of this module periodically queries the LSM-Light for the active sensors and activates/deactivates the relevant virtual sensors on the X-GSN module. In order to implement the module it was necessary to provide an extension to the API of X-GSN that would perform these queries that identify the currently active sensors. 
+In the context of Resource Sharing & Management functionalities, a Dynamic Sensor Control module has been developed that extends the X-GSN module. The functionality of this module periodically queries the LSM-Light for the active sensors and activates/deactivates the relevant virtual sensors on the X-GSN module. In order to implement the module it was necessary to provide an extension to the API of X-GSN that would perform these queries that identify the currently active sensors. 
 
 ##Download, Deploy and Run
 The current module is embedded in the X-GSN module, therefore the process to download, install and run this module is already handled when performing the same process with X-GSN. Refer to the [X-GSN section]([[X-GSN]])for specific details.
