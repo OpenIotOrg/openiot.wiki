@@ -38,8 +38,8 @@
          * Use
          * Develop
       * [[Application Monitoring|Application-RunTime-Monitoring]]
-         * [[Use|Application-Monitoring-Use]]
-         * [[Develop|Application-Monitoring-Develop]]
+         * [[Use|Application-Runtime-Monitoring-Use]]
+         * [[Develop|Application-Runtime-Monitoring-Develop]]
       * [[Virtual Sensor Configuration & Monitoring]]
          * Use
          * Develop
