@@ -7,13 +7,18 @@ To download and use the OpenIoT platform's modules please follow the instruction
    * [[Use|Sensor-Data-Use]]   
 * [[X-GSN]]
    * [[Use|X-GSN-Use]]
-* [[Security]]
-   * Use
-        * [[Server|Security-Use-Server]]
-        * [[Client|Security-Use-Client]]
 * [[User Interfaces]]
+   * [[IDE Core|IDE-Core]]
+       * [[Use|IDE-Core-Use]]
    * [[Request Definition]]
        * [[Use|Request-Definition-Use]]
+   * [[Request-Presentation]]
+      * [[Use|Request-Presentation-Use]]
+   * [[Virtual Sensor Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
+      * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
+   * [[Application Monitoring|Application-RunTime-Monitoring]]
+      * [[Use|Application-Runtime-Monitoring-Use]]
+* [[OpenIoT Commons & Properties|Openiot-Commons-Library]]
 
 
 
