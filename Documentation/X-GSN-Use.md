@@ -25,8 +25,8 @@ In order to associate metadata with a virtual sensor, you need to create a metad
 
 ### Sample metadata file
     sensorName=opensense_1
-    dataGraph=http://lsm.deri.ie/OpenIoT/demo/sensordata#
-    metaGraph=http://lsm.deri.ie/OpenIoT/demo/sensormeta#
+    dataGraph=http://lsm.deri.ie/OpenIoT/sensordata#
+    metaGraph=http://lsm.deri.ie/OpenIoT/sensormeta#
     source=http://planetdata.epfl.ch:22002/gsn?REQUEST=113&name=opensense_1
     author=opensense
     sensorType=lausanne
@@ -35,10 +35,26 @@ In order to associate metadata with a virtual sensor, you need to create a metad
     sensorID=http://lsm.deri.ie/resource/1150805994572850
     registered=true
     fields=humidity,temperature
-    field.humidity.propertyName=Humidity
+    field.humidity.propertyName=http\://lsm.deri.ie/OpenIoT/Humidity
     field.humidity.unit=Percent
-    field.temperature.propertyName=Temperature
+    field.temperature.propertyName=http\://lsm.deri.ie/OpenIoT/Temperature
     field.temperature.unit=C
+
+The metadata file contains metadata about the virtual sensor. We describe some of the main fields:
+
+**sensorName**: name of the virtual sensor
+
+**dataGraph**: data graph in LSM, default http://lsm.deri.ie/OpenIoT/sensordata#
+
+**metaGraph**: metadata graph in LSM, default http://lsm.deri.ie/OpenIoT/sensormeta#
+
+**fields**: comma separated list of fields of this sensor
+
+**field.FIELD_NAME.propertyName**: URI of the FIELD_NAME property, e.g. if field si humidity, http\://lsm.deri.ie/OpenIoT/Humidity
+
+**field.FIELD_NAME.unit**; Unit of the FIELD_NAME, e.g. Celsius
+
+
 
 ## Registering sensors to LSM
 
@@ -53,6 +69,19 @@ Example:
 
     ./lsm-register.sh virtual-sensors/opensense1.xml.metadata
     lsm-register.bat virtual-sensors\opensense1.xml.metadata
+
+Make sure the data and metadata graphs defined in the xml.metadata file exist in LSM.
+
+To verify if the sensor has been registered in LSM, go to the Virtuoso SPARQL console: http://localhost:8890/conductor/
+
+GO to the SPARQL tab and issue the query
+
+`select * where {?s ?p ?o}`
+
+With the corresponding metadata graph (e.g.):
+
+`http://lsm.deri.ie/OpenIoT/sensordata#`
+
 
 ## Pushing data to LSM
 
