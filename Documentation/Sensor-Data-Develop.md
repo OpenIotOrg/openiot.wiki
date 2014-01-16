@@ -134,20 +134,9 @@ public class TestLSM {
          place.setLng(6.596818);
          sensor.setPlace(place);
          
-         /*
-          * Set sensor's author
-          * If you don't have LSM account, please visit LSM Home page (http://lsm.deri.ie) to sign up
-          */
-         User user = new User();
-         user.setUsername("sofiane");
-         user.setPass("sofiane");
-         sensor.setUser(user);
-         
          // create LSMTripleStore instance
-         LSMTripleStore lsmStore = new LSMTripleStore();
-         
-         //set user information for authentication
-         lsmStore.setUser(user);
+         String openiot_server = "http://lsm.deri.ie/lsm-light.server/"; //OpenIoT server host
+         LSMTripleStore lsmStore = new LSMTripleStore(openiot_server);
          
          //call sensorAdd method
          lsmStore.sensorAdd(sensor);
