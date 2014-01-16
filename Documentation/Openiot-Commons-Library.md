@@ -50,31 +50,31 @@ sdum.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
 
 **scheduler.core.lsm.openiotMetaGraph**
 
-_TODO:Add Description_
+We use this property, at the Scheduler module, to point to the Graph name that OpenIoT is using to store the sensors metadata.
 
 **scheduler.core.lsm.openiotDataGraph**
 
-_TODO:Add Description_
+We use this property, at the Scheduler module, to point to the Graph name that OpenIoT is using to store the sensors data.
 
 **scheduler.core.lsm.openiotFunctionalGraph**
 
-_TODO:Add Description_
+We use this property, at the Scheduler module, to point to the Graph name that OpenIoT is using to store the functional data (i.e. service description).
 
 **scheduler.core.lsm.access.username**
 
-_TODO:Add Description_
+The Username to access LSM-Light server.
 
 **scheduler.core.lsm.access.password**
 
-_TODO:Add Description_
+The Password to access LSM-Light server.
 
 **sdum.core.lsm.openiotFunctionalGraph**
 
-_TODO:Add Description_
+We use this property, at the Service Delivery & Utility Manager module, to point to the Graph name that OpenIoT is using to store the functional data (i.e. service description).
 
 **sdum.core.lsm.sparql.endpoint**
 
-_TODO:Add Description_
+We use this property, at the Service Delivery & Utility Manager module, to point to the LSM-Light server's SPARQL endpoint.
 
 ## Developer
 
