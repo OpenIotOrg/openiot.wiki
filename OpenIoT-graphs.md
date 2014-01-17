@@ -7,7 +7,7 @@ This graph is used to store OpenIoT sensor metadata.
 Graph URL: http://lsm.deri.ie/OpenIoT/sensormeta#
 2. Data graph:
 This graph is used to store OpenIoT sensor data.
-Graph URL: http://lsm.deri.ie/OpenIoT/sensormeta#
+Graph URL: http://lsm.deri.ie/OpenIoT/sensordata#
 3. Functional graph:
 This graph is for SDUM and Scheduler modules to store their ontology.
 Graph URL: http://lsm.deri.ie/OpenIoT/functionaldata#
