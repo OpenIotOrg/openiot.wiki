@@ -50,15 +50,15 @@ sdum.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
 
 **scheduler.core.lsm.openiotMetaGraph**
 
-We use this property, at the Scheduler module, to point to the Graph name that OpenIoT is using to store the sensors metadata.
+We use this property, at the Scheduler module, to point to the [Graph](https://github.com/OpenIotOrg/openiot/wiki/OpenIoT-graphs) name that OpenIoT is using to store the sensors metadata.
 
 **scheduler.core.lsm.openiotDataGraph**
 
-We use this property, at the Scheduler module, to point to the Graph name that OpenIoT is using to store the sensors data.
+We use this property, at the Scheduler module, to point to the [Graph](https://github.com/OpenIotOrg/openiot/wiki/OpenIoT-graphs) name that OpenIoT is using to store the sensors data.
 
 **scheduler.core.lsm.openiotFunctionalGraph**
 
-We use this property, at the Scheduler module, to point to the Graph name that OpenIoT is using to store the functional data (i.e. service description).
+We use this property, at the Scheduler module, to point to the [Graph](https://github.com/OpenIotOrg/openiot/wiki/OpenIoT-graphs) name that OpenIoT is using to store the functional data (i.e. service description).
 
 **scheduler.core.lsm.access.username**
 
@@ -70,7 +70,7 @@ The Password to access LSM-Light server.
 
 **sdum.core.lsm.openiotFunctionalGraph**
 
-We use this property, at the Service Delivery & Utility Manager module, to point to the Graph name that OpenIoT is using to store the functional data (i.e. service description).
+We use this property, at the Service Delivery & Utility Manager module, to point to the [Graph](https://github.com/OpenIotOrg/openiot/wiki/OpenIoT-graphs) name that OpenIoT is using to store the functional data (i.e. service description).
 
 **sdum.core.lsm.sparql.endpoint**
 
