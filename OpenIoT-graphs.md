@@ -15,13 +15,19 @@ Graph URL: http://lsm.deri.ie/OpenIoT/functionaldata#
 ### OpenIoT demo graphs:
 
 These graphs are used for demonstration purposes, which are:
+
 Meta graph: http://lsm.deri.ie/OpenIoT/demo/sensormeta#
+
 Data graph: http://lsm.deri.ie/OpenIoT/demo/sensordata#
+
 Functional graph: http://lsm.deri.ie/OpenIoT/demo/functionaldata#
 
 ###  OpenIoT guest graphs:
 
 These graph are for all type of OpenIoT users to test their data. It can be clear if necessary. 
+
 Meta graph: http://lsm.deri.ie/OpenIoT/guest/sensormeta#
+
 Data graph: http://lsm.deri.ie/OpenIoT/guest/sensordata#
+
 Functional graph: http://lsm.deri.ie/OpenIoT/guest/functionaldata# 
