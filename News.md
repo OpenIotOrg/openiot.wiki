@@ -1,4 +1,4 @@
-**(2, February, 2014)** OpenIoT presented it's first release at the "IoT Devroom" at [FOSDEM](https://fosdem.org/2014/schedule/event/deviot08/) 2014 on Sunday 2nd February 2014 with 100+ attendees. 
+**(2, February, 2014)** OpenIoT presented it's first release at the "IoT Devroom" at [FOSDEM](https://fosdem.org/2014/schedule/event/deviot08/) 2014 in Brussels on Sunday 2nd February 2014 with 100+ attendees (developers). Video to be available soon. 
 ***
 
 **(2, February, 2013)** OpenIoT will be presented in ([FOSDEM 2014](http://fosdem.org)), as part of IoT devroom organized for Sunday. 
