@@ -3,9 +3,7 @@
 
 **(29, January, 2014)** OpenIoT project received the Black Duck Open Source Rookies of the Year award and identify it as one of the 10 top new open source initiated in 2013
 See more at:
-[BlackDuck software](http://www.blackducksoftware.com/open-source-rookies#sthash.nk24GQGC.dpuf)
-
-[InfoWorld](http://www.infoworld.com/d/open-source-software/the-open-source-rookies-of-the-year-awards-235116)
+[BlackDuck software](http://www.blackducksoftware.com/open-source-rookies#sthash.nk24GQGC.dpuf) & [InfoWorld](http://www.infoworld.com/d/open-source-software/the-open-source-rookies-of-the-year-awards-235116)
 
 ***
 **(2, February, 2013)** OpenIoT will be presented in ([FOSDEM 2014](http://fosdem.org)), as part of IoT devroom organized for Sunday. 
