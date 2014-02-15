@@ -60,4 +60,4 @@ By default, it is assumed that the management console is deployed in a local JBo
 
 Likewise, it is assumed that the OpenIoT CAS is deployed locally and is accessible on [https://localhost:8443/openiot-cas](https://localhost:8443/openiot-cas). If this does not correspond to your setting, update `casOauthClient.casOAuthUrl` and `clientsRealm.permissionsURL` properties in `shiro.ini` file.
 
-Finally, it is recommended that you change the default secret that is used for _openiot-security-manager-app_.
+Finally, it is recommended that you change the default secret that is used for _openiot-security-manager-app_ (in `shiro.ini` and in OpenIoT CAS services).
