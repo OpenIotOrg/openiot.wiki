@@ -1,4 +1,4 @@
-We use OAuth2.0 enabled CAS server (version 3.5.2) for authentication and authorization. It has been configured to persist data in a MySQL server using `MySQL5InnoDBDialect` hibernate dialect. It has also been configured to perform username/password based authentication against a **USERS** table in MySQL.
+We use OAuth2.0 enabled CAS server (version 3.5.2) for authentication and authorization. It has been configured to persist data in a LSM-Light server.
 
 In order to modify the configuration of CAS, we use *Maven2 war overlay method*. This means that the files that we modify will replace the corresponding files in the standard CAS server war.
 
@@ -26,75 +26,6 @@ If you encounter the following error, follow the steps suggested [here][SunCertP
 SunCertPathBuilderException: Unable To Find Valid Certification Path To Requested Target
 ```
 Also you might find the solution for your ssl-related issues [here][SSL-ISSUES].
-
-
-### Adding MySQL Data Source
-This [article][AS7DS] explains how to configure a data source in JBoss AS 7. We first install MySQL JDBC driver as a module and then define the DataSource.
-
-1. Create directory structure `$jboss-home/modules/com/mysql/main`.
-2. Download and copy MySQL JDBC driver (in our case `mysql-connector-java-5.1.25-bin.jar`) to the _main_ directory created above.
-3. Create a `module.xml` file with the following content (modify the driver's *jar* name according to the version you have copied in the _main_ directory):
-```
-<?xml version="1.0" encoding="UTF-8"?>
-
-<!--
-  ~ JBoss, Home of Professional Open Source.
-  ~ Copyright 2010, Red Hat, Inc., and individual contributors
-  ~ as indicated by the @author tags. See the copyright.txt file in the
-  ~ distribution for a full listing of individual contributors.
-  ~
-  ~ This is free software; you can redistribute it and/or modify it
-  ~ under the terms of the GNU Lesser General Public License as
-  ~ published by the Free Software Foundation; either version 2.1 of
-  ~ the License, or (at your option) any later version.
-  ~
-  ~ This software is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
-  ~ Lesser General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU Lesser General Public
-  ~ License along with this software; if not, write to the Free
-  ~ Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
-  ~ 02110-1301 USA, or see the FSF site: http://www.fsf.org.
-  -->
-
-<module xmlns="urn:jboss:module:1.0" name="com.mysql">
-  <resources>
-    <resource-root path="mysql-connector-java-5.1.25-bin.jar"/>
-  </resources>
-  <dependencies>
-    <module name="javax.api"/>
-  </dependencies>
-</module>
-```
-
-4. In `$jboss-home/standalone/configutation/standalone.xml` add the following to __<datasources>__ and __<drivers>__ in `<subsystem xmlns="urn:jboss:domain:datasources:1.0">`
-``` 
-<datasource jndi-name="java:jboss/datasources/MySqlDS" pool-name="MySqlDS" enabled="true">
-	<connection-url>jdbc:mysql://localhost:3306/openiot</connection-url>
-	<driver>com.mysql</driver>
-	<transaction-isolation>TRANSACTION_READ_COMMITTED</transaction-isolation>
-	<pool>
-		<min-pool-size>10</min-pool-size>
-		<max-pool-size>100</max-pool-size>
-		<prefill>true</prefill>
-	</pool>
-	<security>
-		<user-name>openiot</user-name>
-		<password>openiot_pass</password>
-	</security>
-	<statement>
-		<prepared-statement-cache-size>32</prepared-statement-cache-size>
-		<share-prepared-statements>true</share-prepared-statements>
-	</statement>
-</datasource>
-```
-```
-<driver name="com.mysql" module="com.mysql">
-	<xa-datasource-class>com.mysql.jdbc.jdbc2.optional.MysqlXADataSource</xa-datasource-class>
-</driver>
-```
 
 ## CAS Server
 
