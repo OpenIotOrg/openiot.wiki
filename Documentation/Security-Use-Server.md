@@ -64,7 +64,7 @@ For deploying OpenIoT CAS server war in JBoss, use `mvn jboss-as:deploy`. Other 
 Each client has to be registered in CAS in order to be recognized for OAuth2.0. To Add a new client follow these steps:
 
 1. Go to <https://localhost:8443/openiot-cas/services/manage.html>
-2. Provide your username and password if you are redirected to the login form. Only users with role _ROLE\_ADMIN_ can access service manager. This can be configured through `userDetailsService` bean in _deployerConfigContext.xml_ and `cas.securityContext.serviceProperties.adminRoles` property in _cas.properties_ file.
+2. Provide your username and password if you are redirected to the login form. Only users with role _ROLE_ADMIN_ can access service manager. This can be configured through `userDetailsService` bean in _deployerConfigContext.xml_ and `cas.securityContext.serviceProperties.adminRoles` property in _cas.properties_ file.
 3. In the __Manage Services__ page, click on __Add New Service__.
 4. In the __Name__ field enter the _clientId_ of the client.
 5. In the __Service URL__ field enter the callback URL of the client. In case of using __buji-pac4j__ client library, it is something similar to `http://localhost:9080/callback?client_name=CasOAuthWrapperClient`.
