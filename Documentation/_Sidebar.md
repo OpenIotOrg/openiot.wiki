@@ -19,6 +19,7 @@
    * Use
         * [[Server|Security-Use-Server]]
         * [[Client|Security-Use-Client]]
+        * [[Console|Security-Use-Console]]
    * Develop
 * [[User Interfaces]]
    * [[IDE Core|IDE-Core]]
