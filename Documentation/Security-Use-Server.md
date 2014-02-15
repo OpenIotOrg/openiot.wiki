@@ -2,6 +2,8 @@ We use OAuth2.0 enabled CAS server (version 3.5.2) for authentication and author
 
 In order to modify the configuration of CAS, we use *Maven2 war overlay method*. This means that the files that we modify will replace the corresponding files in the standard CAS server war.
 
+The _security-server_ module depends on _utils.commons_ and _lsm-light.client_ components. Therefore, it is mandatory to install these components before trying to deploy the security-server module.
+
 
 ## Configuring JBoss
 Here we assume that JBoss AS7 is used in standalone mode. By `$jboss-home` we refer to JBoss AS7 directory.
@@ -55,7 +57,7 @@ We will explain how to manage these services later in this documentation.
 
 
 ### Deployment
-For deploying OpenIoT CAS server war in JBoss, use `mvn jboss-as:deploy`. Other goals of the jboss-as maven pluging are _redeploy_, _undeploy_, [etc][JBOSS-AS-MAVEN].
+For deploying OpenIoT CAS server war in JBoss, use `mvn jboss-as:deploy`. Other goals of the jboss-as maven pluging are _redeploy_, _undeploy_, [etc][JBOSS-AS-MAVEN]. If the deployment is successful, you must be able to see a web application called _openiot-cas_ deployed in JBoss.
 
 ### Managing Services in CAS
 Each client has to be registered in CAS in order to be recognized for OAuth2.0. To Add a new client follow these steps:
