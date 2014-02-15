@@ -34,15 +34,24 @@ Also you might find the solution for your ssl-related issues [here][SSL-ISSUES].
 2. If you need to change the default CAS server address ( _https://localhost:8443_ ), you can change the `server.name` property in _cas.properties_ file.
 3. For more information on configuring CAS server, please refer to the [official documents][CAS-DOCS].
 
-### Creating the OpenIoT Database in MySQL
-The OpenIoT database for authentication and authorization can be created using the SQL script located in _resources_ directory. We assume that user _openiot_ with password _openiot_pass_ exists and is granted all the necessary access rights to the _openiot_ database. If you define another username/password make sure that you modify the DataSource defined in JBoss. This script creates some default users, roles, permissions, and services. The most important user is the __admin__ user (with password _secret_) who can manage services in CAS. The following services exist in `RegisteredServiceImpl` table:
+### Exporting initial data into LSM
+In order to initialize LSM graph for security module, the following steps need to be followed:
+- Copy `security-server/src/test/resources/openiot.properties` file to `security-server/target/classes`. If necessary, first modify `security.lsm.sparql.endpoint` property.
+- Run `mvn exec:java` in security-server module.
+
+After successfully doing the above steps, some default users, roles, permissions, and services are created in the specified LSM graph. The most important user is the __admin__ user (with password _secret_) who can manage services in CAS. The following services are pre-defined:
 
 - **ServiceManager:** 
  This service is required for service management in CAS. The hostname and port in the _serviceId_ column can be changed if required.
 - **HTTP:**
  This service is required for OAuth2.0 support in CAS. The hostname and port in the _serviceId_ column can be changed if required.
-- **testkey1:**
- This is a test service for the purpose of demonstration. We will explain how to manage these services later in this documentation.
+- **testservice1:**
+ This is a test service for the purpose of demonstration.
+- **testservice2:**
+ This is a test service for the purpose of demonstration.
+- **openiot-security-manager-app:**
+ This service corresponds to the management console of the security&privacy module.
+We will explain how to manage these services later in this documentation.
 
 
 ### Deployment
