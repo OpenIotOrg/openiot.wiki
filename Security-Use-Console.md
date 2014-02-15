@@ -9,7 +9,7 @@ You can deploy the security console web application by running `mvn jboss-as:dep
 
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
 
-<TABLE style="width:80%" CELLPADDING=4 CELLSPACING=0>
+<TABLE style="width:80%" CELLPADDING=2 CELLSPACING=0>
 		<COL WIDTH="50%">
 		<COL WIDTH="50%">
 		<TR VALIGN=TOP>
