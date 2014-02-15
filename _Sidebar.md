@@ -1,57 +1,55 @@
-## Main
-* [[Home|https://github.com/OpenIotOrg/openiot/wiki]]
-* [[News]]
-* [[FAQ|Frequently-Asked-Questions]]
-
-## Learn
 * [[Documentation|Documentation]]
-* [[Supported Devices|Supported-Devices]]
+* [[Home|https://github.com/OpenIotOrg/openiot/wiki]]
+* [[Architecture|OpenIoT-Architecture]]
+* [[Scheduler|Global-Scheduler]]
+   * [[Use|Global-Scheduler-Use]]
+   * [[Develop|Global-Scheduler-Develop]]
+* [[Service Delivery & Utility Manager]]
+   * [[Use|SD&UM-Use]]
+   * [[Develop|SD&UM-Develop]]
+* [[Data Platform (LSM)]]
+   * [[Use|Sensor-Data-Use]]
+   * [[Develop|Sensor-Data-Develop]]        
+* [[X-GSN]]
+   * [[Use|X-GSN-Use]]
+   * [[Develop|X-GSN-Develop]]
+* [[Optimizations]]
+   * [[Dynamic Sensor Control|Dynamic-Sensor-Control]]
+* [[Security]]
+   * Use
+        * [[Server|Security-Use-Server]]
+        * [[Client|Security-Use-Client]]
+        * [[Console|Security-Use-Console]]
+   * Develop
+* [[User Interfaces]]
+   * [[IDE Core|IDE-Core]]
+       * [[Use|IDE-Core-Use]]
+       * [[Develop|IDE-Core-Develop]]
+   * [[Request Definition]]
+       * [[Use|Request-Definition-Use]]
+       * [[Develop|Request-Definition-Develop]]
+   * [[Request-Presentation]]
+      * [[Use|Request-Presentation-Use]]
+      * [[Develop|Request-Presentation-Develop]]
+   * [[Virtual Sensor Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
+      * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
+      * [[Develop|Virtual-Sensor-RDF-Schema-Editor-Develop]]
+   * [[Management, Monitoring & Editors]]
+      * [[Services Monitoring]]
+         * Use
+         * Develop
+      * [[Application Monitoring|Application-RunTime-Monitoring]]
+         * [[Use|Application-Runtime-Monitoring-Use]]
+         * [[Develop|Application-Runtime-Monitoring-Develop]]
+      * [[Virtual Sensor Configuration & Monitoring]]
+         * Use
+         * Develop
+      * [[Billing]]
+         * Use
+         * Develop
+* [[OpenIoT Commons & Properties|Openiot-Commons-Library]]
+* Standalone Platform Testing tools
+   * X-GSN Sensor Simulators
 * [[Deliverables]]
-* [[References]]
-
-
-## Users
-* [[User Instructions|User-Instructions]]
-* [[Downloads]]
+* [[Glossary and Terminology]]
 * [[Demos]]
-* [[Why OpenIoT]]
-* [[Licences]]
-
-
-
-## Developers
-* [[Developer Instructions]]
-* [[Source-Git|https://github.com/OpenIotOrg/openiot]]
-* [[Coding Guidelines]]
-* [[Eclipse Setup|Developer Setup Instructions Eclipse]]
-* [[Containers, Tools & Libs]]
-* [[Roadmap]]
-* [[Summer of Code]]
-* [[Best Practices]]
-
-
-## Community
-* [[Mailing Lists]]
-* [[Contributors]]
-* [[FP7 OpenIoT Project|http://openiot.eu/]]
-* [[GitHub|https://github.com/OpenIotOrg/openiot]]
-* [[OpenIoT@ohloh|https://www.ohloh.net/p/OpenIoT]]
-* [[Community Rules]]
-* [[OpenIoT Users]]
-* [[Stats]]
-
-## Other
-* [[Logos]]
-* [[Posters]]
-* [[Photo Album]]
-* [[Videos]]
-* [[Useful Links]]
-
-
--------------------------------------------------
-
--------------------------------------------------
-
-
-
-
