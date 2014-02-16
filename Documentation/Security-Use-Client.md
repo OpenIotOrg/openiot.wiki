@@ -66,10 +66,6 @@ securityManager.cacheManager = $cacheManager
 [roles]
 
 [urls]
-# The /login.jsp is not restricted to authenticated users (otherwise no one could log in!), but
-# the 'authc' filter must still be specified for it so it can process that url's
-# login submissions. It is 'smart' enough to allow those requests through as specified by the
-# shiro.loginUrl above.
 
 # NOTE: Order matters! The first match wins.
 
@@ -84,18 +80,20 @@ securityManager.cacheManager = $cacheManager
 /?*/** = casOauthRoles[ROLE_USER]
 ```
 
-The line `shiro.loginUrl = /login.jsp` is commented since have configured Shiro to use OAuth authentication and the user will be redirected to the login page on our OAuth server.
-`casOauthClient.casOAuthUrl` property specifies the address of the OAuth provider to which users will be redirected for authentication. 
-`casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_.
-`clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user.
+- `casOauthClient.casOAuthUrl` property specifies the address of the OAuth provider to which users will be redirected for authentication. 
+- `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_.
+- `clients.callbackUrl` is the URL that is called back by CAS server. It consists of the URL of your application followed by `/callback`.
+- `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 
-In the __[urls]__ section, we can define security rules using URL patterns. In the sample configuration file `/account/** = casOauthRoles[ROLE_USER]` indicates that for accessing all URLS under `/account/` the user must have _ROLE_USER_ which requires that the user be authenticated. `/** = anon` indicates that all other URLs can be accessed without the need for authentication. For more information on configuring Shiro please refere to its [official documents][SHIRO_DOCS].
+In the __[urls]__ section, we can define protection rules using URL patterns. In the sample configuration file, /signup.xhtml, /index.\*, /javax.faces.\*/\*\*, and /home.\* are configured to be accessible to users without requiring them to log in. /?\*/\*\* = casOauthRoles[ROLE_USER] signifies that all other resources are protected and are accessible only to authenticated users.
+/logout = logout and /callback = clientsFilter must be left as they are to provide logout capability and OAuth authentication.
+For more information on configuring Shiro please refere to its [official documents][SHIRO_DOCS].
 
 ### Manual Redirection
 Using access control rules in the __[urls]__ section of Shiro configuration file, is the easiest way to handle access to different resources of the web application. However, this can also be performed manually, for example in a servlet.
-The following code snippet in a servlet checks whether on not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OAuth provider).
+The following code snippet in a servlet checks whether on not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OpenIoT CAS).
 
-```
+```Java
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.subject.Subject;
 import org.openiot.security.client.AccessControlUtil;
@@ -106,19 +104,15 @@ Subject subject = SecurityUtils.getSubject();
 ```
 
 ### Checking for Permissions and Roles
-Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission using `org.openiot.security.client.AccessControlUtil` utility:
+Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission for the given service (e.g., current web application) using `org.openiot.security.client.AccessControlUtil` utility class:
 
 1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
 2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
-3. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class can be used to obtain more complex authorization information.
+3. `hasPermission(String permStr, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given permission or not
+4. `hasRole(String role, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given role or not
+3. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class is used by `AccessControlUtil` util for verifying permissions and roles
 
-There are two main methods in `AuthorizationManager`:
-
-1. `hasPermission(String permStr, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given permission or not
-2. `hasRole(String role, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given role or not
-
-
-`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considers the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
+`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considered as the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
 
 In order to learn more about how to use wildcard permissions please refer to Apache Shiro [documentation][Shiro-Permissions]. 
 
