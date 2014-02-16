@@ -3,6 +3,9 @@ The Security&Privacy modules comes with a management console which provides the 
 - Defining/managing roles for registered services
 - Assigning roles to users or revoking roles from users
 
+Role is a container for one or more permissions. Permissions cannot be directly assigned to users. Instead, they must be assigned to a role and then to grant that role to the users. Roles and permissions are defined per service. This means that for each service, we have to define its own set of permissions and roles.
+We use Apache Shiro's wildcard permission syntax to define the permissions. Please refer to the official [documentation](http://shiro.apache.org/permissions.html) for details information about wildcard permissions.
+
 For using the management console _security-server_ module must be deployed. Instructions for deploying the security-server module are [here](Security-Use-Server/). This web application is registered in OpenIoT CAS by the name of _openiot-security-manager-app_.
 
 You can deploy the security console web application by running `mvn jboss-as:deploy` in _security-management_ module. After successful deployment go to [http://localhost:8080/security.management/](http://localhost:8080/security.management/) for using security module management console. Log in with username __admin__, and password __secret__. This user has all the necessary permissions to manage users and permissions for all registered services.
