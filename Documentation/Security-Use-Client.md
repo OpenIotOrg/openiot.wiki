@@ -114,8 +114,6 @@ Having made sure that the user has been authenticated, it is straightforward to 
 
 `OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considered as the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
 
-In order to learn more about how to use wildcard permissions please refer to Apache Shiro [documentation][Shiro-Permissions].
-
 ### Tag libraries
 A set of JSP and JSF tag libraries are provided to facilitate using authentication and authorization in OpenIoT applications. We explain how to use JSF taglib here. Using JSP taglib is similar.
 
