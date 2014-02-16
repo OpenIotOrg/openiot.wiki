@@ -140,8 +140,12 @@ Security-client module also provides JSF tags for Apache Shiro ([shiro-faces][Sh
 - __\<shiro:principal type="org.pac4j.oauth.profile.casoauthwrapper.CasOAuthWrapperProfile" property="id"/>__ displays the username of the user
 
 ### Sample Applications using Security&Privacy module
-### Running the demo
-1. Download and install the [security-server][security-server] and [security-client][security-client] modules from OpenIoT github repository.
+The OpenIoT security management console uses security-client module for authentication and authorization.
+It is a good example of how to use this module in your application. Information regarding how to install the management console can be found [here](Security-Use-Console).
+
+Moreover, we have provided a simple web application demo which demonstrates some of the functionality of the OpenIoT security and privacy module. To install this demo, follow the instructions below:
+
+1. Download and install the [security-server][security-server] and [security-client][security-client] modules and their dependencies from OpenIoT github repository.
 2. Download the [security-webapp-demo][DEMO] module.
 3. Start JBoss and if the security-server is not deployed yet, deploy it by using maven command `mvn jboss-as:deploy` in the root folder of security-server module.
 4. If the security-client module is not installed yet, install it by issuing `mvn install` in its root folder.
