@@ -10,16 +10,7 @@ The first step in using the authentication & authorization client is to add the 
     <groupId>org.apache.shiro</groupId>
     <artifactId>shiro-web</artifactId>
     <version>1.2.2</version>
-</dependency>
-<dependency>
-    <groupId>org.pac4j</groupId>
-    <artifactId>pac4j-oauth</artifactId>
-    <version>1.4.1-SNAPSHOT</version>
-</dependency>
-<dependency>
-    <groupId>io.buji</groupId>
-    <artifactId>buji-pac4j</artifactId>
-    <version>1.2.0-SNAPSHOT</version>
+    <scope>compile</scope>
 </dependency>
 ```
 We use Apache Shiro [Apache Shiro][SHIRO] for authentication & authorization. [buji-pac4j][buji-pac4j] adds support for OAuth2.0 (using [pac4j][pac4j] library) authentication to Apache Shiro.
@@ -40,25 +31,23 @@ In order to initialize Shiro in a web application, add the following XML chunk t
     <listener-class>org.apache.shiro.web.env.EnvironmentLoaderListener</listener-class>
 </listener>
 ```
-For configuring Shiro, we can create a file named __shiro.ini__ with the following example contents, taken from the [security webapp demo][DEMO], and place it into the classpath (e.g. in __WEB-INF__ directory):
+For configuring Shiro, we can create a file named __shiro.ini__ with the following example contents, taken from the [security management console][DEMO], and place it into the classpath (e.g. in __WEB-INF__ directory):
 
 ```INI
 [main]
-#shiro.loginUrl = /login.jsp
-
 casOauthClient=org.pac4j.oauth.client.CasOAuthWrapperClient
 casOauthClient.casOAuthUrl=https://localhost:8443/openiot-cas/oauth2.0
-casOauthClient.key=testkey1
-casOauthClient.secret=testsecret1
+casOauthClient.key=openiot-security-manager-app
+casOauthClient.secret=openiot-security-manager-app-secret
 
 # Sets the callbackUrl for each client in the list
 clients = org.pac4j.core.client.Clients
-clients.callbackUrl = http://localhost:9080/callback
+clients.callbackUrl = http://localhost:8080/security.management/callback
 clients.clientsList = $casOauthClient
 
 clientsFilter = io.buji.pac4j.ClientFilter
 clientsFilter.clients = $clients
-clientsFilter.failureUrl = /error500.jsp
+clientsFilter.failureUrl = /error.xhtml
 
 casOauthRoles = io.buji.pac4j.filter.ClientRolesAuthorizationFilter
 casOauthRoles.client = $casOauthClient
@@ -74,17 +63,25 @@ clientsRealm.clients = $clients
 cacheManager = org.apache.shiro.cache.MemoryConstrainedCacheManager
 securityManager.cacheManager = $cacheManager
 
+[roles]
+
 [urls]
 # The /login.jsp is not restricted to authenticated users (otherwise no one could log in!), but
 # the 'authc' filter must still be specified for it so it can process that url's
 # login submissions. It is 'smart' enough to allow those requests through as specified by the
 # shiro.loginUrl above.
 
+# NOTE: Order matters! The first match wins.
+
 /logout = logout
 /callback = clientsFilter
-/account/** = casOauthRoles[ROLE_USER]
-/login.jsp = casOauthUsers
-/** = anon
+/signup.xhtml = anon
+/index.* = anon
+/index = anon
+/home.* = anon
+/home = anon
+/javax.faces.*/** = anon
+/?*/** = casOauthRoles[ROLE_USER]
 ```
 
 The line `shiro.loginUrl = /login.jsp` is commented since have configured Shiro to use OAuth authentication and the user will be redirected to the login page on our OAuth server.
@@ -139,7 +136,7 @@ In order to learn more about how to use wildcard permissions please refer to Apa
 [SHIRO]: <http://shiro.apache.org/>
 [buji-pac4j]: <https://github.com/bujiio/buji-pac4j>
 [pac4j]: <https://github.com/leleuj/pac4j>
-[DEMO]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-webapp-demo>
+[DEMO]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-management>
 [SHIRO_DOCS]: <http://shiro.apache.org/web.html>
 [security-server]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-server>
 [security-client]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-client>
