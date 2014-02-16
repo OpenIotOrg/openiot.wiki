@@ -116,15 +116,29 @@ Having made sure that the user has been authenticated, it is straightforward to 
 
 In order to learn more about how to use wildcard permissions please refer to Apache Shiro [documentation][Shiro-Permissions].
 
-## Tag libraries
+### Tag libraries
 A set of JSP and JSF tag libraries are provided to facilitate using authentication and authorization in OpenIoT applications. We explain how to use JSF taglib here. Using JSP taglib is similar.
 
-In order to be able to use JSF taglib in a JSF page, we need to add `xmlns:openiot="http://openiot.org/tags"` to the _html_ tag:
+In order to be able to use JSF taglib in an XHTML page, we need declare openiot namespace by adding `xmlns:openiot="http://openiot.org/tags"` to the _html_ tag:
 
 ```XML
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
-	xmlns:f="http://java.sun.com/jsf/core" xmlns:openiot="http://openiot.org/tags">
+xmlns:f="http://java.sun.com/jsf/core" xmlns:openiot="http://openiot.org/tags">
 ```
+
+The available tags are as the following:
+- __<openiot:hasPermission name="PERM_NAME">__
+- __<openiot:lacksPermission name="PERM_NAME">__
+- __<openiot:hasRole name="ROLE_NAME">__ 
+- __<openiot:laksRole name="ROLE_NAME">__ 
+- __<openiot:hasAnyRoles name="ROLE_NAME1, ROLE_name2, ...">__ 
+
+
+Security-client module also provides JSF tags for Apache Shiro ([shiro-faces][Shiro-faces]). In order to use these tags in your XHML document, declare Shiro's namespace in your documents by adding `xmlns:shiro="http://shiro.apache.org/tags"` to the _html_ tag. The available tags are the following:
+- <shiro:user>
+- <shiro:guest>
+- <shiro:principal type="org.pac4j.oauth.profile.casoauthwrapper.CasOAuthWrapperProfile" property="id"/>
+
 ### Sample Applications using Security&Privacy module
 ### Running the demo
 1. Download and install the [security-server][security-server] and [security-client][security-client] modules from OpenIoT github repository.
@@ -145,3 +159,4 @@ In order to be able to use JSF taglib in a JSF page, we need to add `xmlns:openi
 [security-server]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-server>
 [security-client]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-client>
 [Shiro-Permissions]: <http://shiro.apache.org/permissions.html>
+[Shiro-faces]: <http://deluan.github.io/shiro-faces/>
