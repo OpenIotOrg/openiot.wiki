@@ -127,17 +127,17 @@ xmlns:f="http://java.sun.com/jsf/core" xmlns:openiot="http://openiot.org/tags">
 ```
 
 The available tags are as the following:
-- __<openiot:hasPermission name="PERM_NAME">__
-- __<openiot:lacksPermission name="PERM_NAME">__
-- __<openiot:hasRole name="ROLE_NAME">__ 
-- __<openiot:laksRole name="ROLE_NAME">__ 
-- __<openiot:hasAnyRoles name="ROLE_NAME1, ROLE_name2, ...">__ 
+- __\<openiot:hasPermission name="PERM\_NAME">__ renders the tag body if the user has the permission specified by PERM\_NAME
+- __\<openiot:lacksPermission name="PERM\_NAME">__ does not render the tag body if the user lacks the permission specified by PERM\_NAME
+- __\<openiot:hasRole name="ROLE\_NAME">__ renders the tag body if the user has the role specified by ROLE\_NAME
+- __\<openiot:laksRole name="ROLE\_NAME">__ does not render the tag body if the user lacks the role specified by ROLE\_NAME
+- __\<openiot:hasAnyRoles name="ROLE\_NAME1, ROLE\_NAME2, ...">__ renders the tag body if the user has at least one of the roles specified by ROLE\_NAME1, ROLE\_NAME2, etc.
 
 
-Security-client module also provides JSF tags for Apache Shiro ([shiro-faces][Shiro-faces]). In order to use these tags in your XHML document, declare Shiro's namespace in your documents by adding `xmlns:shiro="http://shiro.apache.org/tags"` to the _html_ tag. The available tags are the following:
-- <shiro:user>
-- <shiro:guest>
-- <shiro:principal type="org.pac4j.oauth.profile.casoauthwrapper.CasOAuthWrapperProfile" property="id"/>
+Security-client module also provides JSF tags for Apache Shiro ([shiro-faces][Shiro-faces]). In order to use these tags in your XHML document, declare Shiro's namespace in your documents by adding `xmlns:shiro="http://shiro.apache.org/tags"` to the _html_ tag. The following tags can be used in your JSF pages (other tags are not recommended to be used):
+- __\<shiro:user>__ renders the tag body if the user is authenticated
+- __\<shiro:guest>__ renders the tag body if the user is not authenticated
+- __\<shiro:principal type="org.pac4j.oauth.profile.casoauthwrapper.CasOAuthWrapperProfile" property="id"/>__ displays the username of the user
 
 ### Sample Applications using Security&Privacy module
 ### Running the demo
