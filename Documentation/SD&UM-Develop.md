@@ -1,9 +1,6 @@
 ## System requirements
-All you need to build this project is Java 7.0 (Java SDK 1.7) or later, [Maven 3.0](http://maven.apache.org/download.cgi#Installation) or later and LSM-Light client library installed to your local maven repository. The application this project produces is designed to be run on JBoss Enterprise Application Platform 6 or JBoss AS 7.1. 
 
-To install LSM-Light client library go to OpenIoT GitHub under [utils/lib/lsmApiLibraryMavenInstall](https://github.com/OpenIotOrg/openiot/tree/develop/utils/lib/lsmApiLibraryMavenInstall)  and download “lsmlibs.jar”. Go to the folder you downloaded the jar file thru the command line and execute the following maven command:
-
-`mvn install:install-file -Dfile=lsmlibs.jar -DgroupId=org.openiot -DartifactId=lsm.api -Dversion=0.0.1 -Dpackaging=jar`
+All you need to build this project is Java 7.0 (Java SDK 1.7) or later, [Maven 3.0](http://maven.apache.org/download.cgi#Installation) or later and [LSM-Light client](https://github.com/OpenIotOrg/openiot/tree/develop/modules/lsm-light/lsm-light.client) and the [utils.commons](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#wiki-download) library installed to your local maven repository. The application this project produces is designed to be run on JBoss Enterprise Application Platform 6 or JBoss AS 7.1. 
 
 ## Download
 To download SDUM’s source code use your favorite git client and retrieve the code from one of the following URLs:
