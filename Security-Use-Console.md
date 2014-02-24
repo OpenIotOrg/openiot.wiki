@@ -65,4 +65,4 @@ Likewise, it is assumed that the OpenIoT CAS is deployed locally and is accessib
 
 Finally, it is recommended that you change the default secret that is used for _openiot-security-manager-app_ (in `shiro.ini` and in OpenIoT CAS services).
 
-The location of log file and other logging configuration, such as logging levels, can be modified in `security-management/src/main/resources/logback.xml`. By default the configured log file is `$`
+The location of log file and other logging configuration, such as logging levels, can be modified in `security-management/src/main/resources/logback.xml`. By default the configured log file is `$jboss-home/standalone/log/security-management.log`.
