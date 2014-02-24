@@ -241,9 +241,9 @@ cacheManager.cacheManagerConfigFile=classpath:ehcache-sec-client.xml
 securityManager.cacheManager = $cacheManager
 ```
 
-We use [Ehcache] cache provider and `cacheManager.cacheManagerConfigFile` specifies the configuration file. For example in the above configuration, Shiro will look for a file named _ehcache-sec-client.xml_ in the classpath. A sample configuration file can be found in `security-client/src/test/resources`. Instead of _classpath:_ prefix you can use _url:_, _file:_ or simply provide a valid path to the config file without any prefix. In Ehcache config file you can change the default values in `defaultCache` element. Particularly, tune _timeToIdleSeconds_ and _timeToLiveSeconds_ parameters.
+We use [Ehcache] cache provider and `cacheManager.cacheManagerConfigFile` specifies the configuration file. For example in the above configuration, Shiro will look for a file named __ehcache-sec-client.xml__ in the classpath. A sample configuration file can be found in `security-client/src/test/resources`. Instead of _classpath:_ prefix you can use _url:_, _file:_ or simply provide a valid path to the config file without any prefix. In Ehcache config file you can change the default values in `defaultCache` element. Particularly, tune _timeToIdleSeconds_ and _timeToLiveSeconds_ parameters.
 
-Great attention must be given to using caching, otherwise you might allow permissions to users while their token has been expired or they don't have those permissions anymore. You can clean the cache by calling `AccessControlUtil.getAuthorizationManager().clearCache(null)`.
+Great attention must be given to using caching, otherwise you might allow permissions to users while their tokens have been expired or they don't have those permissions anymore. You can clean the cache by calling `AccessControlUtil.getAuthorizationManager().clearCache(null)`.
 
 [SHIRO]: <http://shiro.apache.org/>
 [buji-pac4j]: <https://github.com/bujiio/buji-pac4j>
