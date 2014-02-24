@@ -64,9 +64,6 @@ clientsRealm.permissionsURL = https://localhost:8443/openiot-cas/oauth2.0/permis
 clientsRealm.defaultRoles = ROLE_USER
 clientsRealm.clients = $clients
 
-cacheManager = org.apache.shiro.cache.MemoryConstrainedCacheManager
-securityManager.cacheManager = $cacheManager
-
 [roles]
 
 [urls]
@@ -164,6 +161,34 @@ Moreover, we have provided a simple web application demo which demonstrates some
 5. Go to [[http://localhost:9080]] to see the demo. If you see a security warning by the browser, ignore it and make the browser proceed.
 
 ## Usage for Service Providers
+### Shiro Configuration
+For configuring Apache Shiro in your application, create a file `rest-client.ini` in the classpath, with the content similar to the following example:
+
+```INI
+[main]
+
+casOauthClient=org.openiot.security.client.rest.CasOAuthWrapperClientRest
+casOauthClient.casOAuthUrl=https://localhost:8443/openiot-cas/oauth2.0
+casOauthClient.casOAuthRestUrl=https://localhost:8443/openiot-cas/openiot1/tickets
+casOauthClient.key=testservice1
+casOauthClient.secret=testsecret1
+
+# Sets the callbackUrl for each client in the list
+clients = org.pac4j.core.client.Clients
+clients.callbackUrl = http://localhost:8080/sth/callback
+clients.clientsList = $casOauthClient
+
+clientsRealm = org.openiot.security.client.rest.CasOAuthClientRealmRest
+clientsRealm.permissionsURL = https://localhost:8443/openiot-cas/oauth2.0/permissions
+clientsRealm.defaultRoles = ROLE_USER
+clientsRealm.clients = $clients
+```
+
+- `casOauthClient.casOAuthRestUrl` property specifies the address of the OAuth provider for RESTful authentication. 
+- `casOauthClient.key` designates the _clientID_ of the client and `casOauthClient.secret` specifies its _secret_.
+- `clients.callbackUrl` can be always left as it is, since it is not used
+- `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
+
 ### Checking for Permissions and Roles
 Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission for the given service (e.g., current web application) using `org.openiot.security.client.AccessControlUtil` utility class:
 
