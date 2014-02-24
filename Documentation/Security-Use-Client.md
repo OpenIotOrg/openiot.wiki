@@ -1,3 +1,5 @@
+OpenIoT security client can be used in web applications that provide a user interface and interact directly with users. It can also be used in intermediate service providers that interact with other components through WebServices or REST calls. This modules provides authentication and access control utilities.
+
 ### Maven Dependencies
 The first step in using the authentication & authorization client is to add the following dependencies to your pom file:
 ```XML
