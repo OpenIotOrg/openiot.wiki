@@ -1,6 +1,6 @@
 ### Maven Dependencies
 The first step in using the authentication & authorization client is to add the following dependencies to your pom file:
-```
+```XML
 <dependency>
     <groupId>org.openiot</groupId>
     <artifactId>security.client</artifactId>
@@ -18,7 +18,7 @@ We use Apache Shiro [Apache Shiro][SHIRO] for authentication & authorization. [b
 
 ### Shiro Webapp Configuration
 In order to initialize Shiro in a web application, add the following XML chunk to your __web.xml__:
-```
+```XML
 <filter>
     <filter-name>ShiroFilter</filter-name>
     <filter-class>org.apache.shiro.web.servlet.ShiroFilter</filter-class>
@@ -85,12 +85,12 @@ securityManager.cacheManager = $cacheManager
 - `clients.callbackUrl` is the URL that is called back by CAS server. It consists of the URL of your application followed by `/callback`.
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 
-In the __[urls]__ section, we can define protection rules using URL patterns. In the sample configuration file, /signup.xhtml, /index.\*, /javax.faces.\*/\*\*, and /home.\* are configured to be accessible to users without requiring them to log in. /?\*/\*\* = casOauthRoles[ROLE_USER] signifies that all other resources are protected and are accessible only to authenticated users.
+In the __[urls]__ section, we can define protection rules using URL patterns. In the sample configuration file, /signup.xhtml, /index.\*, /javax.faces.\*/\*\*, and /home.\* are configured to be accessible to users without requiring them to log in. /?\*/\*\* = casOauthRoles[ROLE_USER] signifies that all other resources are protected and are accessible only to authenticated users. If the user has not been logged in yet, he/she will be redirected to OpenIoT CAS login page.
 /logout = logout and /callback = clientsFilter must be left as they are to provide logout capability and OAuth authentication.
 For more information on configuring Shiro please refere to its [official documents][SHIRO_DOCS].
 
 ### Manual Redirection
-Using access control rules in the __[urls]__ section of Shiro configuration file, is the easiest way to handle access to different resources of the web application. However, this can also be performed manually, for example in a servlet.
+Using access control rules in the __[urls]__ section of Shiro configuration file is the easiest way to handle access to different resources of the web application. However, this can also be performed manually, for example in a servlet.
 The following code snippet in a servlet checks whether on not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OpenIoT CAS).
 
 ```Java
