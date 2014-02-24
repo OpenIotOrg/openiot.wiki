@@ -198,12 +198,12 @@ In order to use the security client, first obtain an instance of `org.openiot.se
 
 Having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
 
-Assume that your application is called A and has the clientId __serviceA__ and token __tokenA__. A web application called C with clientId __serviceC__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to C (because in a web application, the token is given to the application instead of the user). For fulfilling the B's request you need to check if U has is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
+Assume that your application is called A and has the clientId __serviceA__ and token __tokenA__. A web application called C with clientId __serviceC__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to C (because in a web application, the token is given to the application instead of the user). For fulfilling the C's request you need to check if U is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
 
 ```Java
 String permissionString = ...
 AccessControlUtil instance = AccessControlUtil.getRestInstance();
-OAuthorizationCredentials callerCredentials = new OAuthorizationCredentials(tokenU, serviceB, null);
+OAuthorizationCredentials callerCredentials = new OAuthorizationCredentials(tokenU, serviceC, null);
 OAuthorizationCredentials credentials = new OAuthorizationCredentials(tokenA, serviceA, callerCredentials);
 if(instance.hasPermission(permissionString, credentials)){
     // Proceed with fulfilling the request
@@ -212,17 +212,25 @@ if(instance.hasPermission(permissionString, credentials)){
 }
 ```
 
+Now, assume that C is requesting a service from a service provider B, having clientId __serviceB__ and token __tokenB__. For fulfilling this request, B needs to user a service from your application. For fulfilling the B's request you need to check if U is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
 
+```Java
+String permissionString = ...
+AccessControlUtil instance = AccessControlUtil.getRestInstance();
+OAuthorizationCredentials userCredentials = new OAuthorizationCredentials(tokenU, serviceC, null);
+OAuthorizationCredentials callerCredentials = new OAuthorizationCredentials(tokenB, serviceB, userCredentials);
+OAuthorizationCredentials credentials = new OAuthorizationCredentials(tokenA, serviceA, callerCredentials);
+if(instance.hasPermission(permissionString, credentials)){
+    // Proceed with fulfilling the request
+} else {
+    // Deny fulfilling the request
+}
+```
 
-`org.openiot.security.client.AccessControlUtil` utility class:
-
-1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
-2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
-3. `hasPermission(String permStr, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given permission or not
-4. `hasRole(String role, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given role or not
-3. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class is used by `AccessControlUtil` util for verifying permissions and roles
-
-`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considered as the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
+#### Notes
+* The same procedure can be used for testing if a user has a specific role, using `AccessControlUtil.hasRole(..)` methods.
+* _OAuthorizationCredentials_ allows more than two callers to be chained, but this must be avoided. if the chain contains two credentials (including our credential), the second credentials is used as user's credentials. If the chain contains three credentials (including our credential), the third credentials is used as user's credentials. If the chain contains more than three credentials, the rest are ignored.
+* In cases where you need to see if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__. Your application is allowed to do this only if it has the necessary permission. By default this permission is called __"ext:retrieve_permissions"__.
 
 ## Cache Configuration
 
