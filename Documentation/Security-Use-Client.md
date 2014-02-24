@@ -198,9 +198,10 @@ In order to use the security client, first obtain an instance of `org.openiot.se
 
 Having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
 
-Assume that your application is called A and has the clientId __serviceA__ and token __tokenA__. A web application called B with clientId __serviceB__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to B (because in a web application, the token is given to the application instead of the user). For fulfilling the B's request you need to check if U has is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
+Assume that your application is called A and has the clientId __serviceA__ and token __tokenA__. A web application called C with clientId __serviceC__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to C (because in a web application, the token is given to the application instead of the user). For fulfilling the B's request you need to check if U has is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
 
 ```Java
+String permissionString = ...
 AccessControlUtil instance = AccessControlUtil.getRestInstance();
 OAuthorizationCredentials callerCredentials = new OAuthorizationCredentials(tokenU, serviceB, null);
 OAuthorizationCredentials credentials = new OAuthorizationCredentials(tokenA, serviceA, callerCredentials);
@@ -210,6 +211,8 @@ if(instance.hasPermission(permissionString, credentials)){
     // Deny fulfilling the request
 }
 ```
+
+
 
 `org.openiot.security.client.AccessControlUtil` utility class:
 
