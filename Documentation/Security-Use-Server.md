@@ -33,8 +33,8 @@ Also you might find the solution for your ssl-related issues [here][SSL-ISSUES].
 
 ### Configuration
 1. Copy `security-server/src/main/webapp/WEB-INF/cas.properties` to `$jboss-home/standalone/configuration/`. In case you don't want to use the predefined path for _cas.properties_, you can set your desired path in `security-server/src/main/webapp/WEB-INF/sprint-configuration/propertyFileConfigurer.xml`.
-  * If you need to change the default CAS server address ( _https://localhost:8443_ ), you can change the `server.name` property in _cas.properties_ file.
-  * The lifetime of tickets can be configured by two properties: 1) _tgt.maxTimeToLiveInSeconds_ that specifies the maximum time to live of the ticket. After this amount of time, the ticket will expire no matter how many times it has been accessed; 2) _tgt.timeToKillInSeconds_ that determines the the maximum time during which the ticket can remain idle. If no accesses occur after this period, the ticket will expire.
+  * If you need to change the default CAS server address ( _https://localhost:8443_ ), you can change the __server.name__ property in _cas.properties_ file.
+  * The lifetime of tickets can be configured by two properties: 1) __tgt.maxTimeToLiveInSeconds__ that specifies the maximum time to live of the ticket. After this amount of time, the ticket will expire no matter how many times it has been accessed; 2) __tgt.timeToKillInSeconds__ that determines the the maximum time during which the ticket can remain idle. If no accesses occur after this period, the ticket will expire.
   * For more information on configuring CAS server, please refer to the [official documents][CAS-DOCS].
 2. Copy `security-server/resources/logback-cas.xml` to `$jboss-home/standalone/configuration/`. In case you want to use a different path, you can change the predefined one in your _cas.properties_ file.
 
