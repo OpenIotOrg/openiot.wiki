@@ -198,7 +198,7 @@ In order to use the security client, first obtain an instance of `org.openiot.se
 
 Having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
 
-Assume that your application is called A and has the clientId __serviceA__ and token __tokenA__. A web application called C with clientId __serviceC__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to C (because in a web application, the token is given to the application instead of the user). For fulfilling the C's request you need to check if U is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
+Assume that your OpenIoT application (e.g., SD&UM) is called A and has the clientId __serviceA__ and token __tokenA__. A web application (e.g., Request-Presentation) called C with clientId __serviceC__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to C (because in a web application, the token is given to the application instead of the user). For fulfilling the C's request you need to check if U is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
 
 ```Java
 String permissionString = ...
@@ -212,7 +212,7 @@ if(instance.hasPermission(permissionString, credentials)){
 }
 ```
 
-Now, assume that C is requesting a service from a service provider B, having clientId __serviceB__ and token __tokenB__. For fulfilling this request, B needs to user a service from your application. For fulfilling the B's request you need to check if U is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
+Now, assume that C is requesting a service from an OpenIoT service provider B (e.g., LSM), having clientId __serviceB__ and token __tokenB__. For fulfilling this request, B needs to use a service from your application. For fulfilling the B's request you need to check if U is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
 
 ```Java
 String permissionString = ...
@@ -230,7 +230,7 @@ if(instance.hasPermission(permissionString, credentials)){
 #### Notes
 * The same procedure can be used for testing if a user has a specific role, using `AccessControlUtil.hasRole(..)` methods.
 * _OAuthorizationCredentials_ allows more than two callers to be chained, but this must be avoided. if the chain contains two credentials (including our credential), the second credentials is used as user's credentials. If the chain contains three credentials (including our credential), the third credentials is used as user's credentials. If the chain contains more than three credentials, the rest are ignored.
-* In cases where you need to see if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__. Your application is allowed to do this only if it has the necessary permission. By default this permission is called __"ext:retrieve_permissions"__.
+* In cases where you need to see if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__ parameter. Your application is allowed to do this only if it has the necessary permission. By default this permission is called __"ext:retrieve_permissions"__.
 
 ## Cache Configuration
 
