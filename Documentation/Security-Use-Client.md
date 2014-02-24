@@ -189,8 +189,18 @@ clientsRealm.clients = $clients
 - `clients.callbackUrl` can be always left as it is, since it is not used
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 
-### Checking for Permissions and Roles
-Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission for the given service (e.g., current web application) using `org.openiot.security.client.AccessControlUtil` utility class:
+### Authentication and Authorization
+In order to use the security client, first obtain an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, by calling `AccessControlUtil.getRestInstance()`. 
+
+* For logging in and obtaining a token, use `AccessControlUtil.getRestInstance().login()` method and provide your username and password.
+* Use `AccessControlUtil.getRestInstance().getOAuthorizationCredentials()` to obtain an _OAuthorizationCredentials_ object containing the token and clientId.
+* For logging out and destroying the token, use `AccessControlUtil.getRestInstance().logout()`.
+
+Having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
+
+Assume that your application is called A and has the clientId __serviceA__ and token __tokenA__. A web application called B with clientId __serviceB__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to B (because in a web application, the token is given to the application instead of the user).
+
+`org.openiot.security.client.AccessControlUtil` utility class:
 
 1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
 2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
