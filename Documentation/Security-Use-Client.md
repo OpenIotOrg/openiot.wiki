@@ -233,6 +233,17 @@ if(instance.hasPermission(permissionString, credentials)){
 * In cases where you need to see if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__ parameter. Your application is allowed to do this only if it has the necessary permission. By default this permission is called __"ext:retrieve_permissions"__.
 
 ## Cache Configuration
+In order to reduce the traffic between your application and the OpenIoT CAS, the security client can cache the authorization information it retrieves from OpenIoT CAS. In order to activate caching you need to add the following in the Shiro configuration file (either _shiro.ini_ or _rest-client.ini_).
+
+```INI
+cacheManager = org.apache.shiro.cache.ehcache.EhCacheManager
+cacheManager.cacheManagerConfigFile=classpath:ehcache-sec-client.xml
+securityManager.cacheManager = $cacheManager
+```
+
+We use [Ehcache] cache provider and `cacheManager.cacheManagerConfigFile` specifies the configuration file. For example in the above configuration, Shiro will look for a file named _ehcache-sec-client.xml_ in the classpath. A sample configuration file can be found in `security-client/src/test/resources`. Instead of _classpath:_ prefix you can use _url:_, _file:_ or simply provide a valid path to the config file without any prefix. In Ehcache config file you can change the default values in `defaultCache` element. Particularly, tune _timeToIdleSeconds_ and _timeToLiveSeconds_ parameters.
+
+Great attention must be given to using caching, otherwise you might allow permissions to users while their token has been expired or they don't have those permissions anymore. You can clean the cache by calling `AccessControlUtil.getAuthorizationManager().clearCache(null)`.
 
 [SHIRO]: <http://shiro.apache.org/>
 [buji-pac4j]: <https://github.com/bujiio/buji-pac4j>
@@ -243,3 +254,4 @@ if(instance.hasPermission(permissionString, credentials)){
 [security-client]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-client>
 [Shiro-Permissions]: <http://shiro.apache.org/permissions.html>
 [Shiro-faces]: <http://deluan.github.io/shiro-faces/>
+[Ehcache]: <http://ehcache.org>
