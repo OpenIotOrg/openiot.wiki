@@ -15,6 +15,8 @@ The first step in using the authentication & authorization client is to add the 
 ```
 We use Apache Shiro [Apache Shiro][SHIRO] for authentication & authorization. [buji-pac4j][buji-pac4j] adds support for OAuth2.0 (using [pac4j][pac4j] library) authentication to Apache Shiro.
 
+## Usage for Web Applications
+If you are developing a web application that directly interacts with users, you can use the utilities that are provided by the OpenIoT security client.
 
 ### Shiro Webapp Configuration
 In order to initialize Shiro in a web application, add the following XML chunk to your __web.xml__:
@@ -106,13 +108,22 @@ Subject subject = SecurityUtils.getSubject();
 ### Checking for Permissions and Roles
 Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission for the given service (e.g., current web application) using `org.openiot.security.client.AccessControlUtil` utility class:
 
-1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
-2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
-3. `hasPermission(String permStr, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given permission or not
-4. `hasRole(String role, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given role or not
-3. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class is used by `AccessControlUtil` util for verifying permissions and roles
+1. `hasPermission(String perm)`: checks whether or not the user has the given permission
+2. `hasRole(String role)`: checks whether or not the user has the given role
 
-`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considered as the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
+In order to use the utility methods provided by `AccessControlUtil` first we need to obtain a reference to its (singleton) object using `AccessControlUtil.getInstance()` method. Then you can call the desired methods on this reference as shown in the following example:
+
+```Java
+...
+for (RegisteredService registeredService : services) {
+    String name = registeredService.getName();
+		
+    // Checking access
+    if (AccessControlUtil.getInstance().hasPermission("admin:user_mgmt:" + name))
+        allServices.put(registeredService.getId(), registeredService);
+    }
+...
+```
 
 ### Tag libraries
 A set of JSP and JSF tag libraries are provided to facilitate using authentication and authorization in OpenIoT applications. We explain how to use JSF taglib here. Using JSP taglib is similar.
@@ -137,7 +148,7 @@ Security-client module also provides JSF tags for Apache Shiro ([shiro-faces][Sh
 - __\<shiro:guest>__ renders the tag body if the user is not authenticated
 - __\<shiro:principal type="org.pac4j.oauth.profile.casoauthwrapper.CasOAuthWrapperProfile" property="id"/>__ displays the username of the user
 
-### Sample Applications using Security&Privacy module
+### Sample Web Applications using Security&Privacy module
 The OpenIoT security management console uses security-client module for authentication and authorization.
 It is a good example of how to use this module in your application. Information regarding how to install the management console can be found [here](Security-Use-Console).
 
@@ -150,8 +161,19 @@ Moreover, we have provided a simple web application demo which demonstrates some
 4. In the root folder of the demo use `mvn exec:java` to run the web server that contains the demo webapp.
 5. Go to [[http://localhost:9080]] to see the demo. If you see a security warning by the browser, ignore it and make the browser proceed.
 
+## Usage for Service Providers
+### Checking for Permissions and Roles
+Having made sure that the user has been authenticated, it is straightforward to check if the user has a role or permission for the given service (e.g., current web application) using `org.openiot.security.client.AccessControlUtil` utility class:
 
+1. `AccessControlUtil.hasPermission(String perm)`: checks whether or not the user has the given permission
+2. `AccessControlUtil.hasRole(String role)`: checks whether or not the user has the given role
+3. `hasPermission(String permStr, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given permission or not
+4. `hasRole(String role, OAuthorizationCredentials credentials)`: verifies if the user with provided credentials has the given role or not
+3. `AccessControlUtil.getAuthorizationManager()`: returns a configured instance of `org.openiot.security.client.AuthorizationManager`. This class is used by `AccessControlUtil` util for verifying permissions and roles
 
+`OAuthorizationCredentials` is a placeholder for credential information of a user or client. It contains the _accessToken_ of the user granted by OAuth provider, the _clientId_ of the client that is used by the user, and the credentials of the caller client. If client A uses a service on client B, then B is considered as the caller. In other words, when B wants to check for authorization information of a user of client A, it has to provide to the OAuth server not only the credentials of the user and client A, but also its own credentials.
+
+## Cache Configuration
 
 [SHIRO]: <http://shiro.apache.org/>
 [buji-pac4j]: <https://github.com/bujiio/buji-pac4j>
