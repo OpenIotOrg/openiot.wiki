@@ -230,7 +230,7 @@ if(instance.hasPermission(permissionString, credentials)){
 #### Notes
 * The same procedure can be used for testing if a user has a specific role, using `AccessControlUtil.hasRole(..)` methods.
 * _OAuthorizationCredentials_ allows more than two callers to be chained, but this must be avoided. if the chain contains two credentials (including our credential), the second credentials is used as user's credentials. If the chain contains three credentials (including our credential), the third credentials is used as user's credentials. If the chain contains more than three credentials, the rest are ignored.
-* In cases where you need to see if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__ parameter. Your application is allowed to do this only if it has the necessary permission. By default this permission is called __"ext:retrieve_permissions"__.
+* In cases where you need to check if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__ parameter. Your application is allowed to do this only if it has the necessary permission on the target OpenIoT service provider denoted by _targetClientId_. By default this permission is called __"ext:retrieve_permissions"__.
 
 ## Cache Configuration
 In order to reduce the traffic between your application and the OpenIoT CAS, the security client can cache the authorization information it retrieves from OpenIoT CAS. In order to activate caching you need to add the following in the Shiro configuration file (either _shiro.ini_ or _rest-client.ini_).
