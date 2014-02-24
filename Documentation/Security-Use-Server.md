@@ -62,7 +62,7 @@ We will explain how to manage these services later in this documentation.
 
 
 ### Deployment
-For deploying OpenIoT CAS server war in JBoss, use `mvn jboss-as:deploy`. Other goals of the jboss-as maven pluging are _redeploy_, _undeploy_, [etc][JBOSS-AS-MAVEN]. If the deployment is successful, you must be able to see a web application called _openiot-cas_ deployed in JBoss.
+For deploying OpenIoT CAS server war in JBoss, use `mvn jboss-as:deploy`. Other goals of the jboss-as maven pluging are _redeploy_, _undeploy_, [etc][JBOSS-AS-MAVEN]. If the deployment is successful, you must be able to see a web application called _openiot-cas_ deployed in JBoss. Go to <https://localhost:8443/openiot-cas> and log in using the default admin credentials to verify the deployment.
 
 ### Managing Services in CAS
 Each client has to be registered in CAS in order to be recognized for OAuth2.0. To Add a new client follow these steps:
