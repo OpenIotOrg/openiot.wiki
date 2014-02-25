@@ -33,21 +33,19 @@ Also you might find the solution for your ssl-related issues [here][SSL-ISSUES].
 ## CAS Server
 
 ### Configuration
-1. Copy `security-server/src/main/webapp/WEB-INF/cas.properties` to `$jboss-home/standalone/configuration/`. In case you don't want to use the predefined path for _cas.properties_, you can set your desired path in `security-server/src/main/webapp/WEB-INF/sprint-configuration/propertyFileConfigurer.xml`.
-  * If you need to change the default CAS server address ( _https://localhost:8443_ ), you can change the __server.name__ property in _cas.properties_ file.
-  * The lifetime of tickets can be configured by two properties: 1) __tgt.maxTimeToLiveInSeconds__ that specifies the maximum time to live of the ticket. After this amount of time, the ticket will expire no matter how many times it has been accessed; 2) __tgt.timeToKillInSeconds__ that determines the the maximum time during which the ticket can remain idle. If no accesses occur after this period, the ticket will expire.
-  * For more information on configuring CAS server, please refer to the [official documents][CAS-DOCS].
-2. Copy `security-server/resources/logback-cas.xml` to `$jboss-home/standalone/configuration/`. In case you want to use a different path, you can change the predefined one in your _cas.properties_ file.
-  * In this file, you can configure logging properties including log file names and log levels.
-3. Update _security.lsm.sparql.endpoint_ and _security.lsm.graphURL_ properties in your _openiot.properties_ file ([OpenIoT Commons & Properties](Openiot-Commons-Library)).
+Configuration parameters for security-server module (OpenIoT CAS) can be found in OpenIoT global properties file ([OpenIoT Commons & Properties](Openiot-Commons-Library)).
 
-### Exporting initial data into LSM
-In order to initialize LSM graph for security module, the following steps need to be followed:
-- Create the graph that you have configured for _security.lsm.graphURL_ property in your LSM instance, if it does not exist.
-- Since this step is performed standalone, we need to have _openiot.properties_ file in classpath. Copy your   _openiot.properties_ file to `security-server/target/classes`.
-- Run `mvn exec:java` in security-server module.
+* _security.lsm.sparql.endpoint:_ the LSM SPARQL endpoint
+* _security.lsm.graphURL:_ the graph in which data will be stored
+* _server.name:_ the CAS server address
+* The lifetime of tickets can be configured by two properties: 1) __tgt.maxTimeToLiveInSeconds__ that specifies the maximum time to live of the ticket. After this amount of time, the ticket will expire no matter how many times it has been accessed; 2) __tgt.timeToKillInSeconds__ that determines the the maximum time during which the ticket can remain idle. If no accesses occur after this period, the ticket will expire.
+* _Parameters for exporting initial data into LSM:_ when the OpenIoT CAS server is deployed for the first time, if its data graph is empty, by default some bootstrapping data will be stored in the graph. This data includes the Administrators user information and its default roles and permissions, as well as the default services. The relevant properties are the following:
+  * _security.lsm.initializeOnStartup:_ indicates whether or not the bootstrapping should be done if the data graph is empty. The default value is __true__.
+  * _security.lsm.initialize.admin.username:_ username of the admin user. The default value is __admin__.
+  * _security.lsm.initialize.admin.password:_ password of the admin user. The default value is __secret__.
+  * _security.lsm.initialize.admin.email:_ email of the admin user. The default value is __admin@openiot.eu__.
 
-After successfully doing the above steps, some default users, roles, permissions, and services are created in the specified LSM graph. The most important user is the __admin__ user (with password _secret_) who can manage services in CAS. The following services are pre-defined:
+The following services are created in the bootstrapping step:
 
 - **ServiceManager:** 
  This service is required for service management in CAS. The hostname and port in the _serviceId_ column can be changed if required.
