@@ -14,7 +14,8 @@ Here we assume that JBoss AS7 is used in standalone mode. By `$jboss-home` we re
 3. keytool -export -alias jbosskey -keypass changeit -file server.crt -keystore server.keystore
 4. keytool -import -alias jbosscert -keypass changeit -file server.crt -keystore server.keystore (ignore the warning!)
 5. In `$jboss-home/standalone/standalone.xml` add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
-```
+
+```XML
 <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
     <ssl name="https" key-alias="jbosskey" password="changeit" certificate-key-file="YOUR_SSL_DIR/server.keystore" />
 </connector>
