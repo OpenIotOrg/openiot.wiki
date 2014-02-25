@@ -160,7 +160,7 @@ Moreover, we have provided a simple web application demo which demonstrates some
 4. In the root folder of the demo use `mvn exec:java` to run the web server that contains the demo webapp.
 5. Go to [[http://localhost:9080]] to see the demo. If you see a security warning by the browser, ignore it and make the browser proceed.
 
-## Usage for Service Providers
+## RESTful Usage
 ### Shiro Configuration
 For configuring Apache Shiro in your application, create a file `rest-client.ini` in the classpath, with the content similar to the following example:
 
