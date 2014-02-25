@@ -255,7 +255,7 @@ Great attention must be given to using caching, otherwise you might allow permis
 ## Token Expiry
 Since tokens are represented only by a string, the only way to find out if a token has been expired is to contact the OpenIoT CAS by calling `hasPermission()` or `hasRole()` and check for an exception of type `AccessTokenExpiredException`. Since this exception is a _runtime_ exception, you don't need to surround every call to `hasPermission()` or `hasRole()` methods by _try-catch_ blocks. In a web application you can instruct your container to forward the user to a specific page when this exception occurs. `AccessTokenExpiredException.getToken()` returns the token that has been expired.
 
-The above approach is not reliable if we enable caching. _AccessControlUtil_ provides the method `getExpiredAccessToken(OAuthorizationCredentials credentials)` to achieve this goal. This method returns the first expired token in _credentials_ if there is any. Otherwise, it will return _null_.
+The above approach is not reliable if we enable caching. _AccessControlUtil_ provides the method `getExpiredAccessToken(OAuthorizationCredentials credentials)` to achieve this goal. This method returns the first expired token in _credentials_, if there is any. Otherwise, it returns _null_.
 
 
 [SHIRO]: <http://shiro.apache.org/>
