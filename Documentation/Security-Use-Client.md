@@ -250,12 +250,13 @@ securityManager.cacheManager = $cacheManager
 
 We use [Ehcache] cache provider and `cacheManager.cacheManagerConfigFile` specifies the configuration file. For example in the above configuration, Shiro will look for a file named __ehcache-sec-client.xml__ in the classpath. A sample configuration file can be found in `security-client/src/test/resources`. Instead of _classpath:_ prefix you can use _url:_, _file:_ or simply provide a valid path to the config file without any prefix. In Ehcache config file you can change the default values in `defaultCache` element. Particularly, tune _timeToIdleSeconds_ and _timeToLiveSeconds_ parameters.
 
-Great attention must be given to using caching, otherwise you might allow permissions to users while their tokens have been expired or they don't have those permissions anymore. You can clean the cache by calling `AccessControlUtil.getAuthorizationManager().clearCache(null)`.
+Great attention must be given to using caching, otherwise you might allow permissions to users while their tokens have been expired or they don't have those permissions anymore. You can clean the whole cache by calling `AccessControlUtil.getAuthorizationManager().clearCache(null)`. The authorization information for the current user can be removed from the cache by calling `AccessControlUtil.reset()`.
 
 ## Token Expiry
-Since tokens are represented only by a string, the only way to find out if a token has been expired is to contact the OpenIoT CAS by calling `hasPermission()` or `hasRole()` methods and then call `AccessControlUtil.isAccessTokenExpired()`. However, this approach is not reliable if we enable caching. _AccessControlUtil_ provides the method `checkAccessTokenExpiry(OAuthorizationCredentials credentials)` to achieve this goal. You must provide the credentials of the application (token, clientId) to this method.
+Since tokens are represented only by a string, the only way to find out if a token has been expired is to contact the OpenIoT CAS by calling `hasPermission()` or `hasRole()` and check for an exception of type `AccessTokenExpiredException`. Since this exception is a _runtime_ exception, you don't need to surround every call to `hasPermission()` or `hasRole()` methods by _try-catch_ blocks. In a web application you can instruct your container to forward the user to a specific page when this exception occurs. `AccessTokenExpiredException.getToken()` returns the token that has been expired.
 
-In your web application, before redirecting the user to the login page after the session timeout or after you found out that the token has been expired, it is recommended to call `AccessControlUtil.reset()` to avoid any stale information.
+The above approach is not reliable if we enable caching. _AccessControlUtil_ provides the method `getExpiredAccessToken(OAuthorizationCredentials credentials)` to achieve this goal. This method returns the first expired token in _credentials_ if there is any. Otherwise, it will return _null_.
+
 
 [SHIRO]: <http://shiro.apache.org/>
 [buji-pac4j]: <https://github.com/bujiio/buji-pac4j>
