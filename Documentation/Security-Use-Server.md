@@ -9,18 +9,22 @@ The _security-server_ module depends on _utils.commons_ and _lsm-light.client_ c
 Here we assume that JBoss AS7 is used in standalone mode. By `$jboss-home` we refer to JBoss AS7 directory.
 
 ### Enabling SSL in JBoss
-1. mkdir YOUR_SSL_DIR; cd YOUR_SSL_DIR
-2. keytool -genkey -alias jbosskey -keypass changeit -keyalg RSA -keystore server.keystore (use "localhost" as Common Name [as answer to "What is your first and last name?"])
-3. keytool -export -alias jbosskey -keypass changeit -file server.crt -keystore server.keystore
-4. keytool -import -alias jbosscert -keypass changeit -file server.crt -keystore server.keystore (ignore the warning!)
-5. In `$jboss-home/standalone/standalone.xml` add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
+Assume that you store the required SSL files in a path YOUR_SSL_DIR_PATH (e.g., $jboss-home/standalone/configuration/ssl).
+
+1. If the directory structure does not exist, run `mkdir -p YOUR_SSL_DIR_PATH`
+2. Run `cd YOUR_SSL_DIR_PATH`
+3. Run `keytool -genkey -alias jbosskey -keypass changeit -keyalg RSA -keystore server.keystore` 
+Use "localhost" as Common Name [as answer to "What is your first and last name?"]
+4. Run `keytool -export -alias jbosskey -keypass changeit -file server.crt -keystore server.keystore`
+5. Run `keytool -import -alias jbosscert -keypass changeit -file server.crt -keystore server.keystore` Ignore the warning!
+6. In `$jboss-home/standalone/standalone.xml` add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
 
 ```XML
 <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
-    <ssl name="https" key-alias="jbosskey" password="changeit" certificate-key-file="YOUR_SSL_DIR/server.keystore" />
+    <ssl name="https" key-alias="jbosskey" password="changeit" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
 </connector>
 ```
-6. Restart JBoss and go to https://localhost:8443 to see if it works.
+6. Restart JBoss and go to https://localhost:8443 to see if ssl is enabled and works correctly.
 
 ### SSL Troubleshooting
 If you encounter the following error, follow the steps suggested [here][SunCertPathBuilderException].
