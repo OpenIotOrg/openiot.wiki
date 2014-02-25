@@ -24,7 +24,7 @@ Use "localhost" as Common Name [as answer to "What is your first and last name?"
     <ssl name="https" key-alias="jbosskey" password="changeit" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
 </connector>
 ```
-6. Restart JBoss and go to https://localhost:8443 to see if ssl is enabled and works correctly.
+6. Restart JBoss and go to https://localhost:8443 to see if SSL is enabled and works correctly.
 
 ### SSL Troubleshooting
 If you encounter the following error, follow the steps suggested [here][SunCertPathBuilderException].
