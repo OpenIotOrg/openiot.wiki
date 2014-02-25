@@ -64,6 +64,12 @@ clientsRealm.permissionsURL = https://localhost:8443/openiot-cas/oauth2.0/permis
 clientsRealm.defaultRoles = ROLE_USER
 clientsRealm.clients = $clients
 
+# Using a shiro native session manager instead of the Servlet container's sessions
+sessionManager = org.apache.shiro.web.session.mgt.DefaultWebSessionManager
+# 1,800,000 milliseconds = 30 seconds
+sessionManager.globalSessionTimeout=1800000
+securityManager.sessionManager = $sessionManager
+
 [roles]
 
 [urls]
@@ -85,6 +91,7 @@ clientsRealm.clients = $clients
 - `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_.
 - `clients.callbackUrl` is the URL that is called back by CAS server. It consists of the URL of your application followed by `/callback`.
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
+- `sessionManager` must be set according to the above example ini config file. 
 
 In the __[urls]__ section, we can define protection rules using URL patterns. In the sample configuration file, /signup.xhtml, /index.\*, /javax.faces.\*/\*\*, and /home.\* are configured to be accessible to users without requiring them to log in. /?\*/\*\* = casOauthRoles[ROLE_USER] signifies that all other resources are protected and are accessible only to authenticated users. If the user has not been logged in yet, he/she will be redirected to OpenIoT CAS login page.
 /logout = logout and /callback = clientsFilter must be left as they are to provide logout capability and OAuth authentication.
