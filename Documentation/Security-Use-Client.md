@@ -131,6 +131,8 @@ for (RegisteredService registeredService : services) {
 ...
 ```
 
+`AccessControlUtil.getInstance().getOAuthorizationCredentials()` returns an instance of `OAuthorizationCredentials` that contains _userId_ of the authenticated user, _accessToken_ of the user, and _clientId_ of the web application. 
+
 ### Tag libraries
 A set of JSP and JSF tag libraries are provided to facilitate using authentication and authorization in OpenIoT applications. We explain how to use JSF taglib here. Using JSP taglib is similar.
 
