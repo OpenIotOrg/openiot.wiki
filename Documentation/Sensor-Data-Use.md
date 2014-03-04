@@ -15,4 +15,14 @@ LSM-LIGHT.client can be downloaded as Java JAR from the LSM Home page or OpenIoT
 If you're deploying this WAR file to the Tomcat installation that you were developing in, then you will need to back up your development directory and remove it from the TOMCAT_HOME/webapps directory.
 3. Go to Tomcat Manager web page and refresh it.
 ### LSM-LIGHT client side deployment
+#### Export lsm-light.client source code to jar file by Maven
+1. Open a command line interface and navigate to the root directory of the scheduler Project.
+For example: (/Git3/modules/lsm-light/lsm-light.client)
+2. Install using maven (in Command Prompt or from Eclipse or other IDE) to build the lsm-light.client.jar file of LSM-LIGHT.client source code. Example in command prompt:
+
+                 ** mvn clean package install**
+(for example: XXX@ubuntu:~/Git3/modules/lsm-light/lsm-light.client$ mvn clean package install )
+
+The lsm-light.jar file is generated in the target folder inside our ‘modules’ folder. For example: (/Git3/modules/lsm-light/lsm-light.client/target/lsm-light.client-0.0.1.jar).
+
 The LSM API is used by the Scheduler, SDUM and X-GSN. In order to communicate with your LSM server side, please attach the LSM API into your project’s library and follow the examples mentioned in Developer-Manual section (3.3.2.1) to insert and retrieve OpenIoT data from LSM server.  
