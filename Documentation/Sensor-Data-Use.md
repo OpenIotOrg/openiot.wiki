@@ -5,7 +5,7 @@ LSM-LIGHT.client can be downloaded as Java JAR from the LSM Home page or OpenIoT
 
 ## Deployment
 
-### LSM-LIGHT server deployment JBoss AS 7.0
+### LSM-LIGHT server deployment on JBoss AS 7.0
 **Deploy**: To deploy the LSM-LIGHT.SERVER on JBoss AS 7.0, copy the `lsm-light.server` to the server's `standalone/deployments` directory.
 
 **Undeploy**: To undeploy the application, you need to remove the `.deployed` marker file that is generated upon successful deployment of the scheduler module.
