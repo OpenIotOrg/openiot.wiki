@@ -18,6 +18,7 @@ You can find more detailed directions on the ins and outs of deployment on JBoss
 For example: (/Git3/modules/lsm-light/lsm-light.client)
 2. Install using maven (in Command Prompt or from Eclipse or other IDE) to build the lsm-light.client.jar file of LSM-LIGHT.client source code. 
 * For command prompt:
+
                  ** mvn clean package install**
 (for example: XXX@ubuntu:~/Git3/modules/lsm-light/lsm-light.client$ mvn clean package install )
 
