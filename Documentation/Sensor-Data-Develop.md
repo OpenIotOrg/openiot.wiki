@@ -6,84 +6,45 @@ If you want to install a virtuoso server instance in your local server, please f
 
 Instructions on installing a virtuoso server on a ubunutu instance is available from [[InstallingVirtuosoOpensource7Ubuntu]]
 
-## Apache Tomcat server
-For the server side of LSM-LIGHT, we use Java Servlets, which are implemented on a Tomcat server. Please visit “http://tomcat.apache.org/” to download and install the latest Tomcat server version.
+## JBOSS AS 7.0 server
+For the server side of LSM-LIGHT, we use Java Servlets, which are implemented on a JBOSS AS 7 server. 
+
+### Install JBOSS from command line
+For installing JBoss, you can follow these two tutorials, (Start from step 2, as it is expected that u have installed java 7 beforehand).
+https://www.digitalocean.com/community/articles/how-to-install-jboss-on-ubuntu-12-10-64bit.
+
+http://dont-panic.eu/blogs/2012/mar/install-jboss-7-ubuntu-1110-server.
 
 ## Download
 Source code can be cloned using GIT from OpenIoT’s repository on GitHub at the following address:
 https://github.com/OpenIotOrg/openiot.git
 The LSM-LIGHT module can be found under modules/lsm-light.
 ## Deploy from source code
-LSM-LIGHT relies on Maven or its deployment. If you have not yet done so, you must Configure Maven before testing deployment.
-LSM-LIGHT is deployed on Tomcat web server, thus, once Maven is successfully installed, you can deploy maven based LSM-LIGHT to Tomcat by using Maven-Tomcat plugin following the directions provided below. A non-maven solution is provided in User-Deployment section.
-The steps to deploy LSM-LIGHT server side are the following:
-1. Tomcat Authentication:
-First, add a user with administrator access rights for Tomcat. For doing so, please edit this file – _“%TOMCAT_PATH%/conf/tomcat-users.xml“_.
 
-File: tomcat-users.xml
-```
-   <?xml version='1.0' encoding='utf-8'?>
-      '<tomcat-users'>   
-      <role rolename="manager"/>   
-      <role rolename="admin"/>   
-      <user username="admin" password="password" roles="admin,manager"/> 
-   </tomcat-users>
-```
-You will use the user “admin” to do the deployment.
+1. Import the module (lsm-light.server) from GitHub
+2. Open a command line and navigate to the root directory of the scheduler Project.
+for example: (/Git3/modules/lsm-light/lsm-light.server)
+3. LSM-LIGHT relies on Maven or its deployment. If you have not yet done so, you must Configure Maven before testing deployment. 
+Deploy using maven (in Command Prompt or from Eclipse or other IDE) to build the lsm-light.server.war file of LSM-LIGHT.server source code. Example in command prompt:
 
-2. Maven Authentication:
-On Maven side, you need to add the same user authentication information in “%MAVEN_PATH%/conf/settings.xml“.
+                **mvn clean package jboss-as:deploy**
+For example: XXX@ubuntu:~/Git3/modules/lsm-light/lsm-light.server$ mvn clean package jboss-as:deploy
 
-File: settings.xml
+4. Currently, the user can use OpenIoT server to push their data. However, if the users want to use their local Virtuoso instance, please follow the installation step above to set up Virtuoso server. When the installation is done, please modify the ‘openiot.properties’ file located in ‘utils.commons’ module properly (example location: utils/utils.commons/src/main/resources/properties). Snapshot attached with the changes:
 
-```
-//... 
-<server> 	
-    <id>TomcatServer</id> 	
-    <username>admin</username> 	
-    <password>password</password> 
-</server> 
-//...
-```
-3. Maven-Tomcat-Plugin:
-Declare “Maven-Tomcat plugin” and related Tomcat server detail in your pom.xml file.
-```
-<plugin> 	
-	<groupId>org.codehaus.mojo</groupId> 	
-	<artifactId>tomcat-maven-plugin</artifactId> 	
-	<configuration> 		
-		<url>http://127.0.0.1:8080/manager</url> 			
-		<server>TomcatServer</server> 		
-		<path>/lsm-light.server</path> 	
-	</configuration> 
-</plugin>
-```
-4. Deploy to Tomcat:
-Issue “mvn tomcat:deploy” to package your project in a WAR file, and deploy it to the Tomcat server. To verify it, just access to the Tomcat’s manager page and make sure “/lsm-light.server” path exists.
+5. Copy the ‘openiot.properties’ file from (utils.commons/properties/) to your JBoss installation directory (for example: /home/jboss-as-7.1.1.Final/standalone/configuration/).
 
-URL : http://127.0.0.1:8080/manager/ or http://localhost:8080/manager/
- 
-## Triple storage server connection property file
-In order to deploy LSM-LIGHT server side, please provide all initial parameters in the LSM server connection properties file (src/main/resource/ lsm_DBConnector_config.properties). The connection pool class will read all the configuration values from this file to connect to your triple storage server.  
+6. Copy the previously created lsm-light.server.war file to  [JBOSS installation directory]/standalone/deployments/ directory. For example: /home/jboss-as-7.1.1.Final/standalone/deployments/
 
-```
-Property Name	                                   Description	                       Example value
+7. Start the JBOSS server
 
-connection.driver_class	                       Java JDBC class name	           virtuoso.jdbc4.Driver
+8. Now Check: http://localhost:8080/lsm-light.server/
+This step might take few seconds.
 
-connection.url	                                   Server host	             jdbc:virtuoso://localhost:1111/
+Your LSM-light-server is ready to be accessed via LSM-light.client!
 
-connection.username	                        Username connection	                    dba
-
-connection.password	                        Password connection	                    dba
-
-minConnection	                           Minimum number of connection	                     5
-
-maxConnection	                           Maximum number of connection	                     10
-
-acquireRetryAttempts	After attempting to acquire a connection and failing, try to connect these many times before giving up.
-	                                                                                      5
-```
+Alternatively:
+After importing package to Eclipse IDE, right click on the project, click install. Then right click again, Run as> Run on Server (JBoss).
 
 ## LSM Sensors Manipulation
 These examples below illustrate some functionalities of LSM api (lsm-light.client module). By following this, the users will know how to communicate with LSM server (lsm-light.server module) and publish their sensor data into it.
