@@ -6,6 +6,9 @@ If you want to install a virtuoso server instance in your local server, please f
 
 Instructions on installing a virtuoso server on a ubunutu instance is available from [[InstallingVirtuosoOpensource7Ubuntu]]
 
+## Creating OpenIoT graphs in virtuoso server
+Following: (https://github.com/OpenIotOrg/openiot/wiki/InstallingVirtuosoOpensource7Ubuntu)
+
 ## JBOSS AS 7.0 server
 For the server side of LSM-LIGHT, we use Java Servlets, which are implemented on a JBOSS AS 7 server. 
 
