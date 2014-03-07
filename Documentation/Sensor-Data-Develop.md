@@ -28,13 +28,14 @@ The LSM-LIGHT module can be found under modules/lsm-light.
 2. Open a command line and navigate to the root directory of the scheduler Project.
 for example: (/Git3/modules/lsm-light/lsm-light.server)
 3. LSM-LIGHT relies on Maven or its deployment. If you have not yet done so, you must Configure Maven before testing deployment. 
+
 Deploy using maven (in Command Prompt or from Eclipse or other IDE) to build the lsm-light.server.war file of LSM-LIGHT.server source code. Example in command prompt:
 
                 **mvn clean package jboss-as:deploy**
 For example: XXX@ubuntu:~/Git3/modules/lsm-light/lsm-light.server$ mvn clean package jboss-as:deploy
 
 4. Currently, the user can use OpenIoT server to push their data. However, if the users want to use their local Virtuoso instance, please follow the installation step above to set up Virtuoso server. When the installation is done, please modify the ‘openiot.properties’ file located in ‘utils.commons’ module properly (example location: utils/utils.commons/src/main/resources/properties). Snapshot attached with the changes:
-
+![](https://docs.google.com/file/d/0B6fEpfpblobQQXNJTGticnlOcmc/edit)
 5. Copy the ‘openiot.properties’ file from (utils.commons/properties/) to your JBoss installation directory (for example: /home/jboss-as-7.1.1.Final/standalone/configuration/).
 
 6. Copy the previously created lsm-light.server.war file to  [JBOSS installation directory]/standalone/deployments/ directory. For example: /home/jboss-as-7.1.1.Final/standalone/deployments/
