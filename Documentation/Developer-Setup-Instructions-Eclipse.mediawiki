@@ -251,7 +251,7 @@ The scheduler core is the core service that will be deployed on JBOSS. The sched
 
 The scheduler client is a java application with Swing UI to test the services of the scheduler.core service.
 
-The wiki / cookbook does not seem to provide any documentation on this client application. Here is a quick summary of the function. Some of the functions are still unclear.
+Here is a quick summary of the function. Some of the functions are still unclear.
 
 Welcome - Will ping the server to test it is running
 
