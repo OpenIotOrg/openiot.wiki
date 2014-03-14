@@ -9,6 +9,11 @@
 " target="_blank"><img src="http://img.youtube.com/vi/ZX6LgzSyThE/0.jpg" 
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 
+### OpenIoT Integrated Demo – NetAtmo COTS weather sensor Config and Deploy (Gauge Widget)
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=ArlD5LgQLTA
+" target="_blank"><img src="http://img.youtube.com/vi/ArlD5LgQLTA/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 
 ### OpenIoT Integrated Demo – Temperature in Lausanne (Map Widget)
 
