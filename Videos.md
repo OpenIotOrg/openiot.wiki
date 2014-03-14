@@ -3,6 +3,13 @@
 **OpenIoT YouTube Channel: http://www.youtube.com/user/OpenIoT**
 
 
+### OpenIoT Integrated Demo – Wind Chill vs Air Temp in Brussels
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=ZX6LgzSyThE
+" target="_blank"><img src="http://img.youtube.com/vi/ZX6LgzSyThE/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
+
+
 ### OpenIoT Data Flow Demo
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=RSMpd9eQoQU
