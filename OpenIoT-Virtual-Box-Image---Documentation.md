@@ -8,3 +8,6 @@
 ** Two core processing
 
 ==Instructions to Deploy and Run VM==
+
+* Install the oracle virtual box
+* From the location where the VM is stored, double click the file OpenIoT-VM.vbox. A window as show below will open with the OpenIoT-VM settings
