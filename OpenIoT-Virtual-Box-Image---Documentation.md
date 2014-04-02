@@ -109,24 +109,19 @@ lsm-light.server.localDataGraph = http://lsm.deri.ie/OpenIoT/guest/sensordata#
 For an end-user who would like to use the platform as-is, perform the following steps
 
 1. Make a choice for a local deployment or DERI infrastructure based deployement
-
 2. Based on step 1 choice, navigate to the folder `/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration`
   * Rename the openiot.properties.local file to openiot.properties if you choose a local setup
   * Rename the openiot..properties.deri filr to openiot.properties if you choose a DERI's based setup
-
 3. Open a terminal and navigate to `/home/openiot/Desktop/scripts`
-
 4. Starting Virtuoso
   * Run the script `./virtuoso_start`
   * You will see the output as below
 ![Virtuoso Screenshot](Documentation/images/virtualbox/vm2.png)
-
 5. Starting JBOSS
   * Run the script `./jboss_start`
   * You will see the output as below
 ![JBOSS Screenshot](Documentation/images/virtualbox/vm3.png)
-
-  * **Note: If you start JBOSS without performing step 2, JBOSS will throw exceptions. **
+  * Note: If you start JBOSS without performing step 2, JBOSS will throw exceptions.
 6. Starting xGSN to push data into the OpenIoT system.
   * A virtual sensor is used to configure xGSN with appropriate data sources. Please refer to the [wiki](https://github.com/OpenIotOrg/openiot/wiki/X-GSN) page for more details
   * Depending on your choice in step 2, navigate to the location `/media/openiot/OpenIoT-Dev-Environment/develop-code-mar2014/openiot/modules/x-gsn/virtual-sensors`
@@ -140,11 +135,27 @@ For an end-user who would like to use the platform as-is, perform the following 
   * Run the script `./gsn_start.sh`
   * You will see the output as below
 ![xGSN Screenshot](Documentation/images/virtualbox/vm4.png)
-
-  * **Note: If you run step 6 without completing previous steps, you will see exceptions and errors. Please ensure the previous steps are completed without any errors.**
-
+  * Note: If you run step 6 without completing previous steps, you will see exceptions and errors. Please ensure the previous steps are completed without any errors.
 7. Composing a service using OpenIoT
 
 For documentation on composing a service using OpenIoT tools, please refer to the following link [Request Definition](https://github.com/OpenIotOrg/openiot/wiki/Request-Definition) and [Request Presentation](https://github.com/OpenIotOrg/openiot/wiki/Request-Presentation)
+
+#### Request Definition
+  * Open firefox browser
+  * Enter the URL `http:\\localhost:8080\ui.requestDefinition
+  * Create an account and sign-in with the same
+  * For local setup, discover sensors in the location `canberra`
+  * For DERI setup, discover sensors in the location `Lausanne`
+  * Use above documentation to compose and save an application. A sample screenshot of one such application is show below
+![Request Definition Screenshot](Documentation/images/virtualbox/vm5.png)
+  * In the above example, we compose a application that computes the average temperature in canberra and visualises the data in a meter gauge.
+#### Request Presentation
+  * Open firefox browser
+  * Enter the URL `http:\\localhost:8080\ui.requestPresentation
+  * Login with the same account details created in the previous step
+  * Open the application (same name as one used before)
+  * Click on force dashboard refresh
+  * You will see the meter gauge with data as below
+![Request Presentation Screenshot](Documentation/images/virtualbox/vm6.png)
 
 ### Developer Manual
