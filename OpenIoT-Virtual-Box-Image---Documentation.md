@@ -15,10 +15,19 @@
 * Click the Start icon to start the VM.
 
 ## Running OpenIoT Services
-### Common
+### Common Setup Configuration
 * The username and password for the VM is located in a instruction.txt file in the downloaded VM Image package.
 * The scripts required to run the OpenIoT services namely Scheduler, SDUM, Request Definition, Request Presentation, LSM Server, xGSN and Virtuoso are located in the Desktop under scripts directory
-* The OpenIoT VM is configured to run all the services locally from the 
+
+### OpenIoT Property File
+An _openiot.propoerties_ file located in JBOSS configuration folder () provides the configuration information to OpenIoT services. Following are two openiot.properties files that 
+  
+* The OpenIoT VM determined by the openiot-properties can be deployed in the following run-time configurations 
+  * Run all components locally
+  * Use an existing installation of virtuoso and LSM-Server running on DERI's infrastructure
+
+> Blockquote
+
 
 ### User
 
