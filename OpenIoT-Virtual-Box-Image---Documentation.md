@@ -30,7 +30,7 @@ An _openiot.propoerties_ file located in JBOSS configuration folder `/media/open
 
 > Note 2: A local installation is suitable for users who intend to use OpenIoT services within the organisation's network providing complete control over sharing of data to external users.
 
-#### Local Deployment
+#### Local Deployment Property File
 
 
 ```
@@ -69,7 +69,7 @@ lsm-light.server.localMetaGraph = http://openiot.eu/OpenIoT/sensormeta#
 lsm-light.server.localDataGraph = http://openiot.eu/OpenIoT/sensordata#
 
 ```
-#### DERI's Infrastructure-based Deployment
+#### DERI's Infrastructure-based Deployment Property File
 
 ```
 #Scheduler Properties
