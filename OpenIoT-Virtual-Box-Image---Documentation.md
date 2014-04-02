@@ -20,7 +20,7 @@
 * The scripts required to run the OpenIoT services namely Scheduler, SDUM, Request Definition, Request Presentation, LSM Server, xGSN and Virtuoso are located in the Desktop under scripts directory
 
 ### OpenIoT Property File
-An _openiot.propoerties_ file located in JBOSS configuration folder (/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration) provides the configuration information to OpenIoT services.
+An _openiot.propoerties_ file located in JBOSS configuration folder `/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration` provides the configuration information to OpenIoT services.
   
 * The OpenIoT VM determined by the openiot-properties can be deployed in the following run-time configurations 
   * Run all components locally
@@ -109,10 +109,10 @@ lsm-light.server.localDataGraph = http://lsm.deri.ie/OpenIoT/guest/sensordata#
 For an end-user who would like to use the platform as-is, perform the following steps
 
 1. Make a choice for a local deployment or DERI infrastructure based deployement
-2. Based on step 1 choice, navigate to the folder _/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration_
+2. Based on step 1 choice, navigate to the folder `_/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration_`
   * Rename the openiot.properties.local file to openiot.properties if you choose a local setup
   * Rename the openiot..properties.deri filr to openiot.properties if you choose a DERI's based setup
-3. Open a terminal and navigate to _/home/openiot/Desktop_
+3. Open a terminal and navigate to `_/home/openiot/Desktop_`
 4. Starting Virtuoso
   * Run the script `./virtuoso_start`
   * You will see the output as below
@@ -121,13 +121,15 @@ For an end-user who would like to use the platform as-is, perform the following 
   * Run the script `./jboss_start`
   * You will see the output as below
 ![JBOSS Screenshot](Documentation/images/virtualbox/vm3.png)
+
 > Note 1: If you start JBOSS without performing step 2, JBOSS will throw exceptions. 
+
 6. Starting xGSN to push data into the OpenIoT system.
   * A virtual sensor is used to configure xGSN with appropriate data sources. Please refer to the [wiki](https://github.com/OpenIotOrg/openiot/wiki/X-GSN) page for more details
-  * Depending on your choice in step 2, navigate to the location _/media/openiot/OpenIoT-Dev-Environment/develop-code-mar2014/openiot/modules/x-gsn/virtual-sensors_ 
+  * Depending on your choice in step 2, navigate to the location `_/media/openiot/OpenIoT-Dev-Environment/develop-code-mar2014/openiot/modules/x-gsn/virtual-sensors_`
     * There are two folders namely local-install and deri-install
     * Copy the files in from the directory that corresponds to your setup (Step 2) to the main virtual-sensors directory
-  * Go to _/home/openiot/Desktop_
+  * Go to `_/home/openiot/Desktop_`
   * Run the script `./gsn_start.sh`
 
 ### Developer Manual
