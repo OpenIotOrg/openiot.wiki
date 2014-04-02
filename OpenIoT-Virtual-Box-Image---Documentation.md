@@ -1,6 +1,6 @@
 ## Requirements
 
-* Oracle Virtual Box available from [https://www.virtualbox.org/](Oracle VM VirtualBox
+* Oracle Virtual Box available from [https://www.virtualbox.org/](Oracle VM VirtualBox)
 * OpenIoT Virtual Box Image available from TBA
 * Recommended Configuration for Virtual Box
   * 2 GB Memory
