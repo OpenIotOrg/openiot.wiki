@@ -72,7 +72,38 @@ lsm-light.server.localDataGraph = http://openiot.eu/OpenIoT/sensordata#
 #### DERI's Infrastructure-based Deployment
 
 ```
+#Scheduler Properties
 
+scheduler.core.lsm.openiotMetaGraph=http://lsm.deri.ie/OpenIoT/guest/sensormeta#
+scheduler.core.lsm.openiotDataGraph=http://lsm.deri.ie/OpenIoT/guest/sensordata#
+scheduler.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/testSchema#
+scheduler.core.lsm.access.username=openiot_guest
+scheduler.core.lsm.access.password=openiot
+scheduler.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
+scheduler.core.lsm.remote.server=http://lsm.deri.ie/lsm-light.server/
+
+#Service Delivery & Utility Manager (SD&UM) Properties
+
+sdum.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/testSchema#
+sdum.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
+sdum.core.lsm.remote.server=http://lsm.deri.ie/lsm-light.server/
+
+#Request Definition
+
+#Request Presentation
+
+#LSM-LIGHT Properties
+lsm-light.server.connection.driver_class=virtuoso.jdbc4.Driver
+lsm-light.server.connection.url=jdbc:virtuoso://lsm.deri.ie:1111/log_enable=2
+lsm-light.server.connection.username=<database username>
+lsm-light.server.connection.password=<database password>
+lsm-light.server.minConnection=10
+lsm-light.server.maxConnection=15
+lsm-light.server.acquireRetryAttempts=5
+
+#for local virtuoso instance
+lsm-light.server.localMetaGraph = http://lsm.deri.ie/OpenIoT/guest/sensormeta#
+lsm-light.server.localDataGraph = http://lsm.deri.ie/OpenIoT/guest/sensordata#
 ```
 ### User
 
