@@ -147,9 +147,9 @@ For an end-user who would like to use the platform as-is, perform the following 
     * For local setup, discover sensors in the location `canberra`
     * For DERI setup, discover sensors in the location `Lausanne`
     * See figure below for example
-![Request Definition Screenshot Discovery](Documentation/images/virtualbox/vm5.png)
+    * ![Request Definition Screenshot Discovery](Documentation/images/virtualbox/vm5.png)
     * Use above documentation to compose and save an application. A sample screenshot of one such application is show below
-![Request Definition Screenshot](Documentation/images/virtualbox/vm6.png)
+    * ![Request Definition Screenshot](Documentation/images/virtualbox/vm6.png)
     * In the above example, we compose a application that computes the average temperature in canberra and visualises the data in a meter gauge.
 
   * Request Presentation
