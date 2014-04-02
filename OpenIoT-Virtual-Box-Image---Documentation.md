@@ -20,7 +20,7 @@
 * The scripts required to run the OpenIoT services namely Scheduler, SDUM, Request Definition, Request Presentation, LSM Server, xGSN and Virtuoso are located in the Desktop under scripts directory
 
 ### OpenIoT Property File
-An _openiot.propoerties_ file located in JBOSS configuration folder (/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration) provides the configuration information to OpenIoT services. Following are two openiot.properties files that 
+An _openiot.propoerties_ file located in JBOSS configuration folder (/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration) provides the configuration information to OpenIoT services.
   
 * The OpenIoT VM determined by the openiot-properties can be deployed in the following run-time configurations 
   * Run all components locally
@@ -105,6 +105,16 @@ lsm-light.server.acquireRetryAttempts=5
 lsm-light.server.localMetaGraph = http://lsm.deri.ie/OpenIoT/guest/sensormeta#
 lsm-light.server.localDataGraph = http://lsm.deri.ie/OpenIoT/guest/sensordata#
 ```
-### User
+### User Manual
+For an end-user who would like to use the platform as-is, perform the following steps
 
-### Developer
+1. Make a choice for a local deployment or DERI infrastructure based deployement
+2. Based on step 1 choice, navigate to the folder /media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration
+  * Rename the openiot.properties.local file to openiot.properties if you choose a local setup
+  * Rename the openiot..properties.deri filr to openiot.properties if you choose a DERI's based setup
+3. Open a terminal and navigate to /home/openiot/Desktop
+4. Starting Virtuoso
+  * Run the script ./virtuoso_start
+  * You will see the output as below
+![Virtuoso Screenshot](Documentation/images/virtualbox/vm2.png)
+### Developer Manual
