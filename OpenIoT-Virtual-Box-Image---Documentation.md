@@ -131,5 +131,7 @@ For an end-user who would like to use the platform as-is, perform the following 
     * Copy the files in from the directory that corresponds to your setup (Step 2) to the main virtual-sensors directory
   * Go to `/home/openiot/Desktop/scripts`
   * Run the script `./gsn_start.sh`
+  * You will see the output as below
+![xGSN Screenshot](Documentation/images/virtualbox/vm4.png)
 
 ### Developer Manual
