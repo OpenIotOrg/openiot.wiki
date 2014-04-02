@@ -20,15 +20,60 @@
 * The scripts required to run the OpenIoT services namely Scheduler, SDUM, Request Definition, Request Presentation, LSM Server, xGSN and Virtuoso are located in the Desktop under scripts directory
 
 ### OpenIoT Property File
-An _openiot.propoerties_ file located in JBOSS configuration folder () provides the configuration information to OpenIoT services. Following are two openiot.properties files that 
+An _openiot.propoerties_ file located in JBOSS configuration folder (/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration) provides the configuration information to OpenIoT services. Following are two openiot.properties files that 
   
 * The OpenIoT VM determined by the openiot-properties can be deployed in the following run-time configurations 
   * Run all components locally
   * Use an existing installation of virtuoso and LSM-Server running on DERI's infrastructure
 
-> Blockquote
+> Note 1: By using DERI's infrastructure, the OpenIoT Platform will have access to public data pushed by other OpenIoT users to DERI's server.
+
+> Note 2: A local installation is suitable for users who intend to use OpenIoT services within the organisation's network providing complete control over sharing of data to external users.
+
+#### Local Deployment
 
 
+```
+#Scheduler Properties
+
+scheduler.core.lsm.openiotMetaGraph=http://openiot.eu/OpenIoT/sensormeta#
+scheduler.core.lsm.openiotDataGraph=http://openiot.eu/OpenIoT/sensordata#
+scheduler.core.lsm.openiotFunctionalGraph=http://openiot.eu/OpenIoT/functionaldata#
+scheduler.core.lsm.access.username=openiot_guest
+scheduler.core.lsm.access.password=openiot
+scheduler.core.lsm.sparql.endpoint=http://localhost:8890/sparql
+scheduler.core.lsm.remote.server=http://localhost:8080/lsm-light.server/
+
+#Service Delivery & Utility Manager (SD&UM) Properties
+
+sdum.core.lsm.openiotFunctionalGraph=http://openiot.eu/OpenIoT/functionaldata#
+sdum.core.lsm.sparql.endpoint=http://localhost:8890/sparql
+sdum.core.lsm.remote.server=http://localhost:8080/lsm-light.server/
+
+#Request Definition
+
+#Request Presentation
+
+#LSM-LIGHT Properties
+lsm-light.server.connection.driver_class=virtuoso.jdbc4.Driver
+lsm-light.server.connection.url=jdbc:virtuoso://localhost:1111/log_enable=2
+
+lsm-light.server.connection.username=dba
+lsm-light.server.connection.password=dba
+lsm-light.server.minConnection=10
+lsm-light.server.maxConnection=15
+lsm-light.server.acquireRetryAttempts=5
+
+#for local virtuoso instance
+lsm-light.server.localMetaGraph = http://openiot.eu/OpenIoT/sensormeta#
+lsm-light.server.localDataGraph = http://openiot.eu/OpenIoT/sensordata#
+
+```
+#### DERI's Infrastructure-based Deployment
+
+```
+
+```
 ### User
 
 ### Developer
