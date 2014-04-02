@@ -2,7 +2,7 @@
 
 * Oracle Virtual Box available from [Oracle VM VirtualBox](https://www.virtualbox.org/)
 * OpenIoT Virtual Box Image available from TBA
-* Recommended Configuration for Virtual Box
+* Recommended Configuration for Virtual Box (tested with below configuration for stable working)
   * 2 GB Memory
   * 12 GB HDD (6 GB Linux, 3.5 GB Data expandable to 5.5GB using GParted tool for Ubuntu, 2 GB Swap)
   * Two core processing
