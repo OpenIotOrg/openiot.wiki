@@ -138,24 +138,27 @@ For an end-user who would like to use the platform as-is, perform the following 
   * Note: If you run step 6 without completing previous steps, you will see exceptions and errors. Please ensure the previous steps are completed without any errors.
 7. Composing a service using OpenIoT
 
-For documentation on composing a service using OpenIoT tools, please refer to the following link [Request Definition](https://github.com/OpenIotOrg/openiot/wiki/Request-Definition) and [Request Presentation](https://github.com/OpenIotOrg/openiot/wiki/Request-Presentation)
+  * For documentation on composing a service using OpenIoT tools, please refer to the following link [Request Definition](https://github.com/OpenIotOrg/openiot/wiki/Request-Definition) and [Request Presentation](https://github.com/OpenIotOrg/openiot/wiki/Request-Presentation)
 
-#### Request Definition
-  * Open firefox browser
-  * Enter the URL `http:\\localhost:8080\ui.requestDefinition
-  * Create an account and sign-in with the same
-  * For local setup, discover sensors in the location `canberra`
-  * For DERI setup, discover sensors in the location `Lausanne`
-  * Use above documentation to compose and save an application. A sample screenshot of one such application is show below
-![Request Definition Screenshot](Documentation/images/virtualbox/vm5.png)
-  * In the above example, we compose a application that computes the average temperature in canberra and visualises the data in a meter gauge.
-#### Request Presentation
-  * Open firefox browser
-  * Enter the URL `http:\\localhost:8080\ui.requestPresentation
-  * Login with the same account details created in the previous step
-  * Open the application (same name as one used before)
-  * Click on force dashboard refresh
-  * You will see the meter gauge with data as below
-![Request Presentation Screenshot](Documentation/images/virtualbox/vm6.png)
+  * Request Definition
+    * Open firefox browser
+    * Enter the URL `http:\\localhost:8080\ui.requestDefinition
+    * Create an account and sign-in with the same
+    * For local setup, discover sensors in the location `canberra`
+    * For DERI setup, discover sensors in the location `Lausanne`
+    * See figure below for example
+![Request Definition Screenshot Discovery](Documentation/images/virtualbox/vm5.png)
+    * Use above documentation to compose and save an application. A sample screenshot of one such application is show below
+![Request Definition Screenshot](Documentation/images/virtualbox/vm6.png)
+    * In the above example, we compose a application that computes the average temperature in canberra and visualises the data in a meter gauge.
+
+  * Request Presentation
+    * Open firefox browser
+    * Enter the URL `http:\\localhost:8080\ui.requestPresentation
+    * Login with the same account details created in the previous step
+    * Open the application (same name as one used before)
+    * Click on force dashboard refresh
+    * You will see the meter gauge with data as below
+![Request Presentation Screenshot](Documentation/images/virtualbox/vm7.png)
 
 ### Developer Manual
