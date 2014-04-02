@@ -126,8 +126,7 @@ For an end-user who would like to use the platform as-is, perform the following 
   * You will see the output as below
 ![JBOSS Screenshot](Documentation/images/virtualbox/vm3.png)
 
-> Note 1: If you start JBOSS without performing step 2, JBOSS will throw exceptions. 
-
+  * **Note: If you start JBOSS without performing step 2, JBOSS will throw exceptions. **
 6. Starting xGSN to push data into the OpenIoT system.
   * A virtual sensor is used to configure xGSN with appropriate data sources. Please refer to the [wiki](https://github.com/OpenIotOrg/openiot/wiki/X-GSN) page for more details
   * Depending on your choice in step 2, navigate to the location `/media/openiot/OpenIoT-Dev-Environment/develop-code-mar2014/openiot/modules/x-gsn/virtual-sensors`
@@ -142,9 +141,10 @@ For an end-user who would like to use the platform as-is, perform the following 
   * You will see the output as below
 ![xGSN Screenshot](Documentation/images/virtualbox/vm4.png)
 
->Note: If you run step 6 without completing previous steps, you will see exceptions and errors. Please ensure the previous steps are completed without any errors.
+  * **Note: If you run step 6 without completing previous steps, you will see exceptions and errors. Please ensure the previous steps are completed without any errors.**
 
 7. Composing a service using OpenIoT
 
+For documentation on composing a service using OpenIoT tools, please refer to the following link [Request Definition](https://github.com/OpenIotOrg/openiot/wiki/Request-Definition) and [Request Presentation](https://github.com/OpenIotOrg/openiot/wiki/Request-Presentation)
 
 ### Developer Manual
