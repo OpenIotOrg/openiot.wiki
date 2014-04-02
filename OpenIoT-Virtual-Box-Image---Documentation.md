@@ -105,18 +105,22 @@ lsm-light.server.acquireRetryAttempts=5
 lsm-light.server.localMetaGraph = http://lsm.deri.ie/OpenIoT/guest/sensormeta#
 lsm-light.server.localDataGraph = http://lsm.deri.ie/OpenIoT/guest/sensordata#
 ```
-### User Manual
+### End User Manual
 For an end-user who would like to use the platform as-is, perform the following steps
 
 1. Make a choice for a local deployment or DERI infrastructure based deployement
+
 2. Based on step 1 choice, navigate to the folder `/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration`
   * Rename the openiot.properties.local file to openiot.properties if you choose a local setup
   * Rename the openiot..properties.deri filr to openiot.properties if you choose a DERI's based setup
+
 3. Open a terminal and navigate to `/home/openiot/Desktop/scripts`
+
 4. Starting Virtuoso
   * Run the script `./virtuoso_start`
   * You will see the output as below
 ![Virtuoso Screenshot](Documentation/images/virtualbox/vm2.png)
+
 5. Starting JBOSS
   * Run the script `./jboss_start`
   * You will see the output as below
@@ -129,9 +133,18 @@ For an end-user who would like to use the platform as-is, perform the following 
   * Depending on your choice in step 2, navigate to the location `/media/openiot/OpenIoT-Dev-Environment/develop-code-mar2014/openiot/modules/x-gsn/virtual-sensors`
     * There are two folders namely local-install and deri-install
     * Copy the files in from the directory that corresponds to your setup (Step 2) to the main virtual-sensors directory
+    * These files contain the virtual sensor configuration and the corresponding metadata that describe the sensor. The sample file description are
+    1. Local instance: A weather station sensor located in canberra, australia. The data for the sensor is read from a CSV file stored in xGSN folder under `data`
+    2. DERI instance: A weather station sensor located in Lausanne, Switzerland. The data for this sensor is read from a CSV file stored in the xGSN folder under `data`
+  * Open a new terminal instance
   * Go to `/home/openiot/Desktop/scripts`
   * Run the script `./gsn_start.sh`
   * You will see the output as below
 ![xGSN Screenshot](Documentation/images/virtualbox/vm4.png)
+
+>Note: If you run step 6 without completing previous steps, you will see exceptions and errors. Please ensure the previous steps are completed without any errors.
+
+7. Composing a service using OpenIoT
+
 
 ### Developer Manual
