@@ -3,6 +3,7 @@
 
 * [[Architecture|OpenIoT-Architecture]]
     * [[Developer Setup Instructions Eclipse]]
+    * [[OpenIoT-Virtual-Box-Image---Documentation]]
 * [[Scheduler|Global-Scheduler]]
    * [[Use|Global-Scheduler-Use]]
    * [[Develop|Global-Scheduler-Develop]]
