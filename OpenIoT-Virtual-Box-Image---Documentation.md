@@ -147,9 +147,9 @@ For an end-user who would like to use the platform as-is, perform the following 
     * For local setup, discover sensors in the location `canberra`
     * For DERI setup, discover sensors in the location `Lausanne`
     * See figure below for example
-    * ![Request Definition Screenshot Discovery](Documentation/images/virtualbox/vm5.png)
+     ![Request Definition Screenshot Discovery](Documentation/images/virtualbox/vm5.png)
     * Use above documentation to compose and save an application. A sample screenshot of one such application is show below
-    * ![Request Definition Screenshot](Documentation/images/virtualbox/vm6.png)
+     ![Request Definition Screenshot](Documentation/images/virtualbox/vm6.png)
     * In the above example, we compose a application that computes the average temperature in canberra and visualises the data in a meter gauge.
 
   * Request Presentation
@@ -161,4 +161,16 @@ For an end-user who would like to use the platform as-is, perform the following 
     * You will see the meter gauge with data as below
 ![Request Presentation Screenshot](Documentation/images/virtualbox/vm7.png)
 
+8. Stop all services
+  * To stop all the services, please run the corresponding stop scripts in the following order
+    * `./gsn_stop.sh`
+    * `./jboss_stop.sh`
+    * `./virtuoso_stop.sh`
+
 ### Developer Manual
+  * The VM provide developers, ready access to an Eclipse environment with pre-configured eclipse plugins to support OpenIoT development.
+  * The user manual can be used to test the system out of the box
+  * Please refer to the documentation link https://github.com/OpenIotOrg/openiot/wiki/Documentation for detailed manuals on extending/developing new application on OpenIoT platform.
+  * The VM comes installed with git, maven, JBOSS, Virtuoso, JBOSS and maven plugins for eclipse allowing developer to update their code as and when new release of code is available
+  * The eclipse environment can be started from the desktop or from `/media/openiot/OpenIoT-Dev-Environment/`
+  * The entire OpenIoT dependencies including JBOSS and latest git code is available from `/media/openiot/OpenIoT-Dev-Environment/`
