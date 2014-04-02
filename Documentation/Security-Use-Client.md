@@ -202,7 +202,7 @@ clientsRealm.clients = $clients
 In order to use the security client, first obtain an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, by calling `AccessControlUtil.getRestInstance()`. 
 
 * For logging in and obtaining a token, use `AccessControlUtil.getRestInstance().login()` method and provide your username and password.
-* Use `AccessControlUtil.getRestInstance().getOAuthorizationCredentials()` to obtain an _OAuthorizationCredentials_ object containing the token and clientId.
+* Use `AccessControlUtil.getRestInstance().getOAuthorizationCredentials()` to obtain an _OAuthorizationCredentials_ object containing the token, clientId, userId, and the full resource URI of userId.
 * For logging out and destroying the token, use `AccessControlUtil.getRestInstance().logout()`.
 
 Having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
