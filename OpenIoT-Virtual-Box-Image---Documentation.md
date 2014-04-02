@@ -117,4 +117,10 @@ For an end-user who would like to use the platform as-is, perform the following 
   * Run the script ./virtuoso_start
   * You will see the output as below
 ![Virtuoso Screenshot](Documentation/images/virtualbox/vm2.png)
+5. Starting JBOSS
+  * Run the script ./jboss_start
+  * You will see the output as below
+![JBOSS Screenshot](Documentation/images/virtualbox/vm3.png)
+
+> Note 1: If you start JBOSS without performing step 2, JBOSS will throw exceptions. 
 ### Developer Manual
