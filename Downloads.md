@@ -1,5 +1,13 @@
+Binaries
+    Version 0.0.1
+Virtual Box
+    Version 0.1.1
 
-## 0.0.1 Version
+---------------------
+
+## Binaries
+
+### Version 0.0.1
 
 |Version| Module Name           | File Name               | Date  | Type |Size (MB)|
 |-------| ----------------------|-------------------------|-------|------|---------|
@@ -28,3 +36,8 @@
 |       |[commons](https://drive.google.com/file/d/0B84ur6B7f4jpc1RsbXBTY1NaWW8/edit?usp=sharing)            |                         |       |.zip  |2.03     |
 |       |                       |                         |       |      |         |
 
+## Virtual Box
+
+### Version 0.1.1
+
+The first version of an Oracle Virtual Box (running Linux) with the complete OpenIoT platform pre-installed and preconfigured for use/development has been released. It can be downloaded from [here] (https://drive.google.com/file/d/0B84ur6B7f4jpcS1POUxtWVdvUjQ/edit?usp=sharing).The Virtual Box features the OpenIoT second release [v0.1.1](https://github.com/OpenIotOrg/openiot/releases) and it's size is 5,7 GB. Documentation of the specifications and how to use the Virtual Box can be found [here](https://github.com/OpenIotOrg/openiot/wiki/OpenIoT-Virtual-Box-Image---Documentation).
