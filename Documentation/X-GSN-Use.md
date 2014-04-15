@@ -48,6 +48,7 @@ The metadata file contains metadata about the virtual sensor. We describe some o
 
 **feature**: Feature of interest URI: e.g. "http://lsm.deri.ie/OpenIoT/opensensefeature"
 
+**Notice** that urls and strings with special characters must be **double quoted**.
 
 ## Registering sensors to LSM
 
@@ -75,6 +76,81 @@ With the corresponding metadata graph (e.g.):
 
 `http://lsm.deri.ie/OpenIoT/sensormeta#`
 
+## Registering Sensor Data through an RDF file
+
+Alternatively to a `.properties` file, you can provide an RDF metadata description for your virtual sensor. Currently we support an RDF in standard Turtle format (http://www.w3.org/TR/turtle/). For example the following RDF metadata:
+
+    @prefix : <http://sensordb.csiro.au/id/> .
+    @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    @prefix DUL:  <http://www.loa-cnr.it/ontologies/DUL.owl#> .
+    @prefix rr:   <http://www.w3.org/ns/r2rml#> .
+    @prefix ssn:  <http://purl.oclc.org/NET/ssnx/ssn#> .
+    @prefix qu:   <http://purl.oclc.org/NET/ssnx/qu/qu#> .
+    @prefix unit: <http://purl.oclc.org/NET/ssnx/qu/unit#> .
+    @prefix aws:  <http://purl.oclc.org/NET/ssnx/meteo/aws#> .
+    @prefix cf-property:<http://purl.oclc.org/NET/ssnx/cf/cf-property#> .
+    @prefix cf-feature: <http://purl.oclc.org/NET/ssnx/cf/cf-feature#> .
+    @prefix prov: <http://purl.org/net/provenance/ns#> .
+    @prefix phenonet: <http://sensordb.csiro.au/ontology/phenonet#> .
+    @prefix wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+    @prefix lgd: <http://linkedgeodata.org/property/> .
+    @prefix lsm: <http://lsm.deri.ie/ont/lsm.owl#> .
+    @base <http://sensordb.csiro.au/id/> .
+
+    <sensor/5010> rdf:type aws:CapacitiveBead,ssn:Sensor;
+                  rdfs:label "Sensor 5010";
+                  ssn:observes aws:air_temperature ;
+                  phenonet:hasSerialNumber <sensor/5010/serial/serial2> ;
+                  ssn:onPlatform <site/narrabri/Pweather> ;
+                  ssn:ofFeature <site/narrabri/sf/sf_narrabri> ;
+                  ssn:hasMeasurementProperty <sensor/5010/accuracy/acc_1> ;
+                  prov:PerformedBy "SensorSource";
+                  DUL:hasLocation <place/location1>;
+                  lsm:hasSensorType <sensorType1>;
+                  lsm:hasSourceType "SourceType".              	
+    <sensorType1> rdfs:label "TypeName".
+    <place/location1> rdf:type DUL:Place;
+                      wgs84:lat 52.3;
+                      wgs84:long 98.2;
+                      lsm:is_in_city <city1>;
+                      lgd:is_in_province <prov1>;
+                      lgd:is_in_country <country1>;
+                      lgd:is_in_continent <conti>.
+    <site/narrabri/Pweather>  rdf:type ssn:Platform ;
+                              ssn:inDeployment <site/narrabri/deployment/2013> .
+    <site/narrabri/sf/sf_narrabri> rdf:type phenonet:SamplingFeature; 
+                                   ssn:ofFeature cf-feature:atmosphere_air .
+    aws:air_temperature qu:unit phenonet:degreeCelsius;
+                        rr:columnName "temperature" .
+    <city1> rdfs:label  "cityname".
+    <prov1> rdfs:label "province".
+    <country1> rdfs:label "country".
+    <conti> rdfs:label "conti".                     
+
+In this case to execute the sensor registration you may proceed as follows (adding the `-rdf` parameter):
+
+    ./lsm-register.sh virtual-sensors/opensense1.ttl -rdf
+
+## Registering sensor data through a REST Service
+
+Instead of using the ``lsm_register` command line tool, you can register the sensor metadata with the following POST request, passing the file contents as vody of the request:
+
+    http://GSNSERVER:22001/vs/vsensor/VSENSOR_NAME/register
+
+You can use any REST or HTTP library to execute this request in your favorite programming language. Or if you want to test it using the `curl` client:
+
+     curl -v http://localhost:22001/vs/vsensor/sens123/register -X POST --data-binary @virtual-sensors/LSM/opensense_1.metadata
+
+There is also a service to post RDF data:
+
+     http://GSNSERVER:22001/vs/vsensor/VSENSOR_NAME/registerRdf
+
+And a service to create a GSN virtual sensor (the typical GSN xml file that has the wrapper information):
+
+     http://localhost:22001/vs/vsensor/sens123/create
+
+This allows to remotely install a virtual sensor in XGSN, and register the metadata to LSM.
 
 ## Pushing data to LSM
 
