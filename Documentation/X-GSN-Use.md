@@ -148,7 +148,7 @@ There is also a service to post RDF data:
 
 And a service to create a GSN virtual sensor (the typical GSN xml file that has the wrapper information):
 
-     http://localhost:22001/vs/vsensor/sens123/create
+     http://GSNSERVER:22001/vs/vsensor/VSENSOR_NAME/create
 
 This allows to remotely install a virtual sensor in XGSN, and register the metadata to LSM.
 
