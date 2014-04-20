@@ -2,6 +2,7 @@ The Security&Privacy modules comes with a management console which provides the 
 - Defining/managing permissions for registered services
 - Defining/managing roles for registered services
 - Assigning roles to users or revoking roles from users
+- New users can sign up
 
 Role is a container for one or more permissions. Permissions cannot be directly assigned to users. Instead, they must be assigned to a role and then to grant that role to the users. Roles and permissions are defined per service. This means that for each service, we have to define its own set of permissions and roles.
 We use Apache Shiro's wildcard permission syntax to define the permissions. Please refer to the official [documentation](http://shiro.apache.org/permissions.html) for details information about wildcard permissions.
