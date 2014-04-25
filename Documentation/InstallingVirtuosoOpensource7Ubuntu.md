@@ -35,4 +35,6 @@ Go to `Linked Data` and execute the query:
     CREATE GRAPH <http://lsm.deri.ie/OpenIoT/sensordata#>
     CREATE GRAPH <http://lsm.deri.ie/OpenIoT/functionaldata#>
 
+If you want to use different graph names, make sure to also change those in the configuration file jboss/standalone/configuration/openiot.properties
+
 Virtuoso should now be ready for use by LSM.
