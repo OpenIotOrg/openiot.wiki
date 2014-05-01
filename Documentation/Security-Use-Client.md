@@ -79,6 +79,7 @@ securityManager.sessionManager = $sessionManager
 /logout = logout
 /callback = clientsFilter
 /signup.xhtml = anon
+/error.xhtml = anon
 /index.* = anon
 /index = anon
 /home.* = anon
