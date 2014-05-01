@@ -48,6 +48,10 @@ Configuration parameters for security-server module (OpenIoT CAS) can be found i
   * _security.lsm.initialize.admin.username:_ username of the admin user. The default value is __admin__.
   * _security.lsm.initialize.admin.password:_ password of the admin user. The default value is __secret__.
   * _security.lsm.initialize.admin.email:_ email of the admin user. The default value is __admin@openiot.eu__.
+  * _security.initialize.lsmserver.username:_ default username for LSM-light.server.
+  * _security.initialize.lsmserver.password:_ default password for LSM-light.server.
+  * _security.initialize.cas.prefix:_ the prefix for CAS services. If you are not deploying on localhost, change the address (or port).
+  * _security.initialize.management.prefix:_ the prefix for security management console service. If you are not deploying on localhost, change the address (or port).
 
 The following services are created in the bootstrapping step:
 
