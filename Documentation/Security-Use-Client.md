@@ -198,6 +198,19 @@ clientsRealm.clients = $clients
 - `clients.callbackUrl` can be always left as it is, since it is not used
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 
+If the security-server (openiot-cas) is deployed on a host other than the localhost and the server has a self-signed certificate, you might get the following error:
+
+```
+javax.net.ssl.SSLPeerUnverifiedException: peer not authenticated
+```
+
+In this case you need to add the server's certificate to the list of trusted certificates of the JVM. One way of doing that is by performing the following steps:
+
+* echo -n | openssl s_client -connect SERVER_ADDRESS:8443 | sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > SERVER_ADDRESS.cert
+* keytool -importcert -alias "SERVER_ADDRESS" -file SERVER_ADDRESS.cert -keystore JRE_PATH/lib/security/jssecacerts
+
+Replace SERVER_ADDRESS with the address of the server and JRE_PATH with the path of the your jre. If _jssecacerts_ does not exist, use _cacerts_ instead.
+
 ### Authentication and Authorization
 In order to use the security client, first obtain an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, by calling `AccessControlUtil.getRestInstance()`. 
 
