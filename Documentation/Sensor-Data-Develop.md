@@ -52,7 +52,7 @@ After importing package to Eclipse IDE, right click on the project, click instal
 
 ## Properties Set-Up/Configuration
 
-The LSM-light modules (client and server) use the global properties file. Directions on how to use and configure can be found [here](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#properties). In case all the OpenIoT modules will be installed locally, please find the example conteng of Openiot properties file below:
+The LSM-light modules (client and server) use the global properties file. Directions on how to use and configure can be found [here](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#properties). In case all the OpenIoT modules are installed locally, please find the example content of Openiot properties file below:
 ```
 #Scheduler Properties
 
