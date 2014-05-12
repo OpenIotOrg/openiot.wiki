@@ -33,3 +33,4 @@ The lsm-light.jar file is generated in the target folder inside our ‘modules�
 Now you are ready to use this library from the Other OpenIoT modules.
 
 The LSM API is used by the Scheduler, SDUM and X-GSN. In order to communicate with your LSM server side, please attach the LSM API into your project’s library and follow the examples mentioned in Developer-Manual section (3.3.2.1) to insert and retrieve OpenIoT data from LSM server.  
+
