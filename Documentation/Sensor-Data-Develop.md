@@ -50,6 +50,56 @@ Your LSM-light-server is ready to be accessed via LSM-light.client!
 Alternatively:
 After importing package to Eclipse IDE, right click on the project, click install. Then right click again, Run as> Run on Server (JBoss).
 
+## Properties Set-Up/Configuration
+
+The LSM-light modules (client and server) use the global properties file. Directions on how to use and configure can be found [here](https://github.com/OpenIotOrg/openiot/wiki/Openiot-Commons-Library#properties). In case all the OpenIoT modules will be installed locally, please find the example conteng of Openiot properties file below:
+```
+#Scheduler Properties
+
+#The following three graph names depend on the graphs you imported in your DB
+scheduler.core.lsm.openiotMetaGraph=http://lsm.deri.ie/OpenIoT/demo/sensormeta#
+scheduler.core.lsm.openiotDataGraph=http://lsm.deri.ie/OpenIoT/demo/sensordata#
+scheduler.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/demo/functionaldata#
+
+#At this moment, you do not need to change the credentials below
+scheduler.core.lsm.access.username=openiot_guest
+scheduler.core.lsm.access.password=openiot
+
+#Next two parameters are configured for OpenIoT using local database
+scheduler.core.lsm.sparql.endpoint=http://localhost:8890/sparql
+scheduler.core.lsm.remote.server=http://localhost:8080/lsm-light.server/
+
+#Service Delivery & Utility Manager (SD&UM) Properties
+
+#The following graph name depends on the graph you imported in your DB
+sdum.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/demo/functionaldata#
+
+#Next two parameters are configured for OpenIoT using local database
+sdum.core.lsm.sparql.endpoint=http://localhost:8890/sparql
+sdum.core.lsm.remote.server=http://localhost:8080/lsm-light.server/
+
+#Request Definition
+
+
+#Request Presentation
+
+#LSM-LIGHT Properties
+lsm-light.server.connection.driver_class=virtuoso.jdbc4.Driver
+lsm-light.server.connection.url=jdbc:virtuoso://localhost:1111/log_enable=2
+
+#The following credentials depend on your installation of local DB (virtuoso)
+lsm-light.server.connection.username=dba
+lsm-light.server.connection.password=dba
+
+lsm-light.server.minConnection=10
+lsm-light.server.maxConnection=15
+lsm-light.server.acquireRetryAttempts=5
+
+#for local virtuoso instance
+#The following graph names depend on the graphs you imported in your DB
+lsm-light.server.localMetaGraph = http://lsm.deri.ie/OpenIoT/demo/sensormeta#
+lsm-light.server.localDataGraph = http://lsm.deri.ie/OpenIoT/demo/sensordata#
+```
 ## LSM Sensors Manipulation
 These examples below illustrate some functionalities of LSM api (lsm-light.client module). By following this, the users will know how to communicate with LSM server (lsm-light.server module) and publish their sensor data into it.
 
