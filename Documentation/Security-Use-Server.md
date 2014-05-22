@@ -4,6 +4,7 @@ In order to modify the configuration of CAS, we use *Maven2 war overlay method*.
 
 The _security-server_ module depends on _utils.commons_ and _lsm-light.client_ components. Therefore, it is mandatory to install these components before trying to deploy the security-server module.
 
+**Note:** In the context of security module, we use the term **service** to refer to any component that uses the OpenIoT security module for authentication and authorization. For example, in this context, LSM-light.server, SD&UM, Scheduler, and X-GSN are services. Here, the terms **service** and **client** are used interchangeably.
 
 ## Configuring JBoss
 Here we assume that JBoss AS7 is used in standalone mode. By `$jboss-home` we refer to JBoss AS7 directory.
@@ -70,15 +71,8 @@ We will explain how to manage these services later in this documentation.
 For deploying OpenIoT CAS server war in JBoss, go to security-server module and run `mvn jboss-as:deploy`. If the deployment is successful, you must be able to see a web application called _openiot-cas_ deployed in JBoss. Go to <https://localhost:8443/openiot-cas> and log in using the default admin credentials to verify the deployment.
 
 ### Managing Services in CAS
-Each client has to be registered in CAS in order to be recognized for OAuth2.0. To Add a new client follow these steps:
+Each client has to be registered in CAS in order to be recognized for OAuth2.0. The OpenIoT [security management console](../Security-Use-Console) provides a web interface for registering new services and managing the existing ones.
 
-1. Go to <https://localhost:8443/openiot-cas/services/manage.html>
-2. Provide your username and password if you are redirected to the login form. Only users with role __ROLE_ADMIN__ can access service manager. This can be configured through `userDetailsService` bean in _deployerConfigContext.xml_ and `cas.securityContext.serviceProperties.adminRoles` property in _openiot.properties_ file.
-3. In the __Manage Services__ page, click on __Add New Service__.
-4. In the __Name__ field enter the _clientId_ of the client.
-5. In the __Service URL__ field enter the callback URL of the client. In case of using __buji-pac4j__ client library, it is something similar to `http://localhost:9080/callback?client_name=CasOAuthWrapperClient`.
-6. In the __Description__ field enter the secret of the client.
-7. In the __Theme Name__ field enter the name of the client to be shown to the user in access confirmation page.
 
 [SunCertPathBuilderException]: <http://www.mkyong.com/webservices/jax-ws/suncertpathbuilderexception-unable-to-find-valid-certification-path-to-requested-target>
 [SSL-ISSUES]: <https://wiki.jasig.org/display/CASUM/SSL+Troubleshooting+and+Reference+Guide>
