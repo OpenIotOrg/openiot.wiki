@@ -98,7 +98,7 @@ To Add a new Rest service follow these steps:
 
 1. Go to __Manage services__ section of the management console.
 2. Click the __New Rest Service__ bottom. 
-3. In the __Key__ field enter the _clientId_ of the client (service).
+3. In the __Key__ field enter the _clientId_ (or the service name) of the client.
 4. In the __Secret__ field enter the secret of the client.
 5. Click the __Submit__ bottom.
 
@@ -106,8 +106,20 @@ To Add a new service follow these steps:
 
 1. Go to __Manage services__ section of the management console.
 2. Click the __New Service__ bottom. 
-3. In the __Key__ field enter the _clientId_ of the client (service).
+3. In the __Key__ field enter the _clientId_ (or the service name) of the client.
 4. In the __Secret__ field enter the secret of the client.
 5. In the __URL__ field enter the callback URL of the client. For example, in case of management console service on localhost, we enter `http://localhost:8080/security.management/callback?client_name=CasOAuthWrapperClient`.
 6. In the __Display name__ field enter the name of the service that is displayed to the user in the authorization confirmation page. For example, in case of management console the default display name is "Manager".
 7. Click the __Submit__ bottom.
+
+When a new service is created, some predefined permissions and roles are also created for that service. The predefined permissions include the permissions described in the table above and the following permissions:
+
+- __admin:*:SERVICE_NAME__ permission that includes all the individual permissions described in the table above.
+- __admin:service_mgmt:SERVICE_NAME__ permission required for viewing/editing/deleting the service SERVICE_NAME
+
+The following roles are created for the service when the service is registered:
+
+- __user_mgmt_all:SERVICE_NAME__ has the permission _admin:*:SERVICE_NAME_.
+- __admin:service_mgmt:SERVICE_NAME__ has the permission _admin:service_mgmt:SERVICE_NAME_
+
+If the user is not the admin user, who has the all permissions (e.g. the permission __*__), these roles are assigned to the user. 
