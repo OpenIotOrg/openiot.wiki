@@ -171,8 +171,9 @@ Moreover, we have provided a simple web application demo which demonstrates some
 5. Go to [[http://localhost:9080]] to see the demo. If you see a security warning by the browser, ignore it and make the browser proceed.
 
 ## RESTful Usage
-### Shiro Configuration
-For configuring Apache Shiro in your application, create a file `rest-client.ini` in the classpath, with the content similar to the following example:
+### Configuration
+In order to use the security client, first obtain an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, by calling `AccessControlUtil.getRestInstance("module-name")` or `AccessControlUtil.getRestInstance()`. "module-name" is the name of the module that is using the security client. 
+If the second method is called for obtaining ans instance of the `AccessControlUtil` class then you must create a file `rest-client.ini` in the classpath, with the content similar to the following example:
 
 ```INI
 [main]
@@ -198,6 +199,15 @@ clientsRealm.clients = $clients
 - `casOauthClient.key` designates the _clientID_ of the client and `casOauthClient.secret` specifies its _secret_.
 - `clients.callbackUrl` can be always left as it is, since it is not used
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
+
+If the first method that takes the name of your module is used to obtain an instance of the `AccessControlUtil` class then you can provide the key and secret of your client in the global openiot.properties file as follows:
+
+- casOauthClient.key.MODULE_NAME=CLIENT_KEY
+- casOauthClient.secret.MODULE_NAME=CLIENT_SECRET
+
+Replace __MODULE_NAME__ with the name of your module (the same as the parameter given to `getRestInstance` method). CLIENT_KEY and CLIENT_SECRET should also be replaced by the key and secret of your client.
+
+If a file named `rest-client-MODULE_NAME.ini` is found in the JBoss configuration folder, it is read by security client module as the configuration file, otherwise a `rest-client.ini` must be placed in the classpath of your module with the content similar to the example above. If the key and secret are found for your module in the global openiot.properties file, they are used. Otherwise the security client expects to find the key and secret configured in the ini file as the above example shows.
 
 If the security-server (openiot-cas) is deployed on a host other than the localhost and the server has a self-signed certificate, you might get the following error:
 
