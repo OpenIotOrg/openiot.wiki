@@ -209,6 +209,7 @@ Replace __MODULE_NAME__ with the name of your module (the same as the parameter 
 
 If a file named `rest-client-MODULE_NAME.ini` is found in the JBoss configuration folder, it is read by security client module as the configuration file, otherwise a `rest-client.ini` must be placed in the classpath of your module with the content similar to the example above. If the key and secret are found for your module in the global openiot.properties file, they are used. Otherwise the security client expects to find the key and secret configured in the ini file as the above example shows.
 
+### SSL Troubleshooting
 If the security-server (openiot-cas) is deployed on a host other than the localhost and the server has a self-signed certificate, you might get the following error:
 
 ```
@@ -223,11 +224,11 @@ In this case you need to add the server's certificate to the list of trusted cer
 Replace SERVER_ADDRESS with the address of the server and JRE_PATH with the path of the your jre. If _jssecacerts_ does not exist, use _cacerts_ instead.
 
 ### Authentication and Authorization
-In order to use the security client, first obtain an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, by calling `AccessControlUtil.getRestInstance()`. 
+Having obtained , for example in `restInstance`, an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, the following functionality is accessible.
 
-* For logging in and obtaining a token, use `AccessControlUtil.getRestInstance().login()` method and provide your username and password.
-* Use `AccessControlUtil.getRestInstance().getOAuthorizationCredentials()` to obtain an _OAuthorizationCredentials_ object containing the token, clientId, userId, and the full resource URI of userId.
-* For logging out and destroying the token, use `AccessControlUtil.getRestInstance().logout()`.
+* For logging in and obtaining a token, use `restInstance.login()` method and provide your username and password.
+* Use `restInstance.getOAuthorizationCredentials()` to obtain an _OAuthorizationCredentials_ object containing the token, clientId, userId, and the full resource URI of userId.
+* For logging out and destroying the token, use `restInstance.logout()`.
 
 Having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
 
