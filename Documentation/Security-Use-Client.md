@@ -15,7 +15,7 @@ The first step in using the authentication & authorization client is to add the 
     <scope>compile</scope>
 </dependency>
 ```
-We use Apache Shiro [Apache Shiro][SHIRO] for authentication & authorization. [buji-pac4j][buji-pac4j] adds support for OAuth2.0 (using [pac4j][pac4j] library) authentication to Apache Shiro.
+We use [Apache Shiro][SHIRO] for authentication & authorization. [buji-pac4j][buji-pac4j] adds support for OAuth2.0 (using [pac4j][pac4j] library) authentication to Apache Shiro.
 
 ## Usage for Web Applications
 If you are developing a web application that directly interacts with users, you can use the utilities that are provided by the OpenIoT security client.
@@ -266,6 +266,9 @@ if(instance.hasPermission(permissionString, credentials)){
 * _OAuthorizationCredentials_ allows more than two callers to be chained, but this must be avoided. if the chain contains two credentials (including our credential), the second credentials is used as user's credentials. If the chain contains three credentials (including our credential), the third credentials is used as user's credentials. If the chain contains more than three credentials, the rest are ignored.
 * In cases where you need to check if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__ parameter. Your application is allowed to do this only if it has the necessary permission on the target OpenIoT service provider denoted by _targetClientId_. By default this permission is called __"ext:retrieve_permissions"__.
 
+### Sample Restful usage
+lsm-light.server uses the restful authentication and authorization provided by the security client module for verifying if the incoming requests have the sufficient permissions to be fulfilled. lsm-light.server has a rest-client.ini file in the classpath, but the key and secret can be overridden by defining *casOauthClient.key.lsm-server* and *casOauthClient.secret.lsm-server* properties in the global openiot.properties file. lsm-light.server uses the [SecurityUtil][SecurityUtil] class for checking permissions.
+
 ## Cache Configuration
 In order to reduce the traffic between your application and the OpenIoT CAS, the security client can cache the authorization information it retrieves from OpenIoT CAS. In order to activate caching you need to add the following in the Shiro configuration file (either _shiro.ini_ or _rest-client.ini_).
 
@@ -285,6 +288,7 @@ Since tokens are represented only by a string, the only way to find out if a tok
 The above approach is not reliable if we enable caching. _AccessControlUtil_ provides the method `getExpiredAccessToken(OAuthorizationCredentials credentials)` to achieve this goal. This method returns the first expired token in _credentials_, if there is any. Otherwise, it returns _null_.
 
 
+
 [SHIRO]: <http://shiro.apache.org/>
 [buji-pac4j]: <https://github.com/bujiio/buji-pac4j>
 [pac4j]: <https://github.com/leleuj/pac4j>
@@ -295,3 +299,4 @@ The above approach is not reliable if we enable caching. _AccessControlUtil_ pro
 [Shiro-Permissions]: <http://shiro.apache.org/permissions.html>
 [Shiro-faces]: <http://deluan.github.io/shiro-faces/>
 [Ehcache]: <http://ehcache.org>
+[SecurityUtil]: <https://github.com/OpenIotOrg/openiot/blob/security-integration/modules/lsm-light/lsm-light.server/src/main/java/org/openiot/lsm/utils/SecurityUtil.java>
