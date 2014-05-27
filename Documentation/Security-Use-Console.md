@@ -123,3 +123,8 @@ The following roles are created for the service when the service is registered:
 - __admin:service_mgmt:SERVICE_NAME__ has the permission _admin:service_mgmt:SERVICE_NAME_
 
 If the user is not the admin user, who has the all permissions (e.g. the permission __*__), these roles are assigned to the user. 
+
+## User Registration
+A new user can sign up using the management console application. If the __security.automaticServiceSetup__ property is set to true in the openiot.properties file, then the user can enter a _Service URL Prefix_ so that the required services are generated for his/her standard OpenIoT web application modules which are deployed locally. The list of these modules must be defined in the openiot.properties file using the property __security.defaultWebappServices__. The format is like **[webapp1 name, key1, secret1, display name][webapp2 name, key2, secret2, display name]...**
+
+If the property __security.signup.useCaptcha__ is set to true, a captcha field is added to the signup form.
