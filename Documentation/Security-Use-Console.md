@@ -125,6 +125,9 @@ The following roles are created for the service when the service is registered:
 If the user is not the admin user, who has the all permissions (e.g. the permission __*__), these roles are assigned to the user. 
 
 ## User Registration
-A new user can sign up using the management console application. If the __security.automaticServiceSetup__ property is set to true in the openiot.properties file, then the user can enter a _Service URL Prefix_ so that the required services are generated for his/her standard OpenIoT web application modules which are deployed locally. The list of these modules must be defined in the openiot.properties file using the property __security.defaultWebappServices__. The format is like **[webapp1 name, key1, secret1, display name][webapp2 name, key2, secret2, display name]...**
+A new user can sign up using the management console application. If the __security.automaticServiceSetup__ property is set to true in the openiot.properties file, then the user can enter a _Service URL Prefix_ so that the required services are generated for his/her standard OpenIoT web application modules which are deployed locally. The list of these modules must be defined in the openiot.properties file using the property __security.demoWebappServices__. The format is like **[webapp1 name, key1, secret1, display name][webapp2 name, key2, secret2, display name]...**
 
 If the property __security.signup.useCaptcha__ is set to true, a captcha field is added to the signup form.
+
+## Demo Services
+If the property __security.automaticServiceSetup__ is set to true, users can see the list of the services that are configured for demo usage in the *Guest services* section. The property _security.demoServices_ indicates the services that are accessible as demo services separated by a comma. For REST services the service key should be put in this comma separated list, otherwise the name of the webapp must be placed in the list.
