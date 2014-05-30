@@ -23,6 +23,14 @@ If you are developing a web application that directly interacts with users, you 
 ### Shiro Webapp Configuration
 In order to initialize Shiro in a web application, add the following XML chunk to your __web.xml__:
 ```XML
+<context-param>
+    <param-name>shiroEnvironmentClass</param-name>
+    <param-value>org.openiot.security.client.CustomIniWebEnvironment</param-value>
+</context-param>
+<context-param>
+    <param-name>module-name</param-name>
+    <param-value>MODULE_NAME</param-value>
+</context-param>
 <filter>
     <filter-name>ShiroFilter</filter-name>
     <filter-class>org.apache.shiro.web.servlet.ShiroFilter</filter-class>
@@ -35,7 +43,7 @@ In order to initialize Shiro in a web application, add the following XML chunk t
     <listener-class>org.apache.shiro.web.env.EnvironmentLoaderListener</listener-class>
 </listener>
 ```
-For configuring Shiro, we can create a file named __shiro.ini__ with the following example contents, taken from the [security management console][DEMO], and place it into the classpath (e.g. in __WEB-INF__ directory):
+For configuring Shiro, we can create a file named __web-client.ini__ with the following example contents, taken from the [security management console][DEMO], and place it into the classpath (e.g. in __WEB-INF__ directory). A better option is to create a file named __web-client-MODULE_NAME.ini__ in the JBoss configuration folder. In fact, if this file is not found, the security client will try to find a  __web-client.ini__ file in the classpath of your module. **MODULE_NAME** should be replaced by the actual name you give to your module.
 
 ```INI
 [main]
@@ -89,7 +97,7 @@ securityManager.sessionManager = $sessionManager
 ```
 
 - `casOauthClient.casOAuthUrl` property specifies the address of the OAuth provider to which users will be redirected for authentication. 
-- `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_.
+- `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_. If you specify the properties `casOauthClient.MODULE_NAME.key` and `casOauthClient.MODULE_NAME.secret` in the global _openiot.properties_ file, you can skip providing `casOauthClient.key` and `casOauthClient.secret` in the ini file, otherwise they will be overridden by the values from the _openiot.properties_ file.
 - `clients.callbackUrl` is the URL that is called back by CAS server. It consists of the URL of your application followed by `/callback`.
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 - `sessionManager` must be set according to the above example ini config file. 
