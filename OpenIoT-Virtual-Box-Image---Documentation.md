@@ -129,7 +129,10 @@ For an end-user who would like to use the platform as-is, perform the following 
     * Copy the files in from the directory that corresponds to your setup (Step 2) to the main virtual-sensors directory
     * These files contain the virtual sensor configuration and the corresponding metadata that describe the sensor. The sample file description are
       1. Local instance: A weather station sensor located in canberra, australia. The data for the sensor is read from a CSV file stored in xGSN folder under `data`
-Note: To push xGSN data to a local instance, update the configuration file in the '<xGSN Folder>/conf/lsm_config.properties' with following
+      2. DERI instance: A weather station sensor located in Lausanne, Switzerland. The data for this sensor is read from a CSV file stored in the xGSN folder under `data`
+
+
+**Note 1: To push xGSN data to a local instance, update the configuration file in the '<xGSN Folder>/conf/lsm_config.properties' with following**
 ```
 username=sofiane
 password=sofiane
@@ -148,8 +151,7 @@ dynamicControlPeriod=5
 
 ```
 
-      2. DERI instance: A weather station sensor located in Lausanne, Switzerland. The data for this sensor is read from a CSV file stored in the xGSN folder under `data`
-Note: To push xGSN data to a DERI instance, update the configuration file in the '<xGSN Folder>/conf/lsm_config.properties' with following
+**Note 2: To push xGSN data to a DERI instance, update the configuration file in the '<xGSN Folder>/conf/lsm_config.properties' with following**
 
 
 ```
