@@ -145,9 +145,13 @@ availableSensorsDir = virtual-sensors/LSM
 dynamicControl=false
 #enter frequency of dynamic sensor control in minutes
 dynamicControlPeriod=5
+
 ```
+
       2. DERI instance: A weather station sensor located in Lausanne, Switzerland. The data for this sensor is read from a CSV file stored in the xGSN folder under `data`
 Note: To push xGSN data to a DERI instance, update the configuration file in the '<xGSN Folder>/conf/lsm_config.properties' with following
+
+
 ```
 username=sofiane
 password=sofiane
