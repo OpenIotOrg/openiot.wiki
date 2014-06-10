@@ -132,6 +132,7 @@ public class TestLSM {
          Sensor sensor  = new Sensor();
          sensor.setName("lausanne_1057");
          sensor.setAuthor("sofiane");
+         sensor.setSensorType("weather");
          sensor.setSourceType("lausanne");
          sensor.setInfor("Air Quality Sensors from Lausanne");
          sensor.setMetaGraph(“http://lsm.deri.ie/OpenIoT/demo/sensormeta#”);
