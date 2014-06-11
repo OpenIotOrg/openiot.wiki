@@ -2,8 +2,6 @@
 [<align="center"><img src="Documentation/images/ArchitectureHighLevelWithColorLayers011113.jpg" width="450">](Documentation/images/ArchitectureHighLevelWithColorLayers011113.jpg)
 
 * [[Architecture|OpenIoT-Architecture]]
-    * [[Developer Setup Instructions Eclipse]]
-    * [OpenIoT Virtual Box Image Documentation](OpenIoT-Virtual-Box-Image---Documentation)
 * [[Scheduler|Global-Scheduler]]
    * [[Use|Global-Scheduler-Use]]
    * [[Develop|Global-Scheduler-Develop]]
@@ -11,11 +9,20 @@
    * [[Use|SD&UM-Use]]
    * [[Develop|SD&UM-Develop]]
 * [[Data Platform (LSM)]]
-   * [[Use|Sensor-Data-Use]]        
+   * [[Use|Sensor-Data-Use]]
    * [[Develop|Sensor-Data-Develop]]        
 * [[X-GSN]]
    * [[Use|X-GSN-Use]]
    * [[Develop|X-GSN-Develop]]
+* [[Mobile Sensors Management]]
+   * [[CUPUS]]
+      * [[Use|CUPUS-Use]]
+      * [[Develop|CUPUS-Develop]]
+   * [[QoS Manager]]
+      * [[Use|QoS-Manager-Use]]
+      * [[Develop|QoS-Manager-Develop]]
+* [[Optimizations]]
+   * [[Dynamic Sensor Control|Dynamic-Sensor-Control]]
 * [[Security]]
    * Use
         * [[Server|Security-Use-Server]]
@@ -23,33 +30,34 @@
         * [[Console|Security-Use-Console]]
    * Develop
 * [[User Interfaces]]
+   * [[IDE Core|IDE-Core]]
+       * [[Use|IDE-Core-Use]]
+       * [[Develop|IDE-Core-Develop]]
    * [[Request Definition]]
        * [[Use|Request-Definition-Use]]
        * [[Develop|Request-Definition-Develop]]
    * [[Request-Presentation]]
       * [[Use|Request-Presentation-Use]]
-	  * [[Develop|Request-Presentation-Develop]]
+      * [[Develop|Request-Presentation-Develop]]
+   * [[Virtual Sensor Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
+      * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
+      * [[Develop|Virtual-Sensor-RDF-Schema-Editor-Develop]]
    * [[Management, Monitoring & Editors]]
-      * [[Advanced Service Definition Editor]]
-	     * [[Use|Advanced-Service-Definition-Editor-Use]]
-		 * [[Develop|Advanced-Service-Definition-Editor-Develop]]
-      * [[Virtual Sensor RDF Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
-         * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
-         * [[Develop|Virtual-Sensor-RDF-Schema-Editor-Develop]]
       * [[Services Monitoring]]
          * Use
          * Develop
-      * [[Application Monitoring]]
-         * Use
-         * Develop
+      * [[Application Monitoring|Application-RunTime-Monitoring]]
+         * [[Use|Application-Runtime-Monitoring-Use]]
+         * [[Develop|Application-Runtime-Monitoring-Develop]]
       * [[Virtual Sensor Configuration & Monitoring]]
          * Use
          * Develop
       * [[Billing]]
          * Use
          * Develop
+* [[OpenIoT Commons & Properties|Openiot-Commons-Library]]
 * Standalone Platform Testing tools
    * X-GSN Sensor Simulators
 * [[Deliverables]]
-* [[Glossary]]
+* [[Glossary and Terminology]]
 * [[Demos]]
