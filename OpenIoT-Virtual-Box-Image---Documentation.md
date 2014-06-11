@@ -157,12 +157,12 @@ dynamicControlPeriod=5
 ```
 username=sofiane
 password=sofiane
-metaGraph=http://openiot.eu/OpenIoT/sensormeta#
-dataGraph=http://openiot.eu/OpenIoT/sensordata#
+metaGraph=http://lsm.deri.ie/OpenIoT/guest/sensormeta#
+dataGraph=http://lsm.deri.ie/OpenIoT/guest/sensordata#
 lsm.server=http://lsm.deri.ie/lsm-light.server/
 
 #DynamicControl
-functionalGraph=http://openiot.eu/OpenIoT/functionaldata#
+functionalGraph=http://lsm.deri.ie/OpenIoT/guest/functionaldata#
 endPoint=http://lsm.deri.ie/sparql
 virtualSensorsDir = virtual-sensors
 availableSensorsDir = virtual-sensors/LSM
