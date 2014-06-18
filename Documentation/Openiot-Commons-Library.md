@@ -24,14 +24,36 @@ To **integrate** the commons in Eclipse one should follow the steps below:
 1. Now you are ready to use this library from the Other OpenIoT modules.
 
 # Properties
-The projects that run within JBoss container use a common central properties file ([openiot.properties](https://github.com/OpenIotOrg/openiot/tree/master/utils/utils.commons/src/main/resources/properties)). The modules that are currently configured to use this file are:
-* The [Scheduler](https://github.com/OpenIotOrg/openiot/wiki/Global-Scheduler) and the 
-* [SD&UM](https://github.com/OpenIotOrg/openiot/wiki/Service-Delivery-%26-Utility-Manager)
+The projects that run within JBoss container use a common central properties file ([openiot.properties](https://github.com/OpenIotOrg/openiot/tree/master/utils/utils.commons/src/main/resources/properties)). The modules that are currently configured to use this file are the:
+* [[Scheduler|Global-Scheduler]]
+* [[Service Delivery & Utility Manager]]
+* [[Data Platform (LSM)]]       
+* [[QoS Manager]]
+* [[IDE Core|IDE-Core]]
 
 The property file can be found under [utils/utils.commons/src/main/resources/properties/](https://github.com/OpenIotOrg/openiot/tree/master/utils/utils.commons/src/main/resources/properties). This file SHOULD be placed under the following path: `\JBoss_HOME\standalone\configuration` of your JBoss 7.XX container.
 This file contains the following information that should be set up according your environment: 
 
 ```
+
+# IDE Core Navigation Properties
+
+# Request Definition
+ide.core.navigation.requestDefinition.title=Request Definition
+ide.core.navigation.requestDefinition.url=http://localhost:8080/ui.requestDefinition/pages/applicationDesign.xhtml
+ide.core.navigation.requestDefinition.monitoring=true
+
+#Request Presentation
+ide.core.navigation.requestPresentation.title=Request Presentation
+ide.core.navigation.requestPresentation.url=http://localhost:8080/ui.requestPresentation/pages/requestPresentation.xhtml
+ide.core.navigation.requestPresentation.monitoring=true
+
+#Sensor Schema Editor
+ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
+ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/sensorschema/index.xhtml
+ide.core.navigation.sensorSchemaEditor.monitoring=true
+
+
 #Scheduler Properties
 
 scheduler.core.lsm.openiotMetaGraph=http://lsm.deri.ie/OpenIoT/guest/sensormeta#
@@ -39,13 +61,45 @@ scheduler.core.lsm.openiotDataGraph=http://lsm.deri.ie/OpenIoT/guest/sensordata#
 scheduler.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/guest/functional#
 scheduler.core.lsm.access.username=openiot_guest
 scheduler.core.lsm.access.password=openiot
-
+scheduler.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
+scheduler.core.lsm.remote.server=http://lsm.deri.ie/lsm-light.server/
 
 #Service Delivery & Utility Manager (SD&UM) Properties
 
-
 sdum.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/guest/functional#
 sdum.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
+sdum.core.lsm.remote.server=http://lsm.deri.ie/lsm-light.server/
+
+#LSM-LIGHT Properties
+
+lsm-light.server.connection.driver_class=virtuoso.jdbc4.Driver
+lsm-light.server.connection.url=jdbc:virtuoso://lsm.deri.ie:1111/log_enable=2
+lsm-light.server.connection.username=<database username>
+lsm-light.server.connection.password=<database password>
+lsm-light.server.minConnection=10
+lsm-light.server.maxConnection=15
+lsm-light.server.acquireRetryAttempts=5
+#for local virtuoso instance
+lsm-light.server.localMetaGraph = http://test/sensormeta#
+lsm-light.server.localDataGraph = http://test/sensordta#
+
+#QoS Manager
+
+qos.name=QualityOfService
+qos.brokerIP=localhost
+qos.brokerPort=10000
+qos.gsnAddress=localhost:22001
+qos.wrapperPort=30000
+qos.numberOfSensors = 3
+qos.highBatteryLevel = 70
+qos.lowBatteryLevel = 30
+qos.sensorParameters = Temperature,Humidity,Pressure,NO2,SO2,CO,BatteryS,BatteryMP,Area,Timestamp,SensorID,Latitude,Longitude
+qos.sensorTypes = double,double,double,double,double,double,double,double,string,bigint,string,double,double
+qos.lsmProperty =  http://lsm.deri.ie/OpenIoT/Temperature,http://lsm.deri.ie/OpenIoT/Humidity,http://lsm.deri.ie/OpenIoT/Pressure,http://lsm.deri.ie/OpenIoT/NO2,http://lsm.deri.ie/OpenIoT/SO2,http://lsm.deri.ie/OpenIoT/CO,http://lsm.deri.ie/OpenIoT/BatterySensor,http://lsm.deri.ie/OpenIoT/BatteryMobilePhone,http://lsm.deri.ie/OpenIoT/Area,http://lsm.deri.ie/OpenIoT/Timestamp,http://lsm.deri.ie/OpenIoT/SensorID,http://lsm.deri.ie/OpenIoT/Latitude,http://lsm.deri.ie/OpenIoT/Longitude
+qos.lsmUnit = C,Percent,hPa,ug/m3,ug/m3,mg/m3,Percent,Percent,Unit,Unit,Unit,Unit,Unit
+qos.testing = true
+qos.logWriting = true
+
 ```
 
 **scheduler.core.lsm.openiotMetaGraph**
