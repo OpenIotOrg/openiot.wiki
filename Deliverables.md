@@ -1,4 +1,4 @@
-FP7 OpenIoT Public Deliverables can be from the project's [web site](http://openiot.eu/?q=node/77). The full list of project's deliverables follows.
+FP7 OpenIoT Public Deliverables can be from the project's [web site](http://www.openiot.eu/?q=deliverables). The full list of project's deliverables follows.
 
 ***
 
