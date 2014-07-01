@@ -1,3 +1,2 @@
-
-
-[[http://cultzine.files.wordpress.com/2012/10/under-constructions.gif|align=center| width=400px]]
+## System requirements
+LSM-LIGHT.client requires Java JDK 1.6 or later version. However, we recommend using Java JDK 1.7.
