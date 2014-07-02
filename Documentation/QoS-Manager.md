@@ -4,7 +4,7 @@ QoS Manager is a stand-alone component interfacing the OpenIoT Cloud Broker (CB)
 
 (2) QoS publication monitoring and management, whereby the QoS Manager aggregates monitored sensor data publications, and manages the sensor data acquisition in order to optimize energy and bandwidth consumption while meeting application requirements;
 
-(3) QoS collects all sensor readings and forwards them to the OpenIoT cloud database, by using [X-GSN].
+(3) QoS collects all sensor readings and forwards them to the OpenIoT cloud database, by using [[X-GSN]].
 
 
 * [[Use|QoS-Manager-Use]]
