@@ -7,7 +7,7 @@ The CUPUS middleware can be downloaded as Java JAR from the OpenIoT binary distr
 **Deploy**: To deploy the Cloud Broker service, copy the “CloudBroker.java” to the cloud instance. Run the terminal command: 
 `java –jar StartBroker.jar <path_to_config_file> <classpath>.`
 
-The classpath argument is the `CUPUS-1.0-jar-with-dependencies.jar` file which serves as library for the middleware components.
+The classpath argument is the `CUPUS-1.0-jar-with-dependencies.jar` file which serves as a library for the middleware components.
 
 **Undeploy**: Stop the running instance of the service by typing “QUIT”.
 
