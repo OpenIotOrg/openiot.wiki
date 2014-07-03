@@ -2,6 +2,8 @@
 All you need to build this project is Java 7.0 (Java SDK 1.7) or later, Maven 3.0 or later. The service of this project is designed to be run on a cloud server. 
 
 ## Download
+Source code can be cloned using GIT from OpenIoT’s repository on GitHub at the following address:
+https://github.com/OpenIotOrg/openiot.git
 The CUPUS middleware is available under the “openiot/modules/CUPUS” folder.
 
 ## Deploy from the source code
@@ -49,3 +51,6 @@ To integrate and deploy CUPUS middleware components in Eclipse one should follow
 3. Click the Finish button.
 4. Open the org.openiot.cupus.examples package
 5. Right click on the “BrokerExample.java”, "SubscriberExample.java", "MobileBrokerExample.java" or "PublisherExample.java" choose “Run As>Java Application” 
+
+
+More detailed documentation about CUPUS middleware and its components is given in [[Deliverables|http://www.openiot.eu/?q=deliverables]] 3.4 and 4.5.
