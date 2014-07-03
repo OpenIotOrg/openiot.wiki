@@ -4,6 +4,7 @@ All you need to build this project is Java 7.0 (Java SDK 1.7) or later, Maven 3.
 ## Download
 Source code can be cloned using GIT from OpenIoT’s repository on GitHub at the following address:
 https://github.com/OpenIotOrg/openiot.git
+
 The CUPUS middleware is available under the “openiot/modules/CUPUS” folder.
 
 ## Deploy from the source code
