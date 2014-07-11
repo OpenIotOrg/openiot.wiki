@@ -66,5 +66,3 @@ qos.lsmUnit = C,Percent,hPa,ug/m3,ug/m3,mg/m3,Percent,Percent,Deg,Deg
 qos.testing = true
 qos.logWriting = true
 ```
-
-More detailed documentation about QoS Manager component is given in [[Deliverable|http://www.openiot.eu/?q=deliverables]] 4.6.
