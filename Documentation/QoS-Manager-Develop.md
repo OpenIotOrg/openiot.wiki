@@ -13,28 +13,33 @@ To download QoS Manager’s source code, use your favourite git client and retri
 ## Deploy from the source code
 If you have not yet done so, you must Configure Maven before using any maven commands over OpenIoT modules. After that: 
 
-•	To Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile:
+To Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the Web Profile:
+
 1.	Open a command line and navigate to the root of the JBoss server directory.
 2.	The following shows the command line to start the server with the web profile:
-o	For Linux:  JBOSS_HOME/bin/standalone.sh
-o	For Windows: JBOSS_HOME\bin\standalone.bat
+        For Linux:  JBOSS_HOME/bin/standalone.sh
+	For Windows: JBOSS_HOME\bin\standalone.bat
 
-•	Build and Deploy a module to JBoss:
+### Build and Deploy a module to JBoss
+
 NOTE: The following build command assumes you have configured your Maven user settings. If you have not, you must include Maven setting arguments on the command line.
+
 1.	Make sure you have started the JBoss Server as described above.
 2.	Open a command line and navigate to the root directory of the module’s Project.
 3.	Type this command to build and deploy the archive:
-o	mvn clean package jboss-as:deploy
+`mvn clean package jboss-as:deploy`
 4.	This will deploy target/QoSManager.war to the running instance of the server.
 
-•	Access the application:
-o	The application will be running at the following URL: http://localhost:8080/QoSManager/.
+### Access the application
 
-•	Un-deploy the Archive:
+The application will be running at the following URL: http://localhost:8080/QoSManager/.
+
+### Un-deploy the Archive
+
 1.	Make sure you have started the JBoss Server as described above.
 2.	Open a command line and navigate to the root directory of the module’s Project.
 3.	When you are finished testing, type this command to undeploy the archive:
-o	mvn jboss-as:undeploy.
+`mvn jboss-as:undeploy`
 
 
 ## Deploy from Eclipse
@@ -46,6 +51,7 @@ You can start JBoss Application Server and deploy the QoSManager from Eclipse us
 ### Integrating and deploying QoS Manager
 
 To integrate and deploy the QoSManager in Eclipse one should follow the steps below:
+
 1.	Import existing maven project “File>Import>Maven>Existing Maven Projects”
 2.	Click the Browse button and navigate to the QoSManager’s source code directory that has been previously downloaded.
 3.	Choose the QoSManager and click the Finish button.
@@ -57,6 +63,7 @@ c.	Name: “QoSManager package-deploy” (or your preferred name)
 6.	Click the Run button (the JBoss Server should be already running). The project will be built and deployed automatically, and will run on the JBoss AS running instance. From now on this configuration should be available at the Eclipse Run Configurations under Maven Build.
 
 To Undeploy the QoSManager from the running instance of the JBoss AS, follow the steps below: 
+
 1.	Right click on the “QoSManager” project and choose “Run As>Maven Build…” 
 2.	Insert into:
 a.	Goals: “jboss-as:undeploy”
@@ -69,7 +76,7 @@ Table shows an example of the configuration parameters required for the QoS Mana
 
 |...
 
-#QoS Manager
+QoS Manager
 qos.name=QualityOfService
 qos.brokerIP=localhost
 qos.brokerPort=10000
@@ -86,6 +93,6 @@ qos.sensorTypes = double,double,double,double,double,double,double,double,double
 qos.lsmProperty =  http://lsm.deri.ie/OpenIoT/Temperature,http://lsm.deri.ie/OpenIoT/Humidity,http://lsm.deri.ie/OpenIoT/Pressure,http://lsm.deri.ie/OpenIoT/NO2,http://lsm.deri.ie/OpenIoT/SO2,http://lsm.deri.ie/OpenIoT/CO,http://lsm.deri.ie/OpenIoT/BatterySensor,http://lsm.deri.ie/OpenIoT/BatteryMobilePhone,http://lsm.deri.ie/OpenIoT/Latitude,http://lsm.deri.ie/OpenIoT/Longitude
 qos.lsmUnit = C,Percent,hPa,ug/m3,ug/m3,mg/m3,Percent,Percent,Deg,Deg
 qos.testing = true
-qos.logWriting = true
-|
-More detailed documentation about CUPUS middleware and its components is given in [[Deliverables|http://www.openiot.eu/?q=deliverables]] 3.4 and 4.5.
+qos.logWriting = true|
+
+More detailed documentation about QoS Manager component is given in [[Deliverables|http://www.openiot.eu/?q=deliverables]] 4.6.
