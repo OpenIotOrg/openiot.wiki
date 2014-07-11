@@ -5,7 +5,8 @@ In order to deploy QoS Manager, please provide all initial parameters in the Ope
 
 ## Download
 To download QoS Manager’s source code, use your favourite git client and retrieve the code from the following URL:
-HTTPS: https://github.com/OpenIotOrg/openiot.git
+https://github.com/OpenIotOrg/openiot.git
+
 The QoS Manager is available under the “openiot/modules/QoSManager” folder.
 
 
@@ -55,7 +56,7 @@ To integrate and deploy the QoSManager in Eclipse one should follow the steps be
 1.	Import existing maven project “File>Import>Maven>Existing Maven Projects”
 2.	Click the Browse button and navigate to the QoSManager’s source code directory that has been previously downloaded.
 3.	Choose the QoSManager and click the Finish button.
-4.	Right click on the “QoSManager” project and choose “Run As>Maven Build…” 
+4.	Right click on the “QoSManager” project and choose “Run As > Maven Build…” 
 5.	Insert into:
 	* Goals: “clean package jboss-as:deploy”
 	* Profiles: “arq-jbossas-remote”
@@ -64,7 +65,7 @@ To integrate and deploy the QoSManager in Eclipse one should follow the steps be
 
 To Undeploy the QoSManager from the running instance of the JBoss AS, follow the steps below: 
 
-1.	Right click on the “QoSManager” project and choose “Run As>Maven Build…” 
+1.	Right click on the “QoSManager” project and choose “Run As > Maven Build…” 
 2.	Insert into:
 	* Goals: “jboss-as:undeploy”
 	* Profiles: “arq-jbossas-remote”
@@ -98,4 +99,4 @@ qos.testing = true
 qos.logWriting = true
 ```
 
-More detailed documentation about QoS Manager component is given in [[Deliverables|http://www.openiot.eu/?q=deliverables]] 4.6.
+More detailed documentation about QoS Manager component is given in [[Deliverable|http://www.openiot.eu/?q=deliverables]] 4.6.
