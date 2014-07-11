@@ -18,9 +18,8 @@ To Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the We
 
 1.	Open a command line and navigate to the root of the JBoss server directory.
 2.	The following shows the command line to start the server with the web profile:
-
-        * For Linux:  JBOSS_HOME/bin/standalone.sh
-	* For Windows: JBOSS_HOME\bin\standalone.bat
+* For Linux:  JBOSS_HOME/bin/standalone.sh
+* For Windows: JBOSS_HOME\bin\standalone.bat
 
 ### Build and Deploy a module to JBoss
 
@@ -29,7 +28,7 @@ NOTE: The following build command assumes you have configured your Maven user se
 1.	Make sure you have started the JBoss Server as described above.
 2.	Open a command line and navigate to the root directory of the module’s Project.
 3.	Type this command to build and deploy the archive:
-```mvn clean package jboss-as:deploy```
+**mvn clean package jboss-as:deploy**
 4.	This will deploy target/QoSManager.war to the running instance of the server.
 
 ### Access the application
@@ -41,7 +40,7 @@ The application will be running at the following URL: http://localhost:8080/QoSM
 1.	Make sure you have started the JBoss Server as described above.
 2.	Open a command line and navigate to the root directory of the module’s Project.
 3.	When you are finished testing, type this command to undeploy the archive:
-```mvn jboss-as:undeploy```
+**mvn jboss-as:undeploy**
 
 
 ## Deploy from Eclipse
