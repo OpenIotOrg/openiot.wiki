@@ -4,6 +4,7 @@ In order to deploy QoS Manager, please provide all initial parameters in the Ope
 
 ## Download
 To download QoS Manager’s source code, use your favourite git client and retrieve the code from one of the following URLs:
+
 * HTTPS: https://github.com/OpenIotOrg/openiot.git
 * SSH: git@github.com:OpenIotOrg/openiot.git
 
@@ -17,6 +18,7 @@ To Start the JBoss Enterprise Application Platform 6 or JBoss AS 7.1 with the We
 
 1.	Open a command line and navigate to the root of the JBoss server directory.
 2.	The following shows the command line to start the server with the web profile:
+
         * For Linux:  JBOSS_HOME/bin/standalone.sh
 	* For Windows: JBOSS_HOME\bin\standalone.bat
 
@@ -27,7 +29,7 @@ NOTE: The following build command assumes you have configured your Maven user se
 1.	Make sure you have started the JBoss Server as described above.
 2.	Open a command line and navigate to the root directory of the module’s Project.
 3.	Type this command to build and deploy the archive:
-`mvn clean package jboss-as:deploy`
+```mvn clean package jboss-as:deploy```
 4.	This will deploy target/QoSManager.war to the running instance of the server.
 
 ### Access the application
@@ -39,7 +41,7 @@ The application will be running at the following URL: http://localhost:8080/QoSM
 1.	Make sure you have started the JBoss Server as described above.
 2.	Open a command line and navigate to the root directory of the module’s Project.
 3.	When you are finished testing, type this command to undeploy the archive:
-`mvn jboss-as:undeploy`
+```mvn jboss-as:undeploy```
 
 
 ## Deploy from Eclipse
@@ -92,7 +94,7 @@ qos.lowBatteryLevel = 30
 
 qos.sensorParameters = temperature,humidity,pressure,no2,so2,co,batterys,batterymp,latitude,longitude
 qos.sensorTypes = double,double,double,double,double,double,double,double,double,double
-qos.lsmProperty =  http://lsm.deri.ie/OpenIoT/Temperature,http://lsm.deri.ie/OpenIoT/Humidity,http://lsm.deri.ie/OpenIoT/Pressure,http://lsm.deri.ie/OpenIoT/NO2,http://lsm.deri.ie/OpenIoT/SO2,http://lsm.deri.ie/OpenIoT/CO,http://lsm.deri.ie/OpenIoT/BatterySensor,http://lsm.deri.ie/OpenIoT/BatteryMobilePhone,http://lsm.deri.ie/OpenIoT/Latitude,http://lsm.deri.ie/OpenIoT/Longitude
+qos.lsmProperty = http://lsm.deri.ie/OpenIoT/Temperature,http://lsm.deri.ie/OpenIoT/Humidity, http://lsm.deri.ie/OpenIoT/Pressure,http://lsm.deri.ie/OpenIoT/NO2,http://lsm.deri.ie/OpenIoT/SO2,http://lsm.deri.ie/OpenIoT/CO,http://lsm.deri.ie/OpenIoT/BatterySensor,http://lsm.deri.ie/OpenIoT/BatteryMobilePhone,http://lsm.deri.ie/OpenIoT/Latitude,http://lsm.deri.ie/OpenIoT/Longitude
 qos.lsmUnit = C,Percent,hPa,ug/m3,ug/m3,mg/m3,Percent,Percent,Deg,Deg
 qos.testing = true
 qos.logWriting = true
