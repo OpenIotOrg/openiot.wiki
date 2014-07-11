@@ -18,7 +18,7 @@ You can find more detailed directions on the ins and outs of deployment on JBoss
 ## Manual
 In case you would like to use a third party application to invoke QoS Manager services, use SOAP web services at the URLs listed below (the inputs and outputs of the services are described in Table 4 above):
 * Welcome message listing the available services:
-        * http://localhost:8080/QoSManager/
+	* http://localhost:8080/QoSManager/
 * Set battery level thresholds :
 	* http://localhost:8080/QoSManager/setBatteryLevels
 * Set number of active sensors per area :
