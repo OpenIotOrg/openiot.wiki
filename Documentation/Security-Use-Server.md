@@ -72,7 +72,7 @@ We will explain how to manage these services later in this documentation.
 For deploying OpenIoT CAS server war in JBoss, go to security-server module and run `mvn jboss-as:deploy`. If the deployment is successful, you must be able to see a web application called _openiot-cas_ deployed in JBoss. Go to <https://localhost:8443/openiot-cas> and log in using the default admin credentials to verify the deployment.
 
 ### Managing Services in CAS
-Each client has to be registered in CAS in order to be recognized for OAuth2.0. The OpenIoT [security management console](../Security-Use-Console#managing-services) provides a web interface for registering new services and managing the existing ones.
+Each client has to be registered in CAS in order to be recognized for OAuth2.0. The OpenIoT [security management console](Security-Use-Console#managing-services) provides a web interface for registering new services and managing the existing ones.
 
 
 [SunCertPathBuilderException]: <http://www.mkyong.com/webservices/jax-ws/suncertpathbuilderexception-unable-to-find-valid-certification-path-to-requested-target>
