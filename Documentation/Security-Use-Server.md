@@ -29,14 +29,14 @@ Use "localhost" as Common Name [as answer to "What is your first and last name?"
 8. Next, you'll have to import this certificate into the java trust-store with the command `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.cert -alias incommon`. In Linux you will have to do this as root.
 
 ### JBOSS SSL Troubleshooting
-'''
-If you encounter the error, unable to load the key (as documented by a bu here https://issues.apache.org/bugzilla/show_bug.cgi?id=38217) follow the below steps
+```
+If you encounter the error, unable to load the key (as documented by a bug report here https://issues.apache.org/bugzilla/show_bug.cgi?id=38217) follow the below steps
 
 In step 3, 4, and 5 ensure the <password> parameter for keypass and the security store password (requested during command execution in the terminal) are identical.
 
 To remove the previously registered key use the command
 keytool -delete -noprompt -alias jbosskey -keystore server.keystore
-'''
+```
 
 ### SSL Troubleshooting
 If you encounter the following error, follow the steps suggested [here][SunCertPathBuilderException].
