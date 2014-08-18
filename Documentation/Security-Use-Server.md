@@ -14,19 +14,29 @@ Assume that you store the required SSL files in a path YOUR_SSL_DIR_PATH (e.g., 
 
 1. If the directory structure does not exist, run `mkdir -p YOUR_SSL_DIR_PATH`
 2. Run `cd YOUR_SSL_DIR_PATH`
-3. Run `keytool -genkey -alias jbosskey -keypass changeit -keyalg RSA -keystore server.keystore` 
+3. Run `keytool -genkey -alias jbosskey -keypass <password> -keyalg RSA -keystore server.keystore` 
 Use "localhost" as Common Name [as answer to "What is your first and last name?"]. If you are deploying on a server, use the DNS name of the server instead of "localhost".
-4. Run `keytool -export -alias jbosskey -keypass changeit -file server.crt -keystore server.keystore`
-5. Run `keytool -import -alias jbosscert -keypass changeit -file server.crt -keystore server.keystore` Ignore the warning!
+4. Run `keytool -export -alias jbosskey -keypass <password> -file server.crt -keystore server.keystore`
+5. Run `keytool -import -alias jbosscert -keypass <password> -file server.crt -keystore server.keystore` Ignore the warning!
 6. In `$jboss-home/standalone/configuration/standalone.xml` add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
 
 ```XML
 <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
-    <ssl name="https" key-alias="jbosskey" password="changeit" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
+    <ssl name="https" key-alias="jbosskey" password=<password> certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
 </connector>
 ```
 7. Restart JBoss and go to https://localhost:8443 to see if SSL is enabled and works correctly.
 8. Next, you'll have to import this certificate into the java trust-store with the command `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.cert -alias incommon`. In Linux you will have to do this as root.
+
+### JBOSS SSL Troubleshooting
+'''
+If you encounter the error, unable to load the key (as documented by a bu here https://issues.apache.org/bugzilla/show_bug.cgi?id=38217) follow the below steps
+
+In step 3, 4, and 5 ensure the <password> parameter for keypass and the security store password (requested during command execution in the terminal) are identical.
+
+To remove the previously registered key use the command
+keytool -delete -noprompt -alias jbosskey -keystore server.keystore
+'''
 
 ### SSL Troubleshooting
 If you encounter the following error, follow the steps suggested [here][SunCertPathBuilderException].
