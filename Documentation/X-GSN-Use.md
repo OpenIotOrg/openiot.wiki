@@ -30,6 +30,7 @@ In order to associate metadata with a virtual sensor, you need to create a metad
     sourceType=lausanne
     information=Air Quality Sensors from Lausanne station 1
     sensorID="http://lsm.deri.ie/resource/1150805994572850"
+    feature="http://lsm.deri.ie/OpenIoT/opensensefeature"
     fields="humidity,temperature"
     field.humidity.propertyName="http://lsm.deri.ie/OpenIoT/Humidity"
     field.humidity.unit=Percent
@@ -155,3 +156,28 @@ This allows to remotely install a virtual sensor in XGSN, and register the metad
 ## Pushing data to LSM
 
 In order to push data to LSM, the LSMExporter processing class needs to be used. This class can be found in package (org/openiot/gsn/vsensor). LSMExporter loads metadata from the metadata file and uses it to push annotated data to LSM whenever new data arrives from connected wrappers.
+
+# Security Configuration
+
+Configure the `conf/rest-client-xgsn.ini`:
+
+    [main]
+
+    casOauthClient=org.openiot.security.client.rest.CasOAuthWrapperClientRest
+    casOauthClient.casOAuthUrl=https://localhost:8443/openiot-cas/oauth2.0
+    casOauthClient.casOAuthRestUrl=https://localhost:8443/openiot-cas/openiot1/tickets
+    casOauthClient.key=xgsn
+    casOauthClient.secret=xgsn.secret
+
+    # Sets the callbackUrl for each client in the list
+    clients = org.pac4j.core.client.Clients
+    clients.callbackUrl = http://localhost:8080/sth/callback
+    clients.clientsList = $casOauthClient
+
+    clientsRealm = org.openiot.security.client.rest.CasOAuthClientRealmRest
+    clientsRealm.permissionsURL = https://localhost:8443/openiot-cas/oauth2.0/permissions
+    clientsRealm.defaultRoles = ROLE_USER
+    clientsRealm.clients = $clients
+
+Specify the location of the openiot-cas server where needed (e.g. `https://localhost:8443/openiot-cas`).
+
