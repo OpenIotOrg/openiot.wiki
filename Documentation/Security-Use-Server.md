@@ -1,4 +1,4 @@
-We use OAuth2.0 enabled CAS server (version 3.5.2) for authentication and authorization. It has been configured to persist data in a LSM-Light server.
+We have apdapted an OAuth2.0 enabled CAS server (version 3.5.2) for authentication and authorization in OpenIoT. It has been configured to store its data in a LSM-Light server.
 
 In order to modify the configuration of CAS, we use *Maven2 war overlay method*. This means that the files that we modify will replace the corresponding files in the standard CAS server war.
 
@@ -85,7 +85,7 @@ We will explain how to manage these services later in this documentation.
 ### Deployment
 For deploying OpenIoT CAS server war in JBoss, go to security-server module and run `mvn jboss-as:deploy`. If the deployment is successful, you must be able to see a web application called _openiot-cas_ deployed in JBoss. Go to <https://localhost:8443/openiot-cas> and log in using the default admin credentials to verify the deployment.
 
-### Managing Services in CAS
+### Managing Services in OpenIoT CAS
 Each client has to be registered in CAS in order to be recognized for OAuth2.0. The OpenIoT [security management console](Security-Use-Console#managing-services) provides a web interface for registering new services and managing the existing ones.
 
 
