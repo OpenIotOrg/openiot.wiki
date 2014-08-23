@@ -6,7 +6,7 @@ The Security&Privacy module comes with a management console which provides the f
 - New users can sign up
 
 **Role** is a container for one or more permissions. Permissions cannot be directly assigned to users. Instead, they must be assigned to a role. Then the role is granted to the users. Roles and permissions are defined per service. This means that for each service, we have to define its own set of permissions and roles.
-We use Apache Shiro's wildcard permission syntax to define the permissions. Please refer to the official [documentation](http://shiro.apache.org/permissions.html) for details information about wildcard permissions.
+We use Apache Shiro's wildcard permission syntax to define the permissions. Please refer to the official [documentation](http://shiro.apache.org/permissions.html) for detailed information about wildcard permissions.
 
 For using the management console _security-server_ module must be deployed. Instructions for deploying the security-server module are [here](Security-Use-Server/). This web application is registered in OpenIoT CAS by the name of _openiot-security-manager-app_.
 
