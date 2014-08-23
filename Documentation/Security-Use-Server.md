@@ -75,7 +75,7 @@ The following services are created in the bootstrapping step:
  This service is required for service management in CAS. The hostname and port in the _serviceId_ column can be changed if required.
 - **HTTP:**
  This service is required for OAuth2.0 support in CAS. The hostname and port in the _serviceId_ column can be changed if required.
-- **lsm-server**
+- **lsm-server:**
  This service is defined for the LSM Server.
 - **openiot-security-manager-app:**
  This service corresponds to the management console of the security&privacy module.
