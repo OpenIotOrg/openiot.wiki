@@ -56,14 +56,18 @@ Configuration parameters for security-server module (OpenIoT CAS) can be found i
 * _server.name:_ the CAS server address
 * The lifetime of tickets can be configured by two properties: 1) __tgt.maxTimeToLiveInSeconds__ that specifies the maximum time to live of the ticket. After this amount of time, the ticket will expire no matter how many times it has been accessed; 2) __tgt.timeToKillInSeconds__ that determines the the maximum time during which the ticket can remain idle. If no accesses occur after this period, the ticket will expire.
 * _Parameters for exporting initial data into LSM:_ when the OpenIoT CAS server is deployed for the first time, if its data graph is empty, by default some bootstrapping data will be stored in the graph. This data includes the Administrators user information and its default roles and permissions, as well as the default services. The relevant properties are the following:
-  * _security.lsm.initializeOnStartup:_ indicates whether or not the bootstrapping should be done if the data graph is empty. The default value is __true__.
-  * _security.lsm.initialize.admin.username:_ username of the admin user. The default value is __admin__.
-  * _security.lsm.initialize.admin.password:_ password of the admin user. The default value is __secret__.
-  * _security.lsm.initialize.admin.email:_ email of the admin user. The default value is __admin@openiot.eu__.
-  * _security.initialize.lsmserver.username:_ default username for LSM-light.server.
-  * _security.initialize.lsmserver.password:_ default password for LSM-light.server.
-  * _security.initialize.cas.prefix:_ the prefix for CAS services. If you are not deploying on localhost, change the address (or port).
-  * _security.initialize.management.prefix:_ the prefix for security management console service. If you are not deploying on localhost, change the address (or port).
+  * _security.automaticServiceSetup:_ indicates whether or not the bootstrapping should be done if the data graph is empty. The default value is __true__.
+  * _security.initialize.admin.username:_ username of the admin user. The default value is __admin__.
+  * _security.initialize.admin.password:_ password of the admin user. The default value is __secret__.
+  * _security.initialize.admin.email:_ email of the admin user. The default value is __admin@openiot.eu__.
+  * _security.initialize.lsmserver.username:_ default username for LSM-light.server. The same property exists for _scheduler_ and _sdum_ modules.
+  * _security.initialize.lsmserver.password:_ default password for LSM-light.server. The same property exists for _scheduler_ and _sdum_ modules.
+  * _security.initialize.cas.prefix:_ the prefix for the CAS service. If you are not deploying on localhost, change the address (or port).
+  * _security.initialize.management.prefix:_ the prefix for the security management console service. If you are not deploying on localhost, change the address (or port).
+  * _security.initialize.management.key:_ the _key_ for the security management console service.
+  * _security.initialize.management.secret:_ the _secret_ for the security management console service.
+  * _security.demoWebappServices:_ the list of web application services that are created for each demo user (if enabled by setting _security.automaticServiceSetup_ to true) upon signing up.
+  * _security.demoServices:_ the list of all demo services that are enabled for demo users if this feature is activated as mentioned above.
 
 The following services are created in the bootstrapping step:
 
