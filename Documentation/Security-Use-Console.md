@@ -15,6 +15,14 @@ For using the management console _security-server_ module must be deployed. Inst
 
 You can deploy the security console web application by running `mvn jboss-as:deploy` in _security-management_ module. After successful deployment go to [http://localhost:8080/security.management/](http://localhost:8080/security.management/) for using security module management console. Log in with username __admin__, and password __secret__. This user has all the necessary permissions to manage users and permissions for all registered services.
 
+By default, it is assumed that the management console is deployed in a local JBoss instance and is accessible on <http://localhost:8080/security.management/>. If this is not the case in your setting, you must adapt the _clients.callbackUrl_ property in `web-client.ini` file which is located in `security-management/src/main/resources` directory. Note that the recommended way to modify configuration parameters is to copy the `web-client.ini` to `$jboss.config.dir/web-client-security.management.ini` and modify the desired values there.
+
+Likewise, it is assumed that the OpenIoT CAS is deployed locally and is accessible on [https://localhost:8443/openiot-cas](https://localhost:8443/openiot-cas). If this does not correspond to your setting, update `casOauthClient.casOAuthUrl` and `clientsRealm.permissionsURL` properties in the ini config file.
+
+Finally, it is recommended that you change the default secret that is used for _openiot-security-manager-app_ (in the ini config file and/or in the global openiot.properties file).
+
+The location of log file and other logging configuration, such as logging levels, can be modified in `security-management/src/main/resources/logback.xml`. By default the configured log file is `$jboss-home/standalone/log/security-management.log`.
+
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
 
 <TABLE style="width:80%" CELLPADDING=2 CELLSPACING=0>
@@ -82,13 +90,6 @@ For using the security-management application, users need to have a permission c
 	</TABLE>
 For example, if you want to grant all permissions to user _openiotuser_ to manage roles and permissions for service _openiot-security-manager-app_, you can create a role _user-manager_ in service _openiot-security-manager-app_ and add the above permissions to this role. Then assign this role to _openiotuser_. Note that __SERVICE_NAME__ in the above permissions must be replaced by _openiot-security-manager-app_.
 
-By default, it is assumed that the management console is deployed in a local JBoss instance and is accessible on <http://localhost:8080/security.management/>. If this is not the case in your setting, you must adapt the _clients.callbackUrl_ property in `web-client.ini` file which is located in `security-management/src/main/resources` directory. Note that the easiest way to modify config parameters is to copy the `web-client.ini` to `$jboss.config.dir/web-client-security.management.ini` and modify the desired values there.
-
-Likewise, it is assumed that the OpenIoT CAS is deployed locally and is accessible on [https://localhost:8443/openiot-cas](https://localhost:8443/openiot-cas). If this does not correspond to your setting, update `casOauthClient.casOAuthUrl` and `clientsRealm.permissionsURL` properties in the ini config file.
-
-Finally, it is recommended that you change the default secret that is used for _openiot-security-manager-app_ (in the ini config file and/or in the global openiot.properties file).
-
-The location of log file and other logging configuration, such as logging levels, can be modified in `security-management/src/main/resources/logback.xml`. By default the configured log file is `$jboss-home/standalone/log/security-management.log`.
 
 ## Managing Services
 Each client (or service) has to be registered in CAS in order to be recognized for OAuth2.0 authentication and authorization. 
