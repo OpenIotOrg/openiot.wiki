@@ -231,16 +231,16 @@ In this case you need to add the server's certificate to the list of trusted cer
 * echo -n | openssl s_client -connect SERVER_ADDRESS:8443 | sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > SERVER_ADDRESS.cert
 * keytool -importcert -alias "SERVER_ADDRESS" -file SERVER_ADDRESS.cert -keystore JRE_PATH/lib/security/jssecacerts
 
-Replace SERVER_ADDRESS with the address of the server and JRE_PATH with the path of the your jre. If _jssecacerts_ does not exist, use _cacerts_ instead.
+Replace SERVER_ADDRESS with the address of the server and JRE_PATH with the path of your JRE. If _jssecacerts_ does not exist, use _cacerts_ instead.
 
 ### Authentication and Authorization
-Having obtained , for example in `restInstance`, an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, the following functionality is accessible.
+Having obtained, for example in the variable `restInstance`, an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, the following functionality is accessible.
 
 * For logging in and obtaining a token, use `restInstance.login()` method and provide your username and password.
 * Use `restInstance.getOAuthorizationCredentials()` to obtain an _OAuthorizationCredentials_ object containing the token, clientId, userId, and the full resource URI of userId.
 * For logging out and destroying the token, use `restInstance.logout()`.
 
-Having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
+After having made sure that your application has been authenticated, it is straightforward to check if a user has a role or permission for your application or another service.
 
 Assume that your OpenIoT application (e.g., SD&UM) is called A and has the clientId __serviceA__ and token __tokenA__. A web application (e.g., Request-Presentation) called C with clientId __serviceC__ requests one of your services on behalf of user U. User U has been authenticated. Token __tokenU__ has been assigned to C (because in a web application, the token is given to the application instead of the user). For fulfilling the C's request you need to check if U is permitted to access the requested resource(s) on your application. You can write a similar code as the following:
 
@@ -273,14 +273,14 @@ if(instance.hasPermission(permissionString, credentials)){
 
 #### Notes
 * The same procedure can be used for testing if a user has a specific role, using `AccessControlUtil.hasRole(..)` methods.
-* _OAuthorizationCredentials_ allows more than two callers to be chained, but this must be avoided. if the chain contains two credentials (including our credential), the second credentials is used as user's credentials. If the chain contains three credentials (including our credential), the third credentials is used as user's credentials. If the chain contains more than three credentials, the rest are ignored.
+* _OAuthorizationCredentials_ allows more than two callers to be chained, but this must be avoided. if the chain contains two credentials (including the credentials of the current application), the second credentials is used as user's credentials. If the chain contains three credentials (including the credentials of the current application), the third credentials is used as user's credentials. If the chain contains more than three credentials, the rest are ignored.
 * In cases where you need to check if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__ parameter. Your application is allowed to do this only if it has the necessary permission on the target OpenIoT service provider denoted by _targetClientId_. By default this permission is called __"ext:retrieve_permissions"__.
 
 ### Sample Restful usage
 lsm-light.server uses the restful authentication and authorization provided by the security client module for verifying if the incoming requests have the sufficient permissions to be fulfilled. lsm-light.server has a rest-client.ini file in the classpath, but the key and secret can be overridden by defining *casOauthClient.key.lsm-server* and *casOauthClient.secret.lsm-server* properties in the global openiot.properties file. lsm-light.server uses the [SecurityUtil][SecurityUtil] class for checking permissions.
 
 ## Cache Configuration
-In order to reduce the traffic between your application and the OpenIoT CAS, the security client can cache the authorization information it retrieves from OpenIoT CAS. In order to activate caching you need to add the following in the Shiro configuration file (either _shiro.ini_ or _rest-client.ini_).
+In order to reduce the traffic between your application and the OpenIoT CAS, the security client can cache the authorization information it retrieves from OpenIoT CAS. In order to activate caching you need to add the following in the Shiro configuration file (_web-client[-MODULE_NAME].ini_ or _rest-client[-MODULE_NAME].ini_).
 
 ```INI
 cacheManager = org.apache.shiro.cache.ehcache.EhCacheManager
@@ -293,9 +293,9 @@ We use [Ehcache] cache provider and `cacheManager.cacheManagerConfigFile` specif
 Great attention must be given to using caching, otherwise you might allow permissions to users while their tokens have been expired or they don't have those permissions anymore. You can clean the whole cache by calling `AccessControlUtil.getAuthorizationManager().clearCache(null)`. The authorization information for the current user can be removed from the cache by calling `AccessControlUtil.reset()`.
 
 ## Token Expiry
-Since tokens are represented only by a string, the only way to find out if a token has been expired is to contact the OpenIoT CAS by calling `hasPermission()` or `hasRole()` and check for an exception of type `AccessTokenExpiredException`. Since this exception is a _runtime_ exception, you don't need to surround every call to `hasPermission()` or `hasRole()` methods by _try-catch_ blocks. In a web application you can instruct your container to forward the user to a specific page when this exception occurs. `AccessTokenExpiredException.getToken()` returns the token that has been expired.
+Since tokens are represented only by a string, the only way to find out if a token has been expired is to contact the OpenIoT CAS by calling `hasPermission()` or `hasRole()` and check for an exception of type `AccessTokenExpiredException`. Since this exception is a _runtime_ exception, you don't need to surround every call to `hasPermission()` or `hasRole()` methods by _try-catch_ blocks. In a web application you can instruct your container to forward the user to a specific page when this exception occurs. `AccessTokenExpiredException.getToken()` returns the token that is expired.
 
-The above approach is not reliable if we enable caching. _AccessControlUtil_ provides the method `getExpiredAccessToken(OAuthorizationCredentials credentials)` to achieve this goal. This method returns the first expired token in _credentials_, if there is any. Otherwise, it returns _null_.
+The above approach is not reliable if we enable caching. _AccessControlUtil_ also provides the method `getExpiredAccessToken(OAuthorizationCredentials credentials)`. This method returns the first expired token in _credentials_, if there is any. Otherwise, it returns _null_.
 
 
 
