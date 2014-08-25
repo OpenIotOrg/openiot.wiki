@@ -105,15 +105,15 @@ securityManager.sessionManager = $sessionManager
 - `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_. If you specify the properties `casOauthClient.MODULE_NAME.key` and `casOauthClient.MODULE_NAME.secret` in the global _openiot.properties_ file, you can skip providing `casOauthClient.key` and `casOauthClient.secret` in the ini file; because they will be overridden by the values from the _openiot.properties_ file.
 - `clients.callbackUrl` is the URL that is called back by CAS server. It consists of the URL of your application followed by `/callback`.
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
-- `sessionManager` must be set according to the above example ini config file. 
+- `sessionManager` is responsible for managing application sessions and must be set according to the above example ini config file. 
 
 In the __[urls]__ section, we can define protection rules using URL patterns. In the sample configuration file, /signup.xhtml, /index.\*, /javax.faces.\*/\*\*, and /home.\* are configured to be accessible to users without requiring them to log in. /?\*/\*\* = casOauthRoles[ROLE_USER] signifies that all other resources are protected and are accessible only to authenticated users. If the user has not been logged in yet, he/she will be redirected to OpenIoT CAS login page.
 /logout = logout and /callback = clientsFilter must be left as they are to provide logout capability and OAuth authentication.
-For more information on configuring Shiro please refere to its [official documents][SHIRO_DOCS].
+For more information on configuring Shiro please refer to its [official documents][SHIRO_DOCS].
 
 ### Manual Redirection
-Using access control rules in the __[urls]__ section of Shiro configuration file is the easiest way to handle access to different resources of the web application. However, this can also be performed manually, for example in a servlet.
-The following code snippet in a servlet checks whether on not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OpenIoT CAS).
+Using access control rules in the __[urls]__ section of Shiro configuration file is the easiest way to handle access to different resources of the web application. However, this can also be performed manually, for example in a Servlet.
+The following code snippet in a servlet checks whether or not the user has already been authenticated. If not, it redirects the user to the login page (in our case, it redirects the user to the login page on the OpenIoT CAS).
 
 ```Java
 import org.apache.shiro.SecurityUtils;
@@ -145,19 +145,19 @@ for (RegisteredService registeredService : services) {
 ...
 ```
 
-`AccessControlUtil.getInstance().getOAuthorizationCredentials()` returns an instance of `OAuthorizationCredentials` that contains _userId_ of the authenticated user, _accessToken_ of the user, and _clientId_ of the web application. 
+`AccessControlUtil.getInstance().getOAuthorizationCredentials()` returns an instance of `OAuthorizationCredentials` that contains the _userId_ and _accessToken_ of the authenticated user, and the _clientId_ of the web application. 
 
 ### Tag libraries
 A set of JSP and JSF tag libraries are provided to facilitate using authentication and authorization in OpenIoT applications. We explain how to use JSF taglib here. Using JSP taglib is similar.
 
-In order to be able to use JSF taglib in an XHTML page, we need declare openiot namespace by adding `xmlns:openiot="http://openiot.org/tags"` to the _html_ tag:
+In order to be able to use JSF taglib in an XHTML page, we need to declare the _openiot_ namespace by adding `xmlns:openiot="http://openiot.org/tags"` to the _html_ tag:
 
 ```XML
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
 xmlns:f="http://java.sun.com/jsf/core" xmlns:openiot="http://openiot.org/tags">
 ```
 
-The available tags are as the following:
+The available tags are the following:
 - __\<openiot:hasPermission name="PERM\_NAME">__ renders the tag body if the user has the permission specified by PERM\_NAME
 - __\<openiot:lacksPermission name="PERM\_NAME">__ does not render the tag body if the user lacks the permission specified by PERM\_NAME
 - __\<openiot:hasRole name="ROLE\_NAME">__ renders the tag body if the user has the role specified by ROLE\_NAME
@@ -165,7 +165,7 @@ The available tags are as the following:
 - __\<openiot:hasAnyRoles name="ROLE\_NAME1, ROLE\_NAME2, ...">__ renders the tag body if the user has at least one of the roles specified by ROLE\_NAME1, ROLE\_NAME2, etc.
 
 
-Security-client module also provides JSF tags for Apache Shiro ([shiro-faces][Shiro-faces]). In order to use these tags in your XHML document, declare Shiro's namespace in your documents by adding `xmlns:shiro="http://shiro.apache.org/tags"` to the _html_ tag. The following tags can be used in your JSF pages (other tags are not recommended to be used):
+The security-client module also provides JSF tags for Apache Shiro ([shiro-faces][Shiro-faces]). In order to use these tags in your XHML document, declare Shiro's namespace in your documents by adding `xmlns:shiro="http://shiro.apache.org/tags"` to the _html_ tag. The following tags can be used in your JSF pages (other Shiro tags are not recommended to be used):
 - __\<shiro:user>__ renders the tag body if the user is authenticated
 - __\<shiro:guest>__ renders the tag body if the user is not authenticated
 - __\<shiro:principal type="org.pac4j.oauth.profile.casoauthwrapper.CasOAuthWrapperProfile" property="id"/>__ displays the username of the user
