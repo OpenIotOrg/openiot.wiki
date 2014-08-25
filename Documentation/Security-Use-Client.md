@@ -102,7 +102,7 @@ securityManager.sessionManager = $sessionManager
 ```
 
 - `casOauthClient.casOAuthUrl` property specifies the address of the OAuth provider to which users will be redirected for authentication. 
-- `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_. If you specify the properties `casOauthClient.MODULE_NAME.key` and `casOauthClient.MODULE_NAME.secret` in the global _openiot.properties_ file, you can skip providing `casOauthClient.key` and `casOauthClient.secret` in the ini file, otherwise they will be overridden by the values from the _openiot.properties_ file.
+- `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_. If you specify the properties `casOauthClient.MODULE_NAME.key` and `casOauthClient.MODULE_NAME.secret` in the global _openiot.properties_ file, you can skip providing `casOauthClient.key` and `casOauthClient.secret` in the ini file; because they will be overridden by the values from the _openiot.properties_ file.
 - `clients.callbackUrl` is the URL that is called back by CAS server. It consists of the URL of your application followed by `/callback`.
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 - `sessionManager` must be set according to the above example ini config file. 
