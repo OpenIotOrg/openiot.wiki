@@ -177,8 +177,13 @@ It is a good example of how to use this module in your application. Information 
 
 ## RESTful Usage
 ### Configuration
-In order to use the security client, first obtain an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization, by calling `AccessControlUtil.getRestInstance("module-name")` or `AccessControlUtil.getRestInstance()`. "module-name" is the name of the module that is using the security client. 
-If the second method is called for obtaining ans instance of the `AccessControlUtil` class then you must create a file `rest-client.ini` in the classpath, with the content similar to the following example:
+In order to use the security client, first obtain an instance of `org.openiot.security.client.AccessControlUtil` configured for RESTful authentication and authorization. This can be done by calling one of the following methods:
+
+1. `AccessControlUtil.getRestInstance("module-name", "config-dir")`
+2. `AccessControlUtil.getRestInstance("module-name")`
+3. `AccessControlUtil.getRestInstance()`
+
+If one of the methods that take "module-name" as parameter is used, then the security module first looks for a file named _rest-client-MODULE_NAME.ini_ in the configuration directory. "module-name" is the name of the module that is using the security client. MODULE_NAME refers to the same name. If the configuration directory is not specified by passing the "config-dir" parameter to the method, the JBoss configuration folder is considered as the configuration directory. If the method with no parameter is called for obtaining an instance of the `AccessControlUtil` class, then you must create a file named _rest-client.ini_ in the classpath. If _rest-client-MODULE_NAME.ini_ is not found, in case of using one of the first two methods, the security client falls back to _rest-client.ini_ in the classpath for reading the configuration parameters. The content of the configuration file should be similar to the following example. The values must be modified to conform to the setting of your module.
 
 ```INI
 [main]
@@ -200,19 +205,19 @@ clientsRealm.defaultRoles = ROLE_USER
 clientsRealm.clients = $clients
 ```
 
-- `casOauthClient.casOAuthRestUrl` property specifies the address of the OAuth provider for RESTful authentication. 
+In this configuration file, the following parameters are to be modified by the module developers if needed:
+
+- `casOauthClient.casOAuthRestUrl` property specifies the address of the OAuth provider for RESTful authentication. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 - `casOauthClient.key` designates the _clientID_ of the client and `casOauthClient.secret` specifies its _secret_.
-- `clients.callbackUrl` can be always left as it is, since it is not used
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 
-If the first method that takes the name of your module is used to obtain an instance of the `AccessControlUtil` class then you can provide the key and secret of your client in the global openiot.properties file as follows:
+If the method that takes the name of your module as parameter is used to obtain an instance of the `AccessControlUtil` class, then you can provide the key and secret of your client in the global openiot.properties file as follows:
 
 - casOauthClient.key.MODULE_NAME=CLIENT_KEY
 - casOauthClient.secret.MODULE_NAME=CLIENT_SECRET
 
 Replace __MODULE_NAME__ with the name of your module (the same as the parameter given to `getRestInstance` method). CLIENT_KEY and CLIENT_SECRET should also be replaced by the key and secret of your client.
 
-If a file named `rest-client-MODULE_NAME.ini` is found in the JBoss configuration folder, it is read by security client module as the configuration file, otherwise a `rest-client.ini` must be placed in the classpath of your module with the content similar to the example above. If the key and secret are found for your module in the global openiot.properties file, they are used. Otherwise the security client expects to find the key and secret configured in the ini file as the above example shows.
 
 ### SSL Troubleshooting
 If the security-server (openiot-cas) is deployed on a host other than the localhost and the server has a self-signed certificate, you might get the following error:
