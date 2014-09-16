@@ -30,9 +30,9 @@ A wildcard permission, in the simplest case, is a string permission like “regi
 ## Managing Services
 In the “Manage services” section of the management console, users can view registered services, edit, or remove them. New web application services and rest services can also be defined in this section. The following shows an screenshot of the “Manage services” section.
 
-<p align="center">
-[<align="center"><img src="Documentation/images/ide-core/ide-layout.png" width="500">](Documentation/images/ide-core/ide-layout.png)
-</p>
+
+<img src="Documentation/images/ide-core/ide-layout.png" width="500">
+
 
 ## Management Console Permissions
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
