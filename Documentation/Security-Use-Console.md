@@ -57,6 +57,25 @@ the figure below.
 
 [<img src="Documentation/images/security/edit-rest-service.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/edit-rest-service.png)
 
+## Managing Permissions
+In the “Manage permissions” section of the management console application, users can manage permissions for registered services. In the first step, the user must select a service to manage its permissions as shown in the figure below.
+
+[<img src="Documentation/images/security/manage-permissions-select-service.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage-permissions-select-service.png)
+
+After selecting the service, the list of permissions defined for the service is shown.
+By selecting a permission, the list of roles that contain the selected permission is
+populated. In addition, the list of users who have the selected permission is
+updated. The selected permission can be deleted given that the user has the
+permission “admin:delete_permission:openiot-security-manager-app”. The following figure shows a snapshot of the application, when the “lsm-server” service is selected for managing its permissions.
+
+[<img src="Documentation/images/security/manage-permissions-lsm-server.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage-permissions-lsm-server.png)
+
+Users can define new permissions for the selected service, provided that they
+have the permission “admin:create_permission:openiot-security-manager-app”.
+As shown in the following figure, a new permission is defined by its name. The description
+of the permission helps to document the purpose of the permission.
+
+[<img src="Documentation/images/security/manage-permissions-add.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage-permissions-add.png)
 
 ## Management Console Permissions
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
