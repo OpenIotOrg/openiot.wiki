@@ -31,7 +31,7 @@ A wildcard permission, in the simplest case, is a string permission like “regi
 In the “Manage services” section of the management console, users can view registered services, edit, or remove them. New web application services and rest services can also be defined in this section. The following shows an screenshot of the “Manage services” section.
 
 
-<img src="Documentation/images/security/manage_services.png" style="width:500px; margin-left: auto; margin-right: auto;">
+[<img src="Documentation/images/security/manage_services.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage_services.png)
 
 
 ## Management Console Permissions
