@@ -106,7 +106,7 @@ securityManager.sessionManager = $sessionManager
 ```
 
 - `casOauthClient.casOAuthUrl` property specifies the address of the OAuth provider to which users will be redirected for authentication. 
-- `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_. If you specify the properties `casOauthClient.MODULE_NAME.key` and `casOauthClient.MODULE_NAME.secret` in the global _openiot.properties_ file, you can skip providing `casOauthClient.key` and `casOauthClient.secret` in the ini file; because they will be overridden by the values from the _openiot.properties_ file.
+- `casOauthClient.key` designates the _clientID_ of the web client and `casOauthClient.secret` specifies its _secret_.
 - `clients.callbackUrl` is the URL that is called back by CAS server. It consists of the URL of your application followed by `/callback`.
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 - `sessionManager` is responsible for managing application sessions and must be set according to the above example ini config file. 
@@ -220,13 +220,6 @@ In this configuration file, the following parameters are to be modified by the m
 - `casOauthClient.key` designates the _clientID_ of the client and `casOauthClient.secret` specifies its _secret_.
 - `clientsRealm.permissionsURL` is the URL on the OAuth provider for retrieving permissions of the authenticated user. If the OpenIoT CAS is deployed in a different place, this URL must be updated accordingly.
 
-If the method that takes the name of your module as parameter is used to obtain an instance of the `AccessControlUtil` class, then you can provide the key and secret of your client in the global openiot.properties file as follows:
-
-- casOauthClient.key.MODULE_NAME=CLIENT_KEY
-- casOauthClient.secret.MODULE_NAME=CLIENT_SECRET
-
-Replace __MODULE_NAME__ with the name of your module (the same as the parameter given to `getRestInstance` method). CLIENT_KEY and CLIENT_SECRET should also be replaced by the key and secret of your client.
-
 
 ### SSL Troubleshooting
 If the security-server (openiot-cas) is deployed on a host other than the localhost and the server has a self-signed certificate, you might get the following error:
@@ -286,7 +279,7 @@ if(instance.hasPermission(permissionString, credentials)){
 * In cases where you need to check if a user is authorized to access some resources on another OpenIoT service rather than your application, there are variants of the above methods that take a __targetClientId__ parameter. Your application is allowed to do this only if it has the necessary permission on the target OpenIoT service provider denoted by _targetClientId_. By default this permission is called __"ext:retrieve_permissions"__.
 
 ### Sample Restful usage
-lsm-light.server uses the restful authentication and authorization provided by the security client module for verifying if the incoming requests have the sufficient permissions to be fulfilled. lsm-light.server has a rest-client.ini file in the classpath, but the key and secret can be overridden by defining *casOauthClient.key.lsm-server* and *casOauthClient.secret.lsm-server* properties in the global openiot.properties file. lsm-light.server uses the [SecurityUtil][SecurityUtil] class for checking permissions.
+lsm-light.server uses the restful authentication and authorization provided by the security client module for verifying if the incoming requests have the sufficient permissions to be fulfilled. lsm-light.server uses the [SecurityUtil][SecurityUtil] class for checking permissions.
 
 ## Cache Configuration
 In order to reduce the traffic between your application and the OpenIoT CAS, the security client can cache the authorization information it retrieves from OpenIoT CAS. In order to activate caching you need to add the following in the Shiro configuration file (_web-client[-MODULE_NAME].ini_ or _rest-client[-MODULE_NAME].ini_).
@@ -313,9 +306,9 @@ The above approach is not reliable if we enable caching. _AccessControlUtil_ als
 [pac4j]: <https://github.com/leleuj/pac4j>
 [DEMO]: <https://github.com/OpenIotOrg/openiot/tree/develop/modules/security/security-management/src/main/resources>
 [SHIRO_DOCS]: <http://shiro.apache.org/web.html>
-[security-server]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-server>
-[security-client]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-client>
+[security-server]: <https://github.com/OpenIotOrg/openiot/tree/develop/modules/security/security-server>
+[security-client]: <https://github.com/OpenIotOrg/openiot/tree/develop/modules/security/security-client>
 [Shiro-Permissions]: <http://shiro.apache.org/permissions.html>
 [Shiro-faces]: <http://deluan.github.io/shiro-faces/>
 [Ehcache]: <http://ehcache.org>
-[SecurityUtil]: <https://github.com/OpenIotOrg/openiot/blob/security-integration/modules/lsm-light/lsm-light.server/src/main/java/org/openiot/lsm/utils/SecurityUtil.java>
+[SecurityUtil]: <https://github.com/OpenIotOrg/openiot/blob/develop/modules/lsm-light/lsm-light.server/src/main/java/org/openiot/lsm/utils/SecurityUtil.java>
