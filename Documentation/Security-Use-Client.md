@@ -187,7 +187,12 @@ In order to use the security client, first obtain an instance of `org.openiot.se
 2. `AccessControlUtil.getRestInstance("module-name")`
 3. `AccessControlUtil.getRestInstance()`
 
-If one of the methods that take "module-name" as parameter is used, then the security module first looks for a file named _rest-client-MODULE_NAME.ini_ in the configuration directory. "module-name" is the name of the module that is using the security client. MODULE_NAME refers to the same name. If the configuration directory is not specified by passing the "config-dir" parameter to the method, the JBoss configuration folder is considered as the configuration directory. If the method with no parameter is called for obtaining an instance of the `AccessControlUtil` class, then you must create a file named _rest-client.ini_ in the classpath. If _rest-client-MODULE_NAME.ini_ is not found, in case of using one of the first two methods, the security client falls back to _rest-client.ini_ in the classpath for reading the configuration parameters. The content of the configuration file should be similar to the following example. The values must be modified to conform to the setting of your module.
+The configuration content is located by the security client as follows:
+ 1. If the method that only takes "module-name" as parameter is used, then the security module first looks for security configuration content between delimiters _@BEGIN-MODULE_NAME_ and _@END-MODULE_NAME_ in the global _security-config.ini_ file in the JBoss configuration directory. "module-name" is the name of the module that is using the security client. MODULE_NAME refers to the same name. If the configuration content is not found, the security client falls back to _rest-client.ini_ in the classpath.
+ 2. If a different configuration directory is specified by passing the "config-dir" parameter to the method, the security module looks for a file named _rest-client.ini_ in the specified directory. If the configuration content is not found, the security client falls back to _rest-client.ini_ in the classpath.
+ 3. If the method with no parameter is called for obtaining an instance of the `AccessControlUtil` class, then the security module looks for a file named _rest-client.ini_ in the classpath.
+
+The configuration content should be similar to the following example. The values must be modified to conform to the setting of your module.
 
 ```INI
 [main]
