@@ -55,7 +55,7 @@ the figure below.
 2. In the __Secret__ field enter the secret of the client.
 3. Click the __Submit__ bottom.
 
-[<img src="Documentation/images/security/edit_rest_service.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/edit_rest_service.png)
+[<img src="Documentation/images/security/edit-rest-service.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/edit-rest-service.png)
 
 
 ## Management Console Permissions
