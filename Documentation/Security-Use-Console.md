@@ -57,6 +57,21 @@ the figure below.
 
 [<img src="Documentation/images/security/edit-rest-service.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/edit-rest-service.png)
 
+A user who has the __admin:add_services__ permission can register new services. Users can also view/edit/delete the services that they have registered. 
+
+
+When a new service is created, some predefined permissions and roles are created for that service. The predefined permissions include the permissions described in the table below and the following permissions:
+
+- __admin:*:SERVICE_NAME__ permission that includes all the individual permissions described in the table below.
+- __admin:service_mgmt:SERVICE_NAME__ permission required for viewing/editing/deleting the service SERVICE_NAME
+
+The following roles are created for the service when the service is registered:
+
+- __user_mgmt_all:SERVICE_NAME__ has the permission _admin:*:SERVICE_NAME_.
+- __admin:service_mgmt:SERVICE_NAME__ has the permission _admin:service_mgmt:SERVICE_NAME_
+
+If the user is not the admin user, who has the all permissions (e.g. the permission __*__), these roles are assigned to the user. 
+
 ## Managing Permissions
 In the “Manage permissions” section of the management console application, users can manage permissions for registered services. In the first step, the user must select a service to manage its permissions as shown in the figure below.
 
@@ -105,6 +120,16 @@ revoked from the selected user. The selected user can be deleted given that the
 logged in user has the permission “admin:delete_user”.
 
 [<img src="Documentation/images/security/manage-users.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage-users.png)
+
+## User Registration
+A new user can sign up using the management console application as shown in the figure below. If the __security.automaticServiceSetup__ property is set to true in the openiot.properties file, then the user can enter a _Service URL Prefix_ so that the required services are generated for his/her standard OpenIoT web application modules which are deployed locally. The list of these modules must be defined in the openiot.properties file using the property __security.demoWebappServices__. The format is like **[webapp1 name, key1, secret1, display name][webapp2 name, key2, secret2, display name]...**
+
+If the property __security.signup.useCaptcha__ is set to true, a captcha field is added to the signup form.
+
+[<img src="Documentation/images/security/signup.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/signup.png)
+
+## Demo Services
+If the property __security.automaticServiceSetup__ is set to true, users can see the list of the services that are configured for demo usage in the *Guest services* section. The property _security.demoServices_ indicates the services that are accessible as demo services separated by a comma. For REST services the service key should be put in this comma separated list, otherwise the name of the webapp must be placed in the list.
 
 ## Management Console Permissions
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
@@ -173,29 +198,3 @@ For using the security-management application, users need to have a permission c
 		</TR>
 	</TABLE>
 For example, if you want to grant all permissions to user _openiotuser_ to manage roles and permissions for service _openiot-security-manager-app_, you can create a role _user-manager_ in service _openiot-security-manager-app_ and add the above permissions to this role. Then assign this role to _openiotuser_. Note that __SERVICE_NAME__ in the above permissions must be replaced by _openiot-security-manager-app_.
-
-
-## Managing Services
-Each client (or service) has to be registered in CAS in order to be recognized for OAuth2.0 authentication and authorization. 
-A user who has the __admin:add_services__ permission can register new services. Users can also view/edit/delete the services that they have registered. 
-
-
-When a new service is created, some predefined permissions and roles are also created for that service. The predefined permissions include the permissions described in the table above and the following permissions:
-
-- __admin:*:SERVICE_NAME__ permission that includes all the individual permissions described in the table above.
-- __admin:service_mgmt:SERVICE_NAME__ permission required for viewing/editing/deleting the service SERVICE_NAME
-
-The following roles are created for the service when the service is registered:
-
-- __user_mgmt_all:SERVICE_NAME__ has the permission _admin:*:SERVICE_NAME_.
-- __admin:service_mgmt:SERVICE_NAME__ has the permission _admin:service_mgmt:SERVICE_NAME_
-
-If the user is not the admin user, who has the all permissions (e.g. the permission __*__), these roles are assigned to the user. 
-
-## User Registration
-A new user can sign up using the management console application. If the __security.automaticServiceSetup__ property is set to true in the openiot.properties file, then the user can enter a _Service URL Prefix_ so that the required services are generated for his/her standard OpenIoT web application modules which are deployed locally. The list of these modules must be defined in the openiot.properties file using the property __security.demoWebappServices__. The format is like **[webapp1 name, key1, secret1, display name][webapp2 name, key2, secret2, display name]...**
-
-If the property __security.signup.useCaptcha__ is set to true, a captcha field is added to the signup form.
-
-## Demo Services
-If the property __security.automaticServiceSetup__ is set to true, users can see the list of the services that are configured for demo usage in the *Guest services* section. The property _security.demoServices_ indicates the services that are accessible as demo services separated by a comma. For REST services the service key should be put in this comma separated list, otherwise the name of the webapp must be placed in the list.
