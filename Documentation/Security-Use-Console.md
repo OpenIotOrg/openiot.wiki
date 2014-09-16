@@ -77,6 +77,35 @@ of the permission helps to document the purpose of the permission.
 
 [<img src="Documentation/images/security/manage-permissions-add.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage-permissions-add.png)
 
+## Managing Roles
+In the “Manage roles” section of the management console application, users can
+manage roles for registered services. In the first step, the user must select a
+service to manage its roles. As shown in the following figure, after selecting a service, its
+defined roles are shown. By selection a role, the permissions assigned to it are
+displayed in the right pane. The list of users who are granted the selected role is
+also shown. In this page, new permissions can be assigned to the selected role;
+the role can be granted to more users; the role can be revoked from users; and
+permissions can be revoked from the role. The selected role can be deleted given
+that the user has the permission “admin:delete_role:openiot-security-manager-
+app”.
+
+[<img src="Documentation/images/security/manage-roles.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage-roles.png)
+
+Users can define new roles for the selected service, provided that they have the
+permission “admin:create_role:openiot-security-manager-app”. A new role is
+defined by its name. The description of the permission helps to document the
+purpose of the permission.
+
+## User Management
+In the “Manage users” section of the management console application, users can see the registered users and their granted roles for registered services. As shown
+in the following figure, after selecting a user and a service, her granted roles are
+shown. By selection a role, the permissions assigned to it are displayed in the
+right pane. New roles can be granted to the selected user and roles can be
+revoked from the selected user. The selected user can be deleted given that the
+logged in user has the permission “admin:delete_user”.
+
+[<img src="Documentation/images/security/manage-users.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage-users.png)
+
 ## Management Console Permissions
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
 
