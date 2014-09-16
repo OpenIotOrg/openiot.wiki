@@ -30,9 +30,10 @@ The projects that run within JBoss container use a common central properties fil
 * [[Data Platform (LSM)]]       
 * [[QoS Manager]]
 * [[IDE Core|IDE-Core]]
+* [[Security|Security]]
 
 The property file can be found under [utils/utils.commons/src/main/resources/properties/](https://github.com/OpenIotOrg/openiot/tree/master/utils/utils.commons/src/main/resources/properties). This file SHOULD be placed under the following path: `\JBoss_HOME\standalone\configuration` of your JBoss 7.XX container.
-This file contains the following information that should be set up according your environment: 
+This file contains the following information that should be set up according to your environment: 
 
 ```
 
@@ -175,6 +176,7 @@ public class TestProperties {
 ```
 Moreover you have to add the new properties to the properties file mentioned above and edit the [PropertyManagement](https://github.com/OpenIotOrg/openiot/blob/master/utils/utils.commons/src/main/java/org/openiot/commons/util/PropertyManagement.java) class by adding the new properties constant names and getters and setters for the new properties.
 
-
-
+# Security Configuration
+The _security-config.ini_ file can be found under [utils/utils.commons/src/main/resources/](https://github.com/OpenIotOrg/openiot/tree/master/utils/utils.commons/src/main/resources/). This file SHOULD be placed under the following path: `\JBoss_HOME\standalone\configuration` of your JBoss 7.XX container.
+This file contains the security configuration that should be set up according to your environment. Detailed instruction for security configuration is provided in [[Security Client|Security-Use-Client]].
 
