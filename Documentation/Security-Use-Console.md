@@ -1,28 +1,34 @@
-The Security&Privacy module comes with a management console which provides the following functionality:
-- Defining/managing permissions for registered services
-- Defining/managing roles for registered services
-- Assigning roles to users or revoking roles from users
-- Adding/managing services
-- New users can sign up
+The OpenIoT Security and Privacy module comes with a management console for managing services, users, and permissions.
 
-**Role** is a container for one or more permissions. Permissions cannot be directly assigned to users. Instead, they must be assigned to a role. Then the role is granted to the users. Roles and permissions are defined per service. This means that for each service, we have to define its own set of permissions and roles.
+# Configuration
+By default, it is assumed that the management console is deployed in a local JBoss instance and is accessible on <http://localhost:8080/security.management/>. If this is not the case in your setting, you must adapt the _clients.callbackUrl_ property in the global `security-config.ini` file, in the section delimited by _@BEGIN-security.management_ and _@END-security.management_.
 
-We use Apache Shiro's wildcard permission syntax to define the permissions.
-A wildcard permission, in the simplest case, is a string permission like “register_service” or “use_app”. In this case, the developer checks whether or not the user has the exact permission specified by the permission string. The wildcard permission “*”, which means all permissions, can be assigned to users. This special permission string represents all possible permission strings. Wildcard permissions can contain multiple levels. Each level is separated by a “:”. For example, the permission string “use_app:part_n” has two levels: “use_app” and “part_n”. The number of levels is unlimited and the semantic of levels is defined by the permission designer. The wildcard character can be used in any level. For example a user with permission “use_app:*” has any permission like “use_app:X”, where “X” can be any permission string. Last but not least, each level can contain multiple permissions. For example, assigning the permission “use_app:part1, part2” to a user is equivalent to assigning her “use_app:part1” and “use_app:part2” permissions.
-Please refer to the official [documentation](http://shiro.apache.org/permissions.html) for detailed information about wildcard permissions.
+Likewise, it is assumed that the OpenIoT CAS is deployed locally and is accessible on [https://localhost:8443/openiot-cas](https://localhost:8443/openiot-cas). If this does not correspond to your setting, update `casOauthClient.casOAuthUrl` and `clientsRealm.permissionsURL` properties in `security-config.ini`. 
+Finally, it is recommended that you change the default secret that is used for _openiot-security-manager-app_.
 
+The location of log file and other logging configuration, such as logging levels, can be modified in `security-management/src/main/resources/logback.xml`. By default the configured log file is `$jboss-home/standalone/log/security-management.log`.
+
+# Deployment
 For using the management console _security-server_ module must be deployed. Instructions for deploying the security-server module are [here](Security-Use-Server/). This web application is registered in OpenIoT CAS by the name of _openiot-security-manager-app_.
 
 You can deploy the security console web application by running `mvn jboss-as:deploy` in _security-management_ module. After successful deployment go to [http://localhost:8080/security.management/](http://localhost:8080/security.management/) for using security module management console. Log in with username __admin__, and password __secret__. This user has all the necessary permissions to manage users and permissions for all registered services.
 
-By default, it is assumed that the management console is deployed in a local JBoss instance and is accessible on <http://localhost:8080/security.management/>. If this is not the case in your setting, you must adapt the _clients.callbackUrl_ property in `web-client.ini` file which is located in `security-management/src/main/resources` directory. Note that the recommended way to modify configuration parameters is to copy the `web-client.ini` to `$jboss.config.dir/web-client-security.management.ini` and modify the desired values there.
+# Use
+The management console provides the following functionality:
+- Defining/managing permissions for registered services
+- Defining/managing roles for registered services
+- Assigning roles to users or revoking roles from users
+- Adding/managing services
+- Registering/managing users
 
-Likewise, it is assumed that the OpenIoT CAS is deployed locally and is accessible on [https://localhost:8443/openiot-cas](https://localhost:8443/openiot-cas). If this does not correspond to your setting, update `casOauthClient.casOAuthUrl` and `clientsRealm.permissionsURL` properties in the ini config file.
 
-Finally, it is recommended that you change the default secret that is used for _openiot-security-manager-app_ (in the ini config file and/or in the global openiot.properties file).
+**Role** is a container for one or more permissions. Permissions cannot be directly assigned to users. Instead, they must be assigned to a role. Then the role is granted to the users. Roles and permissions are defined per service. This means that for each service, we have to define its own set of permissions and roles.
+We use Apache Shiro's wildcard permission syntax to define the permissions. We briefly describe the syntax in the following. Please refer to the official [documentation](http://shiro.apache.org/permissions.html) for detailed information about wildcard permissions.
 
-The location of log file and other logging configuration, such as logging levels, can be modified in `security-management/src/main/resources/logback.xml`. By default the configured log file is `$jboss-home/standalone/log/security-management.log`.
+A wildcard permission, in the simplest case, is a string permission like “register_service” or “use_app”. In this case, the developer checks whether or not the user has the exact permission specified by the permission string. The wildcard permission "\*", which means all permissions, can be assigned to users. This special permission string represents all possible permission strings. Wildcard permissions can contain multiple levels. Each level is separated by a “:”. For example, the permission string “use_app:part_n” has two levels: “use_app” and “part_n”. The number of levels is unlimited and the semantic of levels is defined by the permission designer. The wildcard character can be used in any level. For example a user with permission “use_app:*” has any permission like “use_app:X”, where “X” can be any permission string. Last but not least, each level can contain multiple permissions. For example, assigning the permission “use_app:part1, part2” to a user is equivalent to assigning her “use_app:part1” and “use_app:part2” permissions.
 
+
+## Management Console Permissions
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
 
 <TABLE style="width:80%" CELLPADDING=2 CELLSPACING=0>
