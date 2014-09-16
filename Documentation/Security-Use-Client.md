@@ -48,7 +48,11 @@ In order to initialize Shiro in a web application, add the following XML chunk t
 </listener>
 ```
 Note that in _web.xml_ all other configuration places, **MODULE_NAME** should be replaced by the actual name you give to your module.
-For configuring Shiro, we can create a file named __web-client.ini__ with the following example contents, taken from the [security management console][DEMO], and place it into the classpath (e.g. in __WEB-INF__ directory). The recommended approach is however, to create a configuration file named __web-client-MODULE_NAME.ini__ in the JBoss configuration folder. In fact, if this file is not found, the security client will try to find a  __web-client.ini__ file in the classpath of your module. 
+For configuring Shiro, we can create a file named __web-client.ini__ with the following example contents, taken from the [security management console][DEMO], and place it into the classpath (e.g. in __WEB-INF__ directory). The recommended approach is however, to add the configuration to the global __security-config.ini__ in the JBoss configuration directory. In the global __security-config.ini__, the configuration content must be placed between the following delimiters:
+* @BEGIN-MODULE_NAME
+* @END-MODULE_NAME
+
+In fact, if __security-config.ini__ is not found or the configuration content for the module is not found in __security-config.ini__, the security client will try to find a  __web-client.ini__ file in the classpath of your module. 
 
 ```INI
 [main]
@@ -302,7 +306,7 @@ The above approach is not reliable if we enable caching. _AccessControlUtil_ als
 [SHIRO]: <http://shiro.apache.org/>
 [buji-pac4j]: <https://github.com/bujiio/buji-pac4j>
 [pac4j]: <https://github.com/leleuj/pac4j>
-[DEMO]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-management>
+[DEMO]: <https://github.com/OpenIotOrg/openiot/tree/develop/modules/security/security-management/src/main/resources>
 [SHIRO_DOCS]: <http://shiro.apache.org/web.html>
 [security-server]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-server>
 [security-client]: <https://github.com/OpenIotOrg/openiot/tree/epfl-develop/modules/security/security-client>
