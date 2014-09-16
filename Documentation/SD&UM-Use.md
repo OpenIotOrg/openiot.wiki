@@ -37,3 +37,16 @@ This module is expected to be used from the OpenIoT Request Presentation user in
 * Get Available Service IDs :
     * http://localhost:8080/sdum.core/rest/services/getAvailableServiceIDs
 
+## Security Configuration
+### Service
+For using the SD&UM, a REST service must be created. When the OpenIoT graph is initialized, a REST service is created for the SD&UM with the following key and secret as defined in the _openiot.properties_:
+ * security.initialize.sdum.key=sdum
+ * security.initialize.sdum.secret=sdum.secret
+
+The key and secret of the service must correspond to the key and secret specified in the global _security-config.ini_ file in the configuration section devoted to the SD&UM. 
+
+### Permissions
+Users need to have the permission "\*" to access various functionality of the SD&UM. The permission "\*" is created upon initialization of the OpenIoT graph for the SD&UM service.
+
+### Roles
+The role "AllPermRole" is created upon initialization of the OpenIoT graph for the SD&UM service. The permission "\*" is assigned to this role.
