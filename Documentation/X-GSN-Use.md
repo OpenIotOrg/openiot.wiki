@@ -158,26 +158,46 @@ This allows to remotely install a virtual sensor in XGSN, and register the metad
 In order to push data to LSM, the LSMExporter processing class needs to be used. This class can be found in package (org/openiot/gsn/vsensor). LSMExporter loads metadata from the metadata file and uses it to push annotated data to LSM whenever new data arrives from connected wrappers.
 
 # Security Configuration
+## Service
+In order for the XGSN to be able to publish data on LSM, a REST service must be created for it. When the OpenIoT graph is initialized, a REST service is created for the XGSN with the following key and secret as defined in the _openiot.properties_:
+ * security.initialize.xgsn.key=xgsn
+ * security.initialize.xgsn.secret=xgsn.secret
 
-Configure the `conf/rest-client-xgsn.ini`:
+The key and secret of the service must correspond to the key and secret specified in the configuration file `conf/rest-client.ini`.
 
-    [main]
+## Roles
+The role "xgsn-role" is created upon initialization of the OpenIoT graph for the XGSN service on the LSM service. The permission "lsm-light.server:all" is assigned to this role.
 
-    casOauthClient=org.openiot.security.client.rest.CasOAuthWrapperClientRest
-    casOauthClient.casOAuthUrl=https://localhost:8443/openiot-cas/oauth2.0
-    casOauthClient.casOAuthRestUrl=https://localhost:8443/openiot-cas/openiot1/tickets
-    casOauthClient.key=xgsn
-    casOauthClient.secret=xgsn.secret
+## User
+Upon initialization of the OpenIoT graph, a default user is created for the XGSN as defined in the _openiot.properties_:
 
-    # Sets the callbackUrl for each client in the list
-    clients = org.pac4j.core.client.Clients
-    clients.callbackUrl = http://localhost:8080/sth/callback
-    clients.clientsList = $casOauthClient
+* security.initialize.xgsn.username=gsnuser
+* security.initialize.xgsn.password=gsnpass
 
-    clientsRealm = org.openiot.security.client.rest.CasOAuthClientRealmRest
-    clientsRealm.permissionsURL = https://localhost:8443/openiot-cas/oauth2.0/permissions
-    clientsRealm.defaultRoles = ROLE_USER
-    clientsRealm.clients = $clients
+The username and password of the user assigned to the XGSN module is configured in _application.conf_ file using the _username_ and _password_ properties.
+
+## Configuration File
+The security configuration is read from `conf/rest-client.ini` with the following default content:
+
+```INI
+[main]
+
+casOauthClient=org.openiot.security.client.rest.CasOAuthWrapperClientRest
+casOauthClient.casOAuthUrl=https://localhost:8443/openiot-cas/oauth2.0
+casOauthClient.casOAuthRestUrl=https://localhost:8443/openiot-cas/openiot1/tickets
+casOauthClient.key=xgsn
+casOauthClient.secret=xgsn.secret
+
+# Sets the callbackUrl for each client in the list
+clients = org.pac4j.core.client.Clients
+clients.callbackUrl = http://localhost:8080/sth/callback
+clients.clientsList = $casOauthClient
+
+clientsRealm = org.openiot.security.client.rest.CasOAuthClientRealmRest
+clientsRealm.permissionsURL = https://localhost:8443/openiot-cas/oauth2.0/permissions
+clientsRealm.defaultRoles = ROLE_USER
+clientsRealm.clients = $clients
+```
 
 Specify the location of the openiot-cas server where needed (e.g. `https://localhost:8443/openiot-cas`).
 
