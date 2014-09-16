@@ -33,6 +33,30 @@ In the “Manage services” section of the management console, users can view r
 
 [<img src="Documentation/images/security/manage_services.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/manage_services.png)
 
+Two types of services can be registered:
+ - *Rest Service:* a service which is accessing the OpenIoT CAS using the REST interface (e.g., SD&UM)
+ - *Web Application Service:* a service which is accessing the OpenIoT CAS through a browser (e.g., management console)
+
+To add a new web application service, click on the "New Service" button and specify the following fields as shown in the figure below.
+
+1. In the __Key__ field enter the _clientId_ (or the service name) of the client.
+2. In the __Secret__ field enter the secret of the client.
+3. In the __URL__ field enter the callback URL of the client. For example, in case of management console service on localhost, we enter `http://localhost:8080/security.management/callback?client_name=CasOAuthWrapperClient`. This URL consists of the application path and the
+mandatory `/callback?client_name=CasOAuthWrapperClient` part.
+4. In the __Display name__ field enter the name of the service that is displayed to the user in the authorization confirmation page. For example, in case of management console the default display name is "Manager".
+5. Click the __Submit__ bottom.
+
+[<img src="Documentation/images/security/edit_web_service.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/edit_web_service.png)
+
+To add a new REST service, click on the "New REST Service" button and specify the following fields as shown in
+the figure below.
+
+1. In the __Key__ field enter the _clientId_ (or the service name) of the client.
+2. In the __Secret__ field enter the secret of the client.
+3. Click the __Submit__ bottom.
+
+[<img src="Documentation/images/security/edit_rest_service.png" style="width:500px; margin-left: auto; margin-right: auto;">](Documentation/images/security/edit_rest_service.png)
+
 
 ## Management Console Permissions
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
@@ -106,27 +130,7 @@ For example, if you want to grant all permissions to user _openiotuser_ to manag
 ## Managing Services
 Each client (or service) has to be registered in CAS in order to be recognized for OAuth2.0 authentication and authorization. 
 A user who has the __admin:add_services__ permission can register new services. Users can also view/edit/delete the services that they have registered. 
-Two types of services can be registered:
- - *Rest Service:* a service which is accessing the OpenIoT CAS using the REST interface (e.g., SD&UM)
- - *Service:* a service which is accessing the OpenIoT CAS through a browser (e.g., management console)
 
-To Add a new Rest service follow these steps:
-
-1. Go to __Manage services__ section of the management console.
-2. Click the __New Rest Service__ bottom. 
-3. In the __Key__ field enter the _clientId_ (or the service name) of the client.
-4. In the __Secret__ field enter the secret of the client.
-5. Click the __Submit__ bottom.
-
-To Add a new service follow these steps:
-
-1. Go to __Manage services__ section of the management console.
-2. Click the __New Service__ bottom. 
-3. In the __Key__ field enter the _clientId_ (or the service name) of the client.
-4. In the __Secret__ field enter the secret of the client.
-5. In the __URL__ field enter the callback URL of the client. For example, in case of management console service on localhost, we enter `http://localhost:8080/security.management/callback?client_name=CasOAuthWrapperClient`.
-6. In the __Display name__ field enter the name of the service that is displayed to the user in the authorization confirmation page. For example, in case of management console the default display name is "Manager".
-7. Click the __Submit__ bottom.
 
 When a new service is created, some predefined permissions and roles are also created for that service. The predefined permissions include the permissions described in the table above and the following permissions:
 
