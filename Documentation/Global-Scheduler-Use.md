@@ -42,4 +42,16 @@ This module is expected to be used from the OpenIoT Request Definition user inte
 * Get Available Applications :
     * http://localhost:8080/scheduler.core/rest/services/getAvailableApps
 
+## Security Configuration
+### Service
+For using the scheduler, a REST service must be created. When the OpenIoT graph is initialized, a REST service is created for the scheduler with the following key and secret as defined in the _openiot.properties_:
+ * security.initialize.scheduler.key=scheduler
+ * security.initialize.scheduler.secret=scheduler.secret
 
+The key and secret of the service must correspond to the key and secret specified in the global _security-config.ini_ file in the configuration section devoted to the scheduler. 
+
+### Permissions
+Users need to have the permission "*" to access various functionality of the scheduler. The permission "*" is created upon initialization of the OpenIoT graph for the scheduler service.
+
+### Roles
+The role "AllPermRole" is created upon initialization of the OpenIoT graph for the scheduler service. The permission "*" is assigned to this role.
