@@ -48,7 +48,7 @@ In order to initialize Shiro in a web application, add the following XML chunk t
 </listener>
 ```
 Note that in _web.xml_ all other configuration places, **MODULE_NAME** should be replaced by the actual name you give to your module.
-For configuring Shiro, we can create a file named __web-client.ini__ with the following example contents, taken from the [security management console][DEMO], and place it into the classpath (e.g. in __WEB-INF__ directory). The recommended approach is however, to add the configuration to the global __security-config.ini__ in the JBoss configuration directory. In the global __security-config.ini__, the configuration content must be placed between the following delimiters:
+For configuring Shiro, we can create a file named __web-client.ini__ with the following example contents, taken from the [security management console][DEMO], and place it into the classpath (e.g. in __src/main/resources__ directory). The recommended approach is however, to add the configuration to the global __security-config.ini__ in the JBoss configuration directory. In the global __security-config.ini__, the configuration content must be placed between the following delimiters:
 * @BEGIN-MODULE_NAME
 * @END-MODULE_NAME
 
