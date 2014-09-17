@@ -134,67 +134,13 @@ If the property __security.automaticServiceSetup__ is set to true, users can see
 ## Management Console Permissions
 For using the security-management application, users need to have a permission called `admin:user_mgmt_general`. This means that without this permission the user doesn't have access to the functionality of the security management application. The list of other service-specific permissions is provided in the table below.
 
-<TABLE style="width:80%" CELLPADDING=2 CELLSPACING=0>
-		<COL WIDTH="50%">
-		<COL WIDTH="50%">
-		<TR VALIGN=TOP>
-			<TD WIDTH="50%" BGCOLOR="#aba694" STYLE="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0.04in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in">
-				<P ALIGN=CENTER>Name</P>
-			</TD>
-			<TD WIDTH="50%" BGCOLOR="#aba694" STYLE="border: 1px solid #000000; padding: 0.04in">
-				<P ALIGN=CENTER>Description</P>
-			</TD>
-		</TR>
-		<TR VALIGN=TOP>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in">
-				<P><FONT COLOR="#8a3e3e"><I>admin:delete_role:SERVICE_NAME</I></FONT></P>
-			</TD>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in">
-				<P>Permission for deleting roles for service 'SERVICE_NAME'</P>
-			</TD>
-		</TR>
-		<TR VALIGN=TOP>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in">
-				<P><FONT COLOR="#8a3e3e"><I>admin:create_role:SERVICE_NAME</I></FONT></P>
-			</TD>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in">
-				<P>Permission for creating new roles for service 'SERVICE_NAME'</P>
-			</TD>
-		</TR>
-<TR VALIGN=TOP>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in">
-				<P><FONT COLOR="#8a3e3e"><I>admin:grant_role:SERVICE_NAME</I></FONT></P>
-			</TD>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in">
-				<P>Permission for granting/revoking roles to users for service
-				'SERVICE_NAME'</P>
-			</TD>
-		</TR>
-<TR VALIGN=TOP>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in">
-				<P><FONT COLOR="#8a3e3e"><I>admin:create_permission:SERVICE_NAME</I></FONT></P>
-			</TD>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in">
-				<P>Permission for creating new permissions for service
-				'SERVICE_NAME'</P>
-			</TD>
-		</TR>
-		<TR VALIGN=TOP>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in">
-				<P><FONT COLOR="#8a3e3e"><I>admin:delete_permission:SERVICE_NAME</I></FONT></P>
-			</TD>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in">
-				<P>Permission for deleting permissions for service
-				'SERVICE_NAME'</P>
-			</TD>
-		</TR>
-		<TR VALIGN=TOP>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in">
-				<P><FONT COLOR="#8a3e3e"><I>admin:user_mgmt:SERVICE_NAME</I></FONT></P>
-			</TD>
-			<TD WIDTH="50%" STYLE="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in">
-				<P>User management permission for service 'SERVICE_NAME'</P>
-			</TD>
-		</TR>
-	</TABLE>
+|Name|Description|
+|----------------------------------------------|---------------------------------------|
+| _admin:delete_role:SERVICE_NAME_ |Permission for deleting roles for service 'SERVICE_NAME'|
+| _admin:create_role:SERVICE_NAME_ |Permission for creating new roles for service 'SERVICE_NAME'|
+| _admin:grant_role:SERVICE_NAME_ |Permission for granting/revoking roles to users for service 'SERVICE_NAME'|
+| _admin:create_permission:SERVICE_NAME_ |Permission for creating new permissions for service 'SERVICE_NAME'|
+| _admin:delete_permission:SERVICE_NAME_ |Permission for deleting permissions for service 'SERVICE_NAME'|
+| _admin:user_mgmt:SERVICE_NAME_ |User management permission for service 'SERVICE_NAME'|
+
 For example, if you want to grant all permissions to user _openiotuser_ to manage roles and permissions for service _openiot-security-manager-app_, you can create a role _user-manager_ in service _openiot-security-manager-app_ and add the above permissions to this role. Then assign this role to _openiotuser_. Note that __SERVICE_NAME__ in the above permissions must be replaced by _openiot-security-manager-app_.
