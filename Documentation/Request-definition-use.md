@@ -1,6 +1,6 @@
 # Request definition manual
 
-## Login or register
+## Login
 In order to use the request definition UI, a valid openIoT account is required. When the user first launches the request definition UI they will be automatically redirected to a login screen.
 After a successful login, the user will be redirected to the main application UI.
 
