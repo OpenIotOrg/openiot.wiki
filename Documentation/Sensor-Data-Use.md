@@ -34,3 +34,27 @@ Now you are ready to use this library from the Other OpenIoT modules.
 
 The LSM API is used by the Scheduler, SDUM and X-GSN. In order to communicate with your LSM server side, please attach the LSM API into your project’s library and follow the examples mentioned in Developer-Manual section (3.3.2.1) to insert and retrieve OpenIoT data from LSM server.  
 
+## Security Configuration
+### Service
+In order to use the LSM server, a REST service must be created for it. When the OpenIoT graph is initialized, a REST service is created for the LSM with the following key and secret as defined in the _security-cinfig.ini_ in the section delimited by _@BEGIN-lsm-server_ and _@END-lsm-server_:
+
+ * casOauthClient.key=lsm-server
+ * casOauthClient.secret=lsm-server.secret
+
+
+### Permissions
+
+
+| Permission | Description|
+|-----------------------------------|------------------------------|
+| "lsm-light.server.main:addSensor" | add new sensors to lsm server|
+| "lsm-light.server.main:addTriples" | insert triples into server|
+
+### Roles
+The role "xgsn-role" is created upon initialization of the OpenIoT graph for the XGSN service on the LSM service. The permission "lsm-light.server:all" is assigned to this role.
+
+### User
+Upon initialization of the OpenIoT graph, a default user is created for the LSM Server as defined in the _openiot.properties_:
+
+* security.initialize.lsmserver.username=lsmuser
+* security.initialize.lsmserver.password=lsmuserpass
