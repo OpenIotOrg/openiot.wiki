@@ -43,12 +43,17 @@ In order to use the LSM server, a REST service must be created for it. When the 
 
 
 ### Permissions
-
+The following permissions are created upon initialization of the OpenIoT graph for the LSM Server.
 
 | Permission | Description|
 |-----------------------------------|------------------------------|
-| "lsm-light.server.main:addSensor" | add new sensors to lsm server|
-| "lsm-light.server.main:addTriples" | insert triples into server|
+| "lsm-light.server.main:addSensor" | add new sensors |
+| "lsm-light.server.main:addTriples" | insert triples|
+| "lsm-light.server.main:updateSensorData" | add new sensor reading|
+| "lsm-light.server.main:getSensor" | retrieve sensor|
+| "lsm-light.server.main:delSensor" | delete sensor|
+| "lsm-light.server.main:delReading" | delete sensor reading|
+| "lsm-light.server.main:delTriples" | delete triples|
 
 ### Roles
 The role "xgsn-role" is created upon initialization of the OpenIoT graph for the XGSN service on the LSM service. The permission "lsm-light.server:all" is assigned to this role.
