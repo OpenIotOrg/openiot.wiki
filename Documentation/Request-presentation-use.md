@@ -1,6 +1,6 @@
 # Request presentation manual
 ## Login
-In order to use the request presentation UI, a valid OpenIoT account is required. When the user first launches the request presentation UI they will be automatically redirected to a log-in screen. After a successful log-in or registration, the user will be redirected to the main application UI.
+In order to use the request presentation UI, a valid OpenIoT account is required. When the user first launches the request presentation UI they will be automatically redirected to a log-in screen. After a successful log-in, the user will be redirected to the main application UI.
 
 <p align="center">
 [<align="center"><img src="Documentation/images/request-presentation/00-please-login.png" width="300">](Documentation/images/request-presentation/00-please-login.png)
@@ -56,3 +56,17 @@ This is a special node that works as a generic sink. It allows the user to defin
 
 <p align="center">
 [<align="center"><img src="Documentation/images/request-presentation/06-passthrough-widget.png" width="500">](Documentation/images/request-presentation/06-passthrough-widget.png) 
+
+# Security Configuration
+## Service
+For using the Request Presentation application a service must have been created for it. When the OpenIoT graph is initialized, a service is created for the Request Presentation with the following address, key and secret as defined in the _openiot.properties_:
+
+ * security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation
+ * security.initialize.reqPres.secret=requestPresentationUI-secret
+ * security.initialize.reqPres.key=requestPresentationUI
+
+## Permissions
+Currently, for using the application, no permissions are needed for the user on the request definition service. However, the user must have the permission "\*" on the SD&UM service.
+
+## Configuration
+The security configuration for the Request Presentation application is located in `security-config.ini` in the JBoss configuration directory. The configuration content is delimited by _@BEGIN-requestPresentation_ and _@END-requestPresentation_.
