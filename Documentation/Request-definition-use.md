@@ -239,3 +239,17 @@ This node allows us to select observation data between two absolute dates. This 
 * From date: The earliest date to select observations from.
 * To date: The latest date to select observations from.
 
+# Security Configuration
+## Service
+For using the Request Definition application a service must have been created for it. When the OpenIoT graph is initialized, a service is created for the Request Definition with the following address, key and secret as defined in the _openiot.properties_:
+
+ * security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
+ * security.initialize.reqDef.secret=requestDefinitionUI-secret
+ * security.initialize.reqDef.key=requestDefinitionUI
+
+
+## Permissions
+Currently, for using the application, no permissions are needed for the user on the request definition service. However, the user must have the permission "\*" on the scheduler service.
+
+## Configuration
+The security configuration for the Request Definition application is located in `security-config.ini` in the JBoss configuration directory. The configuration content is delimited by _@BEGIN-requestDefinition_ and _@END-requestDefinition_.
