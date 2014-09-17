@@ -1,11 +1,8 @@
 # Request definition manual
 
 ## Login or register
-In order to use the request definition UI, a valid openIoT account is required. When the user first launches the request definition UI they will be automatically redirected to a login screen. At this point, users may either login using their email and password credentials or register for a new account.
-After a successful login or registration, the user will be redirected to the mail application UI.
-
-<p align="center">
-[<align="center"><img src="Documentation/images/request-definition/00-login-or-register.png" width="300">](Documentation/images/request-definition/00-login-or-register.png) 
+In order to use the request definition UI, a valid openIoT account is required. When the user first launches the request definition UI they will be automatically redirected to a login screen.
+After a successful login, the user will be redirected to the main application UI.
 
 ## UI overview
 
