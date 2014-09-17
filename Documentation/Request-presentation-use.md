@@ -2,8 +2,7 @@
 ## Login
 In order to use the request presentation UI, a valid OpenIoT account is required. When the user first launches the request presentation UI they will be automatically redirected to a log-in screen. After a successful log-in, the user will be redirected to the main application UI.
 
-<p align="center">
-[<align="center"><img src="Documentation/images/request-presentation/00-please-login.png" width="300">](Documentation/images/request-presentation/00-please-login.png)
+
 
 ## The application menus
 ### File menu
@@ -66,7 +65,7 @@ For using the Request Presentation application a service must have been created 
  * security.initialize.reqPres.key=requestPresentationUI
 
 ## Permissions
-Currently, for using the application, no permissions are needed for the user on the request definition service. However, the user must have the permission "\*" on the SD&UM service.
+Currently, for using the application, no permissions are needed for the user on the request definition service. However, the user must have the permission "\*" on the Scheduler and SD&UM services.
 
 ## Configuration
 The security configuration for the Request Presentation application is located in `security-config.ini` in the JBoss configuration directory. The configuration content is delimited by _@BEGIN-requestPresentation_ and _@END-requestPresentation_.
