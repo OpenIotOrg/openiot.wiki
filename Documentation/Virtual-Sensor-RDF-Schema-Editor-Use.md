@@ -91,3 +91,23 @@ On clicking the register button, the following operation occur
 2. A check if performed to see if a sensor with same name exists
 3. The sensor instance is registered with LSM
 4. A sensor ID from LSM is then stored locally in the metadata file along with the other user defined sensor instance descriptions
+
+A sample .metadata file is shown below
+
+`
+sensorName=demo-weatherstation
+source="http://localhost:22001"
+sourceType=gsn
+sensorType="http://openiot.eu/ontology/ns/WeatherStation"
+information=Demo CSIRO Weather Station
+author=csiro
+feature="demoweather"
+fields="humidity,temp"
+field.humidity.propertyName="http://services.openiot.eu/Humidity"
+field.humidity.unit="percent"
+field.temp.propertyName="http://services.openiot.eu/AirTemperature"
+field.temp.unit="C"
+latitude="-35.28"
+longitude="149.124"
+sensorID="http://lsm.deri.ie/resource/8612012388363"
+`
