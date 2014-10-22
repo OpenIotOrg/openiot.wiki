@@ -38,7 +38,7 @@
    * [[Request-Presentation]]
       * [[Use|Request-Presentation-Use]]
       * [[Develop|Request-Presentation-Develop]]
-   * [[Virtual Sensor Schema Editor|Virtual-Sensor-RDF-Schema-Editor]]
+   * [[Sensor Schema Editor|Sensor-Schema-Editor]]
       * [[Use|Virtual-Sensor-RDF-Schema-Editor-Use]]
       * [[Develop|Virtual-Sensor-RDF-Schema-Editor-Develop]]
    * [[Management, Monitoring & Editors]]
