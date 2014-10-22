@@ -1,17 +1,20 @@
 ## System requirements
-All you need to run this project is Java 7.0 (Java SDK 1.7), JBoss AS 7.1.X and the LD4Sensor Server
+All you need to run the Schema Editor is Java 7.0 (Java SDK 1.7), JBoss AS 7.1.X and a deployed version of OpenIoT LSM-Light and Security modules
+
 ## Prerequisite
-LD4Sensors Server. The LD4Sensor server is the linked data for sensor server that converts the inputs from the user into equivallent RDF specifications. Please refer to LD4Sensor documentation on how to run the LD4Sensor server.
+LSM-Light (client and server)
+OpenIoT CAS (Security Modules)
+
 ## Deployment/Undeployment
 _JBoss AS 7.1.X_
 
-_Deploy_: To deploy the RDF Schema Editor on JBoss AS 7.X, copy the sensorschema.war to the server's standalone/deployments directory.
-_Undeploy_: To undeploy the application, you need to remove the .deployed marker file that is generated upon successful deployment of the RDF Schema Editor module.
+_Deploy_: To deploy the Schema Editor on JBoss AS 7.X, copy the ui.schemaeditor.war to the server's standalone/deployments directory.
+_Undeploy_: To undeploy the application, you need to remove the .deployed marker file that is generated upon successful deployment of the Schema Editor module.
 
 You can find more detailed directions on deploying application on JBoss AS7 [here](https://docs.jboss.org/author/display/AS7/Application+deployment).
 
 ## Running the software
 Please open the following link in your favourite web browser.
-http://localhost:8080/sensorschema/index.html
+http://localhost:8080/ui.schemaeditor/
 
-Once the required information is keyed in (default values are pre-filled), click the submit button to obtain the sensor schema in the requested format.
+This will re-direct to the OpenIoT security module. If you are using the VDK, you can trial the Schema Editor using the credentials openiot/openiot.
