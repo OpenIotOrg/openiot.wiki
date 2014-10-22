@@ -29,7 +29,7 @@ The landing page is a navigator page for
 ### Sensor Type Editor
 The sensor type editor is used to create new sensor classes which will be automatically stored as an extension to the OpenIoT ontology in LSM server. Below is a screenshot of the sensor type editor with a sample sensor description
 
-[<img src="Documentation/images/schemaeditor/Editor1.png" width="450">](Documentation/images/schemaeditor/Editor1.png)
+[<img src="Documentation/images/schemaeditor/Editor1.png" width="650">](Documentation/images/schemaeditor/Editor1.png)
 
 #### Properties
 * Sensor Type Name: The name of the new sensor class the user wishes to create (E.g. WeatherStation, SoilMoistureSensor)
@@ -51,7 +51,7 @@ The sensor type editor is used to create new sensor classes which will be automa
 ### Sensor Instance Editor
 The sensor instance editor is used to define new instances of a specific sensor type (either defined by the user or by other users). The screenshot below presents a sample of sensor instance editor.
 
-![](Documentation/images/schemaeditor/Editor2.png)
+[<img src="Documentation/images/schemaeditor/Editor2.png" width="650">](Documentation/images/schemaeditor/Editor2.png)
 
 #### Properties
 * Sensor Types Registered: This drop down will display the list of sensor types already registered with the OpenIoT system.
