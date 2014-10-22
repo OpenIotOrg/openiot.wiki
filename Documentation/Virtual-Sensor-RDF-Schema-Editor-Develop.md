@@ -69,6 +69,6 @@ Right click on the “ui.schemaeditor” project and choose Run As>Maven Build�
 Insert the following to:
 
 * _Goals: jboss-as:undeploy_
-* _Click the Run button (the JBoss Server should be already running). _
+* _Click the Run button (the JBoss Server should be already running)._
 
 The project will automatically be undeployed from the JBoss AS running instance. From now on this configuration should be available at the Eclipse Run Configurations under Maven Build.
