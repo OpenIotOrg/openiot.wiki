@@ -31,6 +31,7 @@ The sensor type editor is used to create new sensor classes which will be automa
 
 ![](Documentation/images/schemaeditor/Editor1.png)
 
+#### Properties
 * Sensor Type Name: The name of the new sensor class the user wishes to create (E.g. WeatherStation, SoilMoistureSensor)
 
 * Add Observed Property: This will allow a observed property to be attached to the sensor. On click the icon, a add new property window will appear.
@@ -39,5 +40,37 @@ The sensor type editor is used to create new sensor classes which will be automa
    * Accuracy: The accuracy is a string value. The application is responsible to convert the accuracy value to corresponding domain specific knowledge
    * Frequency: The frequency is a string value. The application is responsible to convert the frequency value to corresponding domain specific knowledge
 
+#### Usage
+
+1. Fill the corresponding value (using the above descriptions)
+2. Ensure the page does not report any errors e.g. incomplete field, incorrect data format etc
+3. Click the Generate Description button. Ensure a RDF description is displayed in the Generated RDF Output Section.
+4. Click on Register Sensor Type
+5. If no error occurred, you will see a success message
+
+### Sensor Instance Editor
+The sensor instance editor is used to define new instances of a specific sensor type (either defined by the user or by other users). The screenshot below presents a sample of sensor instance editor.
 
 ![](Documentation/images/schemaeditor/Editor2.png)
+
+#### Properties
+* Sensor Types Registered: This drop down will display the list of sensor types already registered with the OpenIoT system.
+* Sensor Name: Name of the sensor instance (e.g. openiot_demo_weatherstation).
+<br /> _Note: Use _ for text separation
+* Author/Owner: The owner of the sensor
+<br /> _Note: The owner has to be a single string without any spaces or special character. This is currently a limitation which will be fixed in the next release_
+* Description: Description of the sensor. This can be a freeform text.
+* Source URL: This is the URL of the data source. E.g. if it is GSN, it will be http://localhost:22001
+* Source Type: The type of the source which produces data. For e.g. when using GSN to push data into OpenIoT, the source type will be GSN
+* Feature of Interest: A relation between an observation and the entity whose quality was observed. For example, in an observation of the weight of a person, the feature of interest is the person and the quality is weight. (http://www.w3.org/2005/Incubator/ssn/ssnx/ssn#featureOfInterest)
+* Observed Properties: These fields will be auto generated and is dependent on the sensor type which was defined earlier.
+   * Unit of Measurement: Defines the measurement unit for the property. E.g. C for temperature.
+   * XGSN Field Name: This is a very important field as it maps the sensor observation to the XGSN fields defined in the XGSN *.xml file and the wrapper. Use the same field name when defining the XGSN XML file. A sample of the XML file is shown below
+`        
+<output-structure>
+   <field name="temp" type="double" />
+   <field name="humidity" type="double" />
+</output-structure>
+`
+
+#### Usage
