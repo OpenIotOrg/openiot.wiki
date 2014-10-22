@@ -66,11 +66,28 @@ The sensor instance editor is used to define new instances of a specific sensor 
 * Observed Properties: These fields will be auto generated and is dependent on the sensor type which was defined earlier.
    * Unit of Measurement: Defines the measurement unit for the property. E.g. C for temperature.
    * XGSN Field Name: This is a very important field as it maps the sensor observation to the XGSN fields defined in the XGSN *.xml file and the wrapper. Use the same field name when defining the XGSN XML file. A sample of the XML file is shown below
+
 `        
 <output-structure>
    <field name="temp" type="double" />
    <field name="humidity" type="double" />
 </output-structure>
 `
+#### Usage: Create and Register a new Sensor Instance
+1. Select the sensor type for which an instance needs to be created
+2. Click the View Sensor Description Button
+3. Verify if the sensor instance you wish to create matches the sensor type definition
+4. If so click the Create Sensor Instance Button
+5. Fill all the necessary field
+6. Ensure the page does not display any errors e.g. invalid data format, empty field etc
+7. Click the Register Sensor Instance
+8. If the registration is successful, you will see a success message. 
+9. A new "Download XGSN Metadata" Button will appear
+10. Click on this to download the _sensorname.metatdata_ file.
+11. Save this file under the XGSN virtual director folder
 
-#### Usage
+On clicking the register button, the following operation occur
+1. The sensor instance input is verified for consistency
+2. A check if performed to see if a sensor with same name exists
+3. The sensor instance is registered with LSM
+4. A sensor ID from LSM is then stored locally in the metadata file along with the other user defined sensor instance descriptions
