@@ -34,10 +34,10 @@ The sensor type editor is used to create new sensor classes which will be automa
 * Sensor Type Name: The name of the new sensor class the user wishes to create (E.g. WeatherStation, SoilMoistureSensor)
 
 * Add Observed Property: This will allow a observed property to be attached to the sensor. On click the icon, a add new property window will appear.
-*    Property Name: Name of the observed property (e.g. http://services.openiot.eu/AirTemperature)
-* _Note: The Property Name must be a URL_
-*    Accuracy: The accuracy is a string value. The application is responsible to convert the accuracy value to corresponding domain specific knowledge
-*    Frequency: The frequency is a string value. The application is responsible to convert the frequency value to corresponding domain specific knowledge
+   * Property Name: Name of the observed property (e.g. http://services.openiot.eu/AirTemperature)
+   _Note: The Property Name must be a URL_
+   * Accuracy: The accuracy is a string value. The application is responsible to convert the accuracy value to corresponding domain specific knowledge
+   * Frequency: The frequency is a string value. The application is responsible to convert the frequency value to corresponding domain specific knowledge
 
 
 ![](Documentation/images/schemaeditor/Editor2.png)
