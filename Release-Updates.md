@@ -21,11 +21,11 @@
 * LSM-Light with security support provided as a service from DERI premises currently for testing purposes.
 * Support of LSM-Light to the cloud (tested in Amazon cloud).
 * Added Maven support to all OpenIoT modules. 
-* Added Maven parent project support for centralized control of the building/install process. This solves issue #5 [5](https://github.com/OpenIotOrg/openiot/issues/5).
+* Added Maven parent project support for centralized control of the building/install process. This solves issue [#5](https://github.com/OpenIotOrg/openiot/issues/5).
 * Packaging of the complete OpenIoT platform (for use and development) to an [Oracle Virtual Box for distribution](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-061).
 
 #### Other Bug Fixes:
-* XGSN publish to LSM reads from lsm-config instead of sensor metadata file #49 (https://github.com/OpenIotOrg/openiot/issues/49)
-–	SecurityIntegration: security management web-app uses hardcoded security server url #74 (https://github.com/OpenIotOrg/openiot/issues/74 )
-–	Bug loading the filed names XGSN can't push data #78 (https://github.com/OpenIotOrg/openiot/issues/78 )
-–	LSM-XGSN: can't push data #80 (requirement for sensor type update identification in LSM-Client) (https://github.com/OpenIotOrg/openiot/issues/80 )
+* XGSN publish to LSM reads from lsm-config instead of sensor metadata file. This solves issue [#49](https://github.com/OpenIotOrg/openiot/issues/49).
+* SecurityIntegration: security management web-app uses hard-coded security server url. This solves issue [#74](https://github.com/OpenIotOrg/openiot/issues/74).
+* Bug loading the filed names XGSN can't push data. This solves issue [#78](https://github.com/OpenIotOrg/openiot/issues/78).
+* LSM-XGSN: can't push data  (requirement for sensor type update identification in LSM-Client). This solves issue [#80](https://github.com/OpenIotOrg/openiot/issues/80).
