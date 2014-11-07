@@ -6,7 +6,7 @@
    * [QoS manager](https://github.com/OpenIotOrg/openiot/wiki/QoS-Manager)
    * [CUPUS](https://github.com/OpenIotOrg/openiot/wiki/CUPUS)
 * [Security module](https://github.com/OpenIotOrg/openiot/wiki/Security-Use-Console) development (CAS) and integration into the platform.   
-* [Schema Editor & LD4S](https://github.com/OpenIotOrg/openiot/wiki/Virtual-Sensor-RDF-Schema-Editor) redesign development and integration into the platform for handling sensor types . 
+* [Schema Editor & LD4S](https://github.com/OpenIotOrg/openiot/wiki/Sensor-Schema-Editor) redesign development and integration into the platform for handling sensor types . 
 
 #### Enhancements & bug-fixes:
 * Updated OpenIoT ontology
