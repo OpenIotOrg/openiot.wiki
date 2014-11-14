@@ -4,11 +4,11 @@ If you'd like to be listed here, please contact OpenIoT [info](mailto:info@openi
 
 ### Who has deployed OpenIoT?
 
-* [NATIONAL UNIVERSITY OF IRELAND, GALWAY - DERI](http://www.deri.ie/)
-* [RESEARCH AND EDUCATION LABORATORY IN INFORMATION TECHNOLOGIES - AIT](http://www.ait.gr/)
-* [ECOLE POLYTECHNIQUE FEDERALE DE LAUSANNE - EPFL](http://www.epfl.ch/index.en.html)
-* [FRAUNHOFER-GESELLSCHAFT ZUR FOERDERUNG DER ANGEWANDTEN FORSCHUNG E.V - IOSB](http://www.fraunhofer.de/en.html)
-* [ELECTRONIC SYSTEMS AND SOFTWARE APPLLICATIONS S.A. - SENSAP SA](http://www.sensap.eu/sensap-microsystems/en/Home)
+* [National University of Ireland - DERI](http://www.deri.ie/)
+* [Athens Information Technology - AIT](http://www.ait.gr/)
+* [Ecole Polytechnique Federale De Lausanne - EPFL](http://www.epfl.ch/index.en.html)
+* [Fraunhofer - IOSB](http://www.fraunhofer.de/en.html)
+* [SENSAP S.A.](http://www.sensap.eu/sensap-microsystems/en/Home)
 * [ACROSSLIMITS - AL](http://www.acrosslimits.com/)
-* [COMMONWEALTH SCIENTIFIC AND INDUSTRIAL RESEARCH ORGANISATION - CSIRO](http://www.csiro.au/)
-* [University of Zagreb Faculty of Electrical Engineering and Computing - UNIZG-FER](http://www.fer.unizg.hr/en)
+* [CSIRO](http://www.csiro.au/)
+* [University of Zagreb - UNIZG-FER](http://www.fer.unizg.hr/en)
