@@ -12,3 +12,4 @@ If you'd like to be listed here, please contact OpenIoT [info](mailto:info@openi
 * [ACROSSLIMITS - AL](http://www.acrosslimits.com/)
 * [CSIRO](http://www.csiro.au/)
 * [University of Zagreb - UNIZG-FER](http://www.fer.unizg.hr/en)
+* [INRIA France](https://www.inria.fr/en)
