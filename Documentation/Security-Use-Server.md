@@ -16,6 +16,8 @@ Assume that you store the required SSL files in a path YOUR_SSL_DIR_PATH (e.g., 
 2. Run `cd YOUR_SSL_DIR_PATH`
 3. Run `keytool -genkey -alias jbosskey -keypass <password> -keyalg RSA -keystore server.keystore` 
 Use "localhost" as Common Name [as answer to "What is your first and last name?"]. If you are deploying on a server, use the DNS name of the server instead of "localhost".
+If you are deploying on a server with public IP (no DNS), use ip address as Common Name [as answer to "What is your first and last name?"]. Also add the following command to the keytool -genkey
+`-ext san=ip:10.0.0.1'
 4. Run `keytool -export -alias jbosskey -keypass <password> -file server.crt -keystore server.keystore`
 5. Run `keytool -import -alias jbosscert -keypass <password> -file server.crt -keystore server.keystore` Ignore the warning!
 6. In `$jboss-home/standalone/configuration/standalone.xml` add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
