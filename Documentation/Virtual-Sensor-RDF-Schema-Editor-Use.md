@@ -123,7 +123,7 @@ security.initialize.schemaEditor.key=schemaEditor
 
 ## Permissions
 
-Currently, for using the application, the user will need the Create Sensor Type and Create Sensor Instance permission. The user must also have permission to perform operations on LSM service.
+Currently, for using the application, the user will need the createSensor and createSensorInstance permissions. The user must also have permission to perform operations on LSM service.
 
 ## Configuration
 
