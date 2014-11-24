@@ -111,3 +111,20 @@ latitude="-35.28"
 longitude="149.124"
 sensorID="http://lsm.deri.ie/resource/8612012388363"
 `
+
+
+Security Configuration Service
+
+For using the Schema Editor application a service must have been created for it. When the OpenIoT graph is initialized, a service is created for the Schema Editor with the following address, key and secret as defined in the openiot.properties:
+
+security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor
+security.initialize.schemaEditor.secret=schemaEditor-secret
+security.initialize.schemaEditor.key=schemaEditor
+
+Permissions
+
+Currently, for using the application, the user will need the Create Sensor Type and Create Sensor Instance permission. The user must also have the suitable permission to store data into LSM.
+
+Configuration
+
+The security configuration for the Schema Editor application is located in security-config.ini in the JBoss configuration directory. The configuration content is delimited by @BEGIN-schemaEditor and @END-schemaEditor.
