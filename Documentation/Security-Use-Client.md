@@ -152,7 +152,7 @@ for (RegisteredService registeredService : services) {
 `AccessControlUtil.getInstance().getOAuthorizationCredentials()` returns an instance of `OAuthorizationCredentials` that contains the _userId_ and _accessToken_ of the authenticated user, and the _clientId_ of the web application. 
 
 ### Logging out
-For logging out the user, simply use the URL `BASE_APP_URL/logout`, where __BASE_APP_URL__ is the root URL of your web application. This will invalidate the user session managed by Shiro, but does not invalidate the CAS token. Furthermore, Logging out of CAS does not invalidate the current user session managed by Shiro. Therefore, it is necessary to always explicitly log out the user by using the logout URL.
+For logging out the user, simply use the URL `BASE_APP_URL/logout`, where *BASE_APP_URL* is the root URL of your web application. This will invalidate the user session managed by Shiro, but does not invalidate the CAS token. Furthermore, Logging out of CAS does not invalidate the current user session managed by Shiro. Therefore, it is necessary to always explicitly log out the user by using the logout URL.
 
 ### Tag libraries
 A set of JSP and JSF tag libraries are provided to facilitate using authentication and authorization in OpenIoT applications. We explain how to use JSF taglib here. Using JSP taglib is similar.
