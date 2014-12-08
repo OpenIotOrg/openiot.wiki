@@ -1,4 +1,7 @@
 =INTERGRATION ENVIORMENT SETUP=
+
+=New setup instructions for OpenIoT Release v0.6.1 available [here][Developer Setup Instructions Eclipse OpenIoT v0.6.1]=
+
 ==Source code location==
 * [https://github.com/OpenIotOrg/openiot https://github.com/OpenIotOrg/openiot]
 ==Documentation==
