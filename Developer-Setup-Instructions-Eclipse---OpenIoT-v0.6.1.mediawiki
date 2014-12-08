@@ -256,14 +256,9 @@ Sample <nowiki>openiot.pr</nowiki>operties and <nowiki>security.in</nowiki>i fil
 
 
 
-<center>'''<nowiki>openiot.pr</nowiki>operties'''</center>
+openiot.properties
 
-{| class="prettytable"
-|-
-|
-
-
-<nowiki>#######################################################################</nowiki>
+`<nowiki>#######################################################################</nowiki>
 
 <nowiki># IDE Navigation Properties</nowiki>
 
@@ -493,12 +488,6 @@ Sample <nowiki>openiot.pr</nowiki>operties and <nowiki>security.in</nowiki>i fil
 
 <nowiki>security.initialize.xgsn.se</nowiki>cret=<nowiki>xgsn.se</nowiki>cret
 
-
-
-
-
-
-
 <nowiki>#webapp name:key:secret:display name</nowiki>
 
 <nowiki>security.demoWebappServices=[ui.requestDefinition:requestDefinitionUI:requestDefinitionUI-secret:RequestDefinition][ui.requestPresentation:requestPresentationUI:requestPresentationUI-secret:RequestPresentation]</nowiki>
@@ -506,9 +495,6 @@ Sample <nowiki>openiot.pr</nowiki>operties and <nowiki>security.in</nowiki>i fil
 <nowiki>#comma separated service keys for REST services and webapp name for web application</nowiki>
 
 <nowiki>security.de</nowiki>moServices=scheduler,sdum,<nowiki>ui.re</nowiki>questDefinition,<nowiki>ui.re</nowiki>questPresentation
-
-
-
 
 
 <nowiki># CAS properties</nowiki>
@@ -601,9 +587,7 @@ Sample <nowiki>openiot.pr</nowiki>operties and <nowiki>security.in</nowiki>i fil
 
 <nowiki>qos.lo</nowiki>gWriting = true
 
-
-
-|}
+`
 
 
 <center>'''<nowiki>security.in</nowiki>i'''</center>
