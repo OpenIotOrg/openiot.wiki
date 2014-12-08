@@ -1,4 +1,4 @@
-New setup instructions for OpenIoT Release v0.6.1 available [here][Developer Setup Instructions Eclipse OpenIoT v0.6.1]
+New setup instructions for OpenIoT Release v0.6.1 available https://github.com/OpenIotOrg/openiot/wiki/Developer-Setup-Instructions-Eclipse---OpenIoT-v0.6.1
 
 =INTERGRATION ENVIORMENT SETUP=
 
