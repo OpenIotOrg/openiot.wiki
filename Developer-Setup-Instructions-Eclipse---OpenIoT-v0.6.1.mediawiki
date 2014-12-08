@@ -288,15 +288,13 @@ The first component setup was xGSN. This was to ensure that there was sensor dat
 * [https://github.com/OpenIotOrg/openiot/wiki/X-GSN-Use https://github.com/OpenIotOrg/openiot/wiki/X-GSN-Use]
 ===LSM configuration properties ===
 
-Update the X-GSN <nowiki>application.co</nowiki>nf file under modules/x-gsn/src/resources as below
+Update the X-GSN <nowiki>application.co</nowiki>nf file under modules/x-gsn/src/main/resources as below
 
 
 
 Note: The graph information in the <nowiki>application.co</nowiki>nf must be identical to the graph information in the <nowiki>openiot.pr</nowiki>operties file.
 
-
-
-<center>'''Figure 2. LSM Configuration properties'''</center>
+https://github.com/OpenIotOrg/openiot/blob/develop/modules/x-gsn/src/main/resources/application.conf
 
 ===Creating virtual sensor metadata file===
 
@@ -312,9 +310,7 @@ The schema editor will register the sensor with LSM and provide the user with a 
 
 There are many sample XML files in the xGSN folder under the LSM directory. Below is a sample XML file that connects to a CSV wrapper to read data from a CSV file.
 
-
-
-<center>''''''Figure 3. Virtual Sensor Description'''</center>
+https://github.com/OpenIotOrg/openiot/blob/develop/modules/x-gsn/virtual-sensors/LSM/opensense_1.xml
 
 ===Running xGSN from Command Prompt===
 
@@ -342,13 +338,7 @@ Register user – will register a new user with LSM (the new user will be stored
 
 Login – the second register user section will test if a user is valid by authenticating the user against LSM.
 
-Oamo and Osmo – These functions are used to get rdf information of users and services from the LSM store. More details on this needs to be updated by  Nikos.
-
-[[image:Picture 84|505x340px]]
-
-<center>'''Figure 10. Scheduler client'''</center>
-
-
+Oamo and Osmo – These functions are used to get rdf information of users and services from the LSM store. 
 
 ==sDUM==
 
@@ -367,12 +357,6 @@ Welcome – will test if the <nowiki>sdum.co</nowiki>re service has been success
 Poll – the poll for service will take a service id and get the rdf data related to the service id 
 
 '''note: currently, there is no way to find the service id when using the user interfaces. The scheduler API if used directly without the request definition ui can provide the user with service id’s'''
-
-
-
-[[image:Picture 85|600x203px]]
-
-<center>'''Figure 11. Sdum client'''</center>
 
 ==Request Definition==
 
