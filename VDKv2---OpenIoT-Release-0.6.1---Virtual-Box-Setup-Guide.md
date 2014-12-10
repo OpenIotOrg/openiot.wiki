@@ -16,139 +16,44 @@
 
 ## Running OpenIoT Services
 ### Common Setup Configuration
-* The username and password for the VM is located in a instruction.txt file in the downloaded VM Image package.
-* The scripts required to run the OpenIoT services namely Scheduler, SDUM, Request Definition, Request Presentation, LSM Server, xGSN and Virtuoso are located in the Desktop under scripts directory
+* The username and password for the VM and the security settings is located in a instruction to run Openiot VM-Release2 text file in the downloaded VM Image package.
+* The scripts required to run the OpenIoT services namely Scheduler, SDUM, Request Definition, Request Presentation, LSM Server/Client, Security Server/Client/Management, xGSN, Schema Editor and Virtuoso are located in the Desktop under scripts directory
 
-### OpenIoT Property File
-An _openiot.propoerties_ file located in JBOSS configuration folder `/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration` provides the configuration information to OpenIoT services.
+### OpenIoT Property File and secutiry-config.ini File
+An _openiot.propoerties_ and _security-config.ini_ files are located in JBOSS configuration folder 
+
+`/media/openiot/jboss-as-7.1.1.Final/standalone/configuration` provides the configuration information to OpenIoT services.
   
-* The OpenIoT VM determined by the openiot-properties can be deployed in the following run-time configurations 
-  * Run all components locally
-  * Use an existing installation of virtuoso and LSM-Server running on DERI's infrastructure
-
-> Note 1: By using DERI's infrastructure, the OpenIoT Platform will have access to public data pushed by other OpenIoT users to DERI's server.
-
-> Note 2: A local installation is suitable for users who intend to use OpenIoT services within the organisation's network providing complete control over sharing of data to external users.
+The VDK v2 is configured to run a complete local instance of the OpenIoT release code v0.6.1
 
 #### Local Deployment Property File
+openiot.properties
 
+`/media/openiot/jboss-as-7.1.1.Final/standalone/configuration/openiot.properties`
 
-```
-#Scheduler Properties
+security-config.ini
 
-scheduler.core.lsm.openiotMetaGraph=http://openiot.eu/OpenIoT/sensormeta#
-scheduler.core.lsm.openiotDataGraph=http://openiot.eu/OpenIoT/sensordata#
-scheduler.core.lsm.openiotFunctionalGraph=http://openiot.eu/OpenIoT/functionaldata#
-scheduler.core.lsm.access.username=openiot_guest
-scheduler.core.lsm.access.password=openiot
-scheduler.core.lsm.sparql.endpoint=http://localhost:8890/sparql
-scheduler.core.lsm.remote.server=http://localhost:8080/lsm-light.server/
+`/media/openiot/jboss-as-7.1.1.Final/standalone/configuration/security-config.ini`
 
-#Service Delivery & Utility Manager (SD&UM) Properties
-
-sdum.core.lsm.openiotFunctionalGraph=http://openiot.eu/OpenIoT/functionaldata#
-sdum.core.lsm.sparql.endpoint=http://localhost:8890/sparql
-sdum.core.lsm.remote.server=http://localhost:8080/lsm-light.server/
-
-#Request Definition
-
-#Request Presentation
-
-#LSM-LIGHT Properties
-lsm-light.server.connection.driver_class=virtuoso.jdbc4.Driver
-lsm-light.server.connection.url=jdbc:virtuoso://localhost:1111/log_enable=2
-
-lsm-light.server.connection.username=dba
-lsm-light.server.connection.password=dba
-lsm-light.server.minConnection=10
-lsm-light.server.maxConnection=15
-lsm-light.server.acquireRetryAttempts=5
-
-#for local virtuoso instance
-lsm-light.server.localMetaGraph = http://openiot.eu/OpenIoT/sensormeta#
-lsm-light.server.localDataGraph = http://openiot.eu/OpenIoT/sensordata#
-
-```
-#### DERI's Infrastructure-based Deployment Property File
-
-```
-#Scheduler Properties
-
-scheduler.core.lsm.openiotMetaGraph=http://lsm.deri.ie/OpenIoT/guest/sensormeta#
-scheduler.core.lsm.openiotDataGraph=http://lsm.deri.ie/OpenIoT/guest/sensordata#
-scheduler.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/testSchema#
-scheduler.core.lsm.access.username=openiot_guest
-scheduler.core.lsm.access.password=openiot
-scheduler.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
-scheduler.core.lsm.remote.server=http://lsm.deri.ie/lsm-light.server/
-
-#Service Delivery & Utility Manager (SD&UM) Properties
-
-sdum.core.lsm.openiotFunctionalGraph=http://lsm.deri.ie/OpenIoT/testSchema#
-sdum.core.lsm.sparql.endpoint=http://lsm.deri.ie/sparql
-sdum.core.lsm.remote.server=http://lsm.deri.ie/lsm-light.server/
-
-#Request Definition
-
-#Request Presentation
-
-#LSM-LIGHT Properties
-lsm-light.server.connection.driver_class=virtuoso.jdbc4.Driver
-lsm-light.server.connection.url=jdbc:virtuoso://lsm.deri.ie:1111/log_enable=2
-lsm-light.server.connection.username=<database username>
-lsm-light.server.connection.password=<database password>
-lsm-light.server.minConnection=10
-lsm-light.server.maxConnection=15
-lsm-light.server.acquireRetryAttempts=5
-
-#for local virtuoso instance
-lsm-light.server.localMetaGraph = http://lsm.deri.ie/OpenIoT/guest/sensormeta#
-lsm-light.server.localDataGraph = http://lsm.deri.ie/OpenIoT/guest/sensordata#
-```
 ### End User Manual
 For an end-user who would like to use the platform as-is, perform the following steps
 
-1. Make a choice for a local deployment or DERI infrastructure based deployement
-2. Based on step 1 choice, navigate to the folder `/media/openiot/OpenIoT-Dev-Environment/jboss-as-7.1.1.Final/standalone/configuration`
-  * Rename the openiot.properties.local file to openiot.properties if you choose a local setup
-  * Rename the openiot..properties.deri filr to openiot.properties if you choose a DERI's based setup
-3. Open a terminal and navigate to `/home/openiot/Desktop/scripts`
-4. Starting Virtuoso
+1. Open a terminal and navigate to `/home/openiot/Desktop/scripts`
+2. Starting Virtuoso
   * Run the script `./virtuoso_start`
-  * You will see the output as below
-![Virtuoso Screenshot](Documentation/images/virtualbox/vm2.png)
-5. Starting JBOSS
+3. Starting JBOSS
   * Run the script `./jboss_start`
-  * You will see the output as below
-![JBOSS Screenshot](Documentation/images/virtualbox/vm3.png)
+  * You will notice JBOSS is starting. Please ensure JBOSS does not report any errors. If so check the following
+    * Check there is sufficient space in the JBOSS directory
+    * Restart VM and try starting JBOSS again
   * Note: If you start JBOSS without performing step 2, JBOSS will throw exceptions.
-6. Starting xGSN to push data into the OpenIoT system.
+4. Starting xGSN to push data into the OpenIoT system.
   * A virtual sensor is used to configure xGSN with appropriate data sources. Please refer to the [wiki](https://github.com/OpenIotOrg/openiot/wiki/X-GSN) page for more details
-  * Depending on your choice in step 2, navigate to the location `/media/openiot/OpenIoT-Dev-Environment/develop-code-mar2014/openiot/modules/x-gsn/virtual-sensors`
-    * There are two folders namely local-install and deri-install
     * Copy the files in from the directory that corresponds to your setup (Step 2) to the main virtual-sensors directory
-    * These files contain the virtual sensor configuration and the corresponding metadata that describe the sensor. The sample file description are
-      1. Local instance: A weather station sensor located in canberra, australia. The data for the sensor is read from a CSV file stored in xGSN folder under `data`
-      2. DERI instance: A weather station sensor located in Lausanne, Switzerland. The data for this sensor is read from a CSV file stored in the xGSN folder under `data`
+    * Sample dummy virtual sensor configuration is available in the VDK to test the OpenIoT platform. The sample sensors (Drmo_Weatherstation) are in the location /media/openiot/openiot-code/modules/x-gsn/virtual-sensors
+    * The sample virtual sensor configuration and the corresponding metadata that describe the sensor is a weather station sensor located in canberra, australia. The data for the sensor is read from a CSV file stored in xGSN folder under `data`
 
-
-**Note 1: To push xGSN data to a local instance, update the configuration file in the '<xGSN Folder>/conf/lsm_config.properties' with following**
-```
-username=sofiane
-password=sofiane
-metaGraph=http://openiot.eu/OpenIoT/sensormeta#
-dataGraph=http://openiot.eu/OpenIoT/sensordata#
-lsm.server=http://localhost:8080/lsm-light.server/
-
-#DynamicControl
-functionalGraph=http://openiot.eu/OpenIoT/functionaldata#
-endPoint=http://localhost:8890/sparql
-virtualSensorsDir = virtual-sensors
-availableSensorsDir = virtual-sensors/LSM
-dynamicControl=false
-#enter frequency of dynamic sensor control in minutes
-dynamicControlPeriod=5
-
+**Note 1: The xGSN configuration is in a application.conf file under the '<xGSN Folder>/src/main/resources' 
 ```
 
 **Note 2: To push xGSN data to a DERI instance, update the configuration file in the '<xGSN Folder>/conf/lsm_config.properties' with following**
