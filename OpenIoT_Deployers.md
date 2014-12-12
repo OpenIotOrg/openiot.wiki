@@ -14,4 +14,4 @@ If you'd like to be listed here, please contact OpenIoT [info](mailto:info@openi
 * [University of Zagreb - UNIZG-FER](http://www.fer.unizg.hr/en)
 * [INRIA France](https://www.inria.fr/en)
 * [Istabul Technical University](http://www.itu.edu.tr/en/)
-* [Karlsruhe Insitute of Technology](http://www.kit.edu/english/index.php)
+* [Karlsruhe Insitute of Technology - KIT](http://www.kit.edu/english/index.php)
