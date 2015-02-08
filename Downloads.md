@@ -39,6 +39,43 @@
 |       |[commons](https://drive.google.com/file/d/0B84ur6B7f4jpc1RsbXBTY1NaWW8/edit?usp=sharing)            |                         |       |.zip  |2.03     |
 |       |                       |                         |       |      |         |
 
+
+
+### Version 0.6.1
+
+|Version| Module Name           | File Name               | Date  | Type |Size (MB)|
+|-------| ----------------------|-------------------------|-------|------|---------|
+|0.6.1  |Scheduler              |                         |       |      |         |
+|       |[core](https://drive.google.com/file/d/0B84ur6B7f4jpZk9IYzhZU0VBYlE/view?usp=sharing)               |                         |       |.zip  |58.92   |
+|       |[client](https://drive.google.com/file/d/0B84ur6B7f4jpalI3dnJGaF9uX2s/view?usp=sharing)             |                         |       |.zip  |13.02        |
+|       |                       |                         |       |      |         |
+|0.6.1  |SD&UM                  |                         |       |      |         |
+|       |[core](https://drive.google.com/file/d/0B84ur6B7f4jpYWtQOW1SUS10bFk/view?usp=sharing)               |                         |       |.zip  |54.56    |
+|       |[client](https://drive.google.com/file/d/0B84ur6B7f4jpZm9XLXFnNmpxb2M/view?usp=sharing)             |                         |       |.zip  |13.02         |
+|       |                       |                         |       |      |         |
+|0.6.1  |LSM-Light              |                         |       |      |         |
+|       |[server](https://drive.google.com/file/d/0B84ur6B7f4jpb2Rfd1FESGhPWHM/view?usp=sharing)             |                         |       |.zip  |59,24         |
+|       |[client](https://drive.google.com/file/d/0B84ur6B7f4jpeU14MFVQUThMMU0/view?usp=sharing)             |                         |       |.zip  |0.55     |
+|       |                       |                         |       |      |         |
+|0.6.1  |X-GSN                  |                         |       |      |         |
+|       |core               |                         |       |.zip  |90.63         |
+|       |                       |                         |       |      |         |
+|0.6.1  |User Interface         |                         |       |      |         |
+|       |[ideCore](https://drive.google.com/file/d/0B84ur6B7f4jpU3d5eE5JVUxpbWM/view?usp=sharing)            |                         |       |.zip  |9.22      |
+|       |[requestDefinition](https://drive.google.com/file/d/0B84ur6B7f4jpRlo2dVFDc04xN00/edit?usp=sharing)  |                         |       |.zip  |23.86     |
+|       |[requestPresentation](https://drive.google.com/file/d/0B84ur6B7f4jpQTlDZGVBUjhMVjQ/edit?usp=sharing)|                         |       |.zip  |23.58     |
+|       |sensorSchemaEditor |                         |       |.zip  |63.12         |
+|       |                       |                         |       |      |         |
+|0.6.1  |Security                  |                         |       |      |         |
+|       |[server](https://drive.google.com/file/d/0B84ur6B7f4jpdW94RUdUVVJXMk0/view?usp=sharing)            |                         |       |.zip  |     |
+|       | [client](https://drive.google.com/file/d/0B84ur6B7f4jpRjNvN1JzSWdldGM/view?usp=sharing)           |                         |       |.zip  |         |
+|       | [management](https://drive.google.com/file/d/0B84ur6B7f4jpdEdsMF9iWURpbUE/view?usp=sharing)           |                         |       |.zip  |         |
+|       |                       |                         |       |      |         |
+|0.6.1  |Utils                  |                         |       |      |         |
+|       |[commons](https://drive.google.com/file/d/0B84ur6B7f4jpc1RsbXBTY1NaWW8/edit?usp=sharing)            |                         |       |.zip  |2.03     |
+|       |                       |                         |       |      |         |
+
+
 ## Virtual Box
 
 ### Version 0.1.1
