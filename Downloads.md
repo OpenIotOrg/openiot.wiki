@@ -1,11 +1,12 @@
 **[Binaries](https://github.com/OpenIotOrg/openiot/wiki/Downloads#binaries)**
 
 * [Version 0.0.1](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-001)
+* [Version 0.6.1](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-061)
 
 **[Virtual Box](https://github.com/OpenIotOrg/openiot/wiki/Downloads#virtual-box)**
 
 * [Version 0.1.1](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-011)
-* [Version 0.6.1](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-011)
+* [Version 0.6.1](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-061-1)
 
 ---------------------
 
