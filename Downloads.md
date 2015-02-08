@@ -5,6 +5,7 @@
 **[Virtual Box](https://github.com/OpenIotOrg/openiot/wiki/Downloads#virtual-box)**
 
 * [Version 0.1.1](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-011)
+* [Version 0.6.1](https://github.com/OpenIotOrg/openiot/wiki/Downloads#version-011)
 
 ---------------------
 
@@ -58,13 +59,13 @@
 |       |[client](https://drive.google.com/file/d/0B84ur6B7f4jpeU14MFVQUThMMU0/view?usp=sharing)             |                         |       |.zip  |0.55     |
 |       |                       |                         |       |      |         |
 |0.6.1  |X-GSN                  |                         |       |      |         |
-|       |core               |                         |       |.zip  |90.63         |
+|       |[core](https://drive.google.com/file/d/0B84ur6B7f4jpdmxRWVpWdnRVNTA/view?usp=sharing)               |                         |       |.zip  |90.63         |
 |       |                       |                         |       |      |         |
 |0.6.1  |User Interface         |                         |       |      |         |
 |       |[ideCore](https://drive.google.com/file/d/0B84ur6B7f4jpU3d5eE5JVUxpbWM/view?usp=sharing)            |                         |       |.zip  |9.22      |
-|       |[requestDefinition](https://drive.google.com/file/d/0B84ur6B7f4jpRlo2dVFDc04xN00/edit?usp=sharing)  |                         |       |.zip  |23.86     |
-|       |[requestPresentation](https://drive.google.com/file/d/0B84ur6B7f4jpQTlDZGVBUjhMVjQ/edit?usp=sharing)|                         |       |.zip  |23.58     |
-|       |sensorSchemaEditor |                         |       |.zip  |63.12         |
+|       |[requestDefinition](https://drive.google.com/file/d/0B84ur6B7f4jpNDcydTZtdVlDWnM/view?usp=sharing)  |                         |       |.zip  |23.86     |
+|       |[requestPresentation](https://drive.google.com/file/d/0B84ur6B7f4jpS1BOaUhLem12ZzQ/view?usp=sharing)|                         |       |.zip  |23.58     |
+|       |[sensorSchemaEditor](https://drive.google.com/file/d/0B84ur6B7f4jpTnVORGN0ZWk0Q3c/view?usp=sharing) |                         |       |.zip  |63.12         |
 |       |                       |                         |       |      |         |
 |0.6.1  |Security                  |                         |       |      |         |
 |       |[server](https://drive.google.com/file/d/0B84ur6B7f4jpdW94RUdUVVJXMk0/view?usp=sharing)            |                         |       |.zip  |     |
@@ -72,7 +73,8 @@
 |       | [management](https://drive.google.com/file/d/0B84ur6B7f4jpdEdsMF9iWURpbUE/view?usp=sharing)           |                         |       |.zip  |         |
 |       |                       |                         |       |      |         |
 |0.6.1  |Utils                  |                         |       |      |         |
-|       |[commons](https://drive.google.com/file/d/0B84ur6B7f4jpc1RsbXBTY1NaWW8/edit?usp=sharing)            |                         |       |.zip  |2.03     |
+|       |[commons](https://drive.google.com/file/d/0B84ur6B7f4jpdmxRWVpWdnRVNTA/view?usp=sharing)            |                         |       |.zip  |2.03     |
+|       |[requestCommons](https://drive.google.com/file/d/0B84ur6B7f4jpQi1yNXVXMXp0blE/view?usp=sharing)|                         |       |.zip  |     |
 |       |                       |                         |       |      |         |
 
 
