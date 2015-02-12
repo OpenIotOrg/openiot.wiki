@@ -4,11 +4,11 @@ Notes on installing Virtuoso-Opensource7 on Ubuntu
     git clone https://github.com/openlink/virtuoso-opensource.git Virtuoso-Opensource
     cd Virtuoso-Opensource
     git checkout develop/7
-    apt-get install libtool gawk gperf autoconf automake libtool flex bison m4 make openssl libssl-dev
+    sudo apt-get install libtool gawk gperf autoconf automake libtool flex bison m4 make openssl libssl-dev
     ./autogen.sh
     ./configure
     make
-    sudo checkinstall make install
+    sudo make install
 
 
 Checkinstall will make a debian package from the changes made by the command `make install`. If you prefer you can also just use `sudo make install` instead.
