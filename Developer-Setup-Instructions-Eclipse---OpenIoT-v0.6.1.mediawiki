@@ -138,25 +138,25 @@ Here we assume that JBoss AS7 is used in standalone mode. By $jboss-home we refe
 
 Assume that you store the required SSL files in a path YOUR_SSL_DIR_PATH (e.g., $jboss-home/standalone/configuration/ssl).
 
-# If the directory structure does not exist, run ´mkdir -p YOUR_SSL_DIR_PATH´
-# Run ´cd YOUR_SSL_DIR_PATH´
-# <nowiki>Run,´keytool -genkey -alias jbosskey -keypass <password> -keyalg RSA -keystore server.keystore´ Use "localhost" as Common Name [as answer to "What is your first and last name?"]. If you are deploying on a server, use the DNS name of the server instead of "localhost". If you are deploying on a server with public IP (no DNS), use ip address as Common Name [as answer to "What is your first and last name?"]. Also add the following command to the keytool: ´-genkey -ext san=ip:10.0.0.1´</nowiki>
-# Run ´keytool -export -alias jbosskey -keypass <password> -file server.crt -keystore server.keystore´
-# Run ´keytool -import -alias jbosscert -keypass <password> -file server.crt -keystore server.keystore´ Ignore the warning!
-# In ´$jboss-home/standalone/configuration/standalone.xml´ add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..>
+# If the directory structure does not exist, run&nbsp;mkdir -p YOUR_SSL_DIR_PATH
+# Run&nbsp;cd YOUR_SSL_DIR_PATH
+# <nowiki>Run&nbsp;keytool -genkey -alias jbosskey -keypass &lt;password&gt; -keyalg RSA -keystore server.keystore&nbsp;Use "localhost" as Common Name [as answer to "What is your first and last name?"]. If you are deploying on a server, use the DNS name of the server instead of "localhost". If you are deploying on a server with public IP (no DNS), use ip address as Common Name [as answer to "What is your first and last name?"]. Also add the following command to the keytool -genkey&nbsp;-ext san=ip:10.0.0.1</nowiki>
+# Run&nbsp;keytool -export -alias jbosskey -keypass &lt;password&gt; -file <nowiki>server.cr</nowiki>t -keystore <nowiki>server.ke</nowiki>ystore
+# Run&nbsp;keytool -import -alias jbosscert -keypass &lt;password&gt; -file <nowiki>server.cr</nowiki>t -keystore <nowiki>server.ke</nowiki>ystore&nbsp;Ignore the warning!
+# In&nbsp;$jboss-home/standalone/configuration<nowiki>/standalone.xm</nowiki>l&nbsp;add the following connector in &lt;subsystem xmlns="urn:jboss:domain:web:1.1" ..
 
 
-´´´
-<connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
 
-    <ssl name="https" key-alias="jbosskey" password=<password> certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" >
+&lt;connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true"&gt;
 
-</connector>
-´´´
+    &lt;ssl name="https" key-alias="jbosskey" password=&lt;password&gt; certificate-key-file="YOUR_SSL_DIR_PATH<nowiki>/server.ke</nowiki>ystore" /&gt;
+
+&lt;/connector&gt;
+
 
 
 # Restart JBoss and go to https://localhost:8443 to see if SSL is enabled and works correctly.
-# Next, you'll have to import this certificate into the java trust-store with the command ´keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.cert -alias incommon´. In Linux you will have to do this as root.
+# Next, you'll have to import this certificate into the java trust-store with the commandkeytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file <nowiki>server.ce</nowiki>rt -alias incommon. In Linux you will have to do this as root.
 
 
 
