@@ -61,7 +61,7 @@ If there is no ‘marketplace’ for your ubuntu, install it folowing this [link
 
 #### Prerequisite 4. 
 
-Install Virtuoso OpenSource 7: InstallingVirtuosoOpensource7Ubuntu
+Install Virtuoso OpenSource 7: [here](InstallingVirtuosoOpensource7Ubuntu)
 
 #### Prerequisite 5. 
 
