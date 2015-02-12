@@ -58,12 +58,17 @@ Should get results here (http://localhost:8080/)
 Alternatively you can also try to install JBoss from Eclipse Marketplace:
 If there is no ‘marketplace’ for your ubuntu, install it folowing this [link](http://stackoverflow.com/questions/11403147/install-marketplace-plugin-on-eclipse-juno)
 
+
 #### Prerequisite 4. 
+
+Install Virtuoso OpenSource 7: InstallingVirtuosoOpensource7Ubuntu
+
+#### Prerequisite 5. 
 
 (Optional) Eclipse or any other IDE that you are familiar with
 
 
-#### Prerequisite 5: Getting the Codes
+#### Prerequisite 6: Getting the Codes
 
 To deploy the codes, you have to acquire the codes first. For that you can ‘install git client’
 by executing the following command:
