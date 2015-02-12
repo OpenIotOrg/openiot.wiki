@@ -43,8 +43,7 @@ mvn -version
 For installing JBoss on ubuntu, you can follow these two tutorials, and do not need to create
 a new user thus do not follow the step three of the first link (Start from step 2, as it is
 expected that you have installed java 7 beforehand).
-[install-jboss-on-ubuntu](https://www.digitalocean.com/community/articles/how-to-install-jboss-on-ubuntu-12-10-
-64bit)
+[install-jboss-on-ubuntu](https://www.digitalocean.com/community/articles/how-to-install-jboss-on-ubuntu-12-10-64bit)
 [install-jboss-7-ubuntu-1110-server](http://dont-panic.eu/blogs/2012/mar/install-jboss-7-ubuntu-1110-server)
 
 After Installation,
