@@ -128,7 +128,7 @@ Download the OpenIoT sources from github using your favorite git client (<nowiki
 
 ==Configuring JBoss==
 
-See [JBossWithSSL] to configure JBoss
+See [JBossWithSSL JBossWithSSL] to configure JBoss
 
 ==Installing Local Virtuoso Instance==
 
