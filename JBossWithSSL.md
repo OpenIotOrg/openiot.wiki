@@ -1,10 +1,8 @@
-==Configuring JBoss==
+# Configuring JBoss#
 
 Here we assume that JBoss AS7 is used in standalone mode. By `$jboss-home` we refer to JBoss AS7 directory.
 
-'''Enabling SSL in JBoss'''
-
-
+## Enabling SSL in JBoss
 
 Assume that you store the required SSL files in a path `YOUR_SSL_DIR_PATH` (e.g., `$jboss-home/standalone/configuration/ssl`).
 
@@ -30,7 +28,7 @@ Assume that you store the required SSL files in a path `YOUR_SSL_DIR_PATH` (e.g.
 
 
 
-'''JBOSS SSL Troubleshooting'''
+## JBOSS SSL Troubleshooting
 
 
 
@@ -48,16 +46,13 @@ To remove the previously registered key use the command
 
 
 
-'''SSL Troubleshooting'''
-
+## SSL Troubleshooting
 
 
 If you encounter the following error, follow the steps suggested [http://www.mkyong.com/webservices/jax-ws/suncertpathbuilderexception-unable-to-find-valid-certification-path-to-requested-target here].
 
 
-
-''SunCertPathBuilderException: Unable To Find Valid Certification Path To Requested Target''
-
+    SunCertPathBuilderException: Unable To Find Valid Certification Path To Requested Target
 
 
 Also you might find the solution for your ssl-related issues [https://wiki.jasig.org/display/CASUM/SSL+Troubleshooting+and+Reference+Guide here].
