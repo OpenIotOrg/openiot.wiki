@@ -1,6 +1,6 @@
 </DIV>
 
-Local Deployment of the OpenIoT Platform:
+#Local Deployment of the OpenIoT Platform:
 
 Notice: MAC OS X was used as the working environment for this deployment.
 
