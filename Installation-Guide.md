@@ -509,80 +509,80 @@ X-GSN usage role
 
 ### Sensor Type Editor:
 
-•	The sensor type editor is used to create new sensor classes which will be automatically stored as an extension to the OpenIoT ontology in LSM server.
+* The sensor type editor is used to create new sensor classes which will be automatically stored as an extension to the OpenIoT ontology in LSM server.
 
-•	The Fields:
+* The Fields:
 
-•	Sensor Type Name: the name of the new sensor class to be created 
+  * **Sensor Type Name**: the name of the new sensor class to be created 
 
-•	Add Observed Property: the property is the entity to be measured 
+  * **Add Observed Property**: the property is the entity to be measured 
 like the light. If you want to measure only one entity so press on it once to add one property. If you want to measure more than one entity, then press on it more than once to add more than one property
 
-•	Property Name: this is a URL containing a description of the entity to be measured (Not necessarily a real one for this stage)
-http://dictionary.reference.com/browse/light
+  * **Property Name**: this is a URL containing a description of the entity to be measured (Not necessarily a real one for this stage)  
+<http://dictionary.reference.com/browse/light>
 
-•	Accuracy: The accuracy is a string value. There are some well-known accuracy definitions for some sensors or you can write any string describing the accuracy. The application is responsible to convert the accuracy value to corresponding domain specific knowledge
+  * **Accuracy**: The accuracy is a string value. There are some well-known accuracy definitions for some sensors or you can write any string describing the accuracy. The application is responsible to convert the accuracy value to corresponding domain specific knowledge
 
-•	Frequency: The frequency is a string value. This is the frequency by which the data is being pushed into the platform. The application is responsible to convert the frequency value to corresponding domain specific knowledge
+  * **Frequency**: The frequency is a string value. This is the frequency by which the data is being pushed into the platform. The application is responsible to convert the frequency value to corresponding domain specific knowledge
 
-•	Press Generate Description then Register Sensor Type. If everything is written correctly, you will have a message stating that the sensor is registered correctly.
-
-
-•	Sensor Instance Editor:
-• The sensor instance editor is used to define new instances of a specific sensor type (either defined by the user or by other users). 
-
-• Properties:
-
-• Sensor Types Registered: This drop down will display the list of sensor types already registered with the OpenIoT system.
-
-• Sensor Name: Name of the sensor instance (e.g. LightSensor). 
-    Note: Use _ for text separation
-
-• Author/Owner: The owner of the sensor.
- Note: The owner has to be a single string without any spaces or special character. This is currently a limitation which will be fixed in the next release
-
-• Description: Description of the sensor. This can be a freeform text.
-
-• Source URL: This is the URL of the data source. E.g. if it is GSN, it will be http://localhost:22001
-
-• Source Type: The type of the source which produces data. For e.g. when using GSN to push data into OpenIoT, the source type will be GSN
-
-• Latitude and Longitude: used to specify the position of the sensor on the map.
-
-• Feature of Interest: A relation between an observation and the entity whose quality was observed. For example, in an observation of the weight of a person, the feature of interest is the person and the quality is weight. (http://www.w3.org/2005/Incubator/ssn/ssnx/ssn#featureOfInterest)
-
-• Observed Properties: These fields will be auto generated and is dependent on the sensor type which was defined earlier.
-
-• Unit of Measurement: Defines the measurement unit for the property. E.g.Candela for light
-
-• XGSN Field Name: This is a very important field as it maps the sensor observation to the XGSN fields defined in the XGSN *.xml file and the wrapper. Use the same field name when defining the XGSN XML file. A sample of the XML file is shown below:
-
-<output-structure> <field name="light" type="double" /> </output-structure>
+* Press Generate Description then Register Sensor Type. If everything is written correctly, you will have a message stating that the sensor is registered correctly.
 
 
-• Usage: Create and Register a new Sensor Instance:
+###Sensor Instance Editor:
+* The sensor instance editor is used to define new instances of a specific sensor type (either defined by the user or by other users). 
 
-Select the sensor type for which an instance needs to be created
-Click the View Sensor Description Button
-Verify if the sensor instance you wish to create matches the sensor type definition
-If so click the Create Sensor Instance Button
-Fill all the necessary field
-Ensure the page does not display any errors e.g. invalid data format, empty field etc
-Click the Register Sensor Instance
-If the registration is successful, you will see a success message.
-A new "Download XGSN Metadata" Button will appear
-Click on this to download the sensorname.metatdata file.
-Save this file under the XGSN virtual director folder (/openiot-0.6.1/modules/x-gsn/virtual-sensors)
+* Properties:
 
-• On clicking the register button, the following operation occur:
+  * **Sensor Types Registered**: This drop down will display the list of sensor types already registered with the OpenIoT system.
 
-The sensor instance input is verified for consistency 
-A check if performed to see if a sensor with same name exists
-The sensor instance is registered with LSM 
-A sensor ID from LSM is then stored locally in the metadata file along with the other user defined sensor instance descriptions
+  * **Sensor Name**: Name of the sensor instance (e.g. LightSensor).   
+    **Note**: Use _ for text separation
+
+  * **Author/Owner**: The owner of the sensor.  
+**Note**: The owner has to be a single string without any spaces or special character. This is currently a limitation which will be fixed in the next release
+
+  * **Description**: Description of the sensor. This can be a freeform text.
+
+  * **Source URL**: This is the URL of the data source. E.g. if it is GSN, it will be <http://localhost:22001>
+
+  * **Source Type**: The type of the source which produces data. For e.g. when using GSN to push data into OpenIoT, the source type will be GSN
+
+  * **Latitude and Longitude**: used to specify the position of the sensor on the map.
+
+  * **Feature of Interest**: A relation between an observation and the entity whose quality was observed. For example, in an observation of the weight of a person, the feature of interest is the person and the quality is weight. (<http://www.w3.org/2005/Incubator/ssn/ssnx/ssn#featureOfInterest>)
+
+  * **Observed Properties**: These fields will be auto generated and is dependent on the sensor type which was defined earlier.
+
+    * **Unit of Measurement**: Defines the measurement unit for the property. E.g.Candela for light
+
+    * **XGSN Field Name**: This is a very important field as it maps the sensor observation to the XGSN fields defined in the XGSN *.xml file and the wrapper. Use the same field name when defining the XGSN XML file. A sample of the XML file is shown below:
+
+```<output-structure> <field name="light" type="double" /> </output-structure>```
+
+
+####Usage: Create and Register a new Sensor Instance:
+
+1. 1. Select the sensor type for which an instance needs to be created
+2. Click the View Sensor Description Button
+3. Verify if the sensor instance you wish to create matches the sensor type definition
+4. If so click the Create Sensor Instance Button
+5. Fill all the necessary field
+6. Ensure the page does not display any errors e.g. invalid data format, empty field etc
+7. Click the Register Sensor Instance
+8. If the registration is successful, you will see a success message.
+9. A new "Download XGSN Metadata" Button will appear
+10. Click on this to download the sensorname.metatdata file.
+11. Save this file under the XGSN virtual director folder (/openiot-0.6.1/modules/x-gsn/virtual-sensors)
+
+####On clicking the register button, the following operation occur:
+
+1. The sensor instance input is verified for consistency 
+2. A check if performed to see if a sensor with same name exists
+3. The sensor instance is registered with LSM 
+4. A sensor ID from LSM is then stored locally in the metadata file along with the other user defined sensor instance descriptions
 
 A sample .metadata file is shown below:
-
+```
 sensorName=LightSensor
 source="http://localhost:22001"
 sourceType=GSN
@@ -596,3 +596,4 @@ field.light.unit="candela"
 latitude="53.278"
 longitude="-9.061"
 sensorID="http://lsm.deri.ie/resource/1422976363860239000"
+```
