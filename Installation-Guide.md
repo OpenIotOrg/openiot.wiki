@@ -1,12 +1,5 @@
 </DIV>
 
-<p align="center">
-[<align="center"><img src="Documentation/images/manual-installation-guide/Arduino.png" width="300">](Documentation/images/manual-installation-guide/Arduino.png)
-
-
-<p align="center">
-[<align="center"><img src="Documentation/images/manual-installation-guide/Security_Management_1.png" width="500">](Documentation/images/manual-installation-guide/Security_Management_1.png)
-
 
 #Local Deployment of the OpenIoT Platform:
 
