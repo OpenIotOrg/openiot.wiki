@@ -244,9 +244,13 @@ https://github.com/OpenIotOrg/openiot
 * Log-out (make sure you are logged out from the application and from CAS log-out at the end of the page) and close the browser
 * Log-in again with: admin/secret
 * Go to Manage Services and edit the schemaEditor
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/Security_Management_1.png" width="500">](Documentation/images/manual-installation-guide/Security_Management_1.png)
 * Change the URL to be: <http://localhost:8080/ui.schemaeditor/callback?client_name=CasOAuthWrapperClient>
 * Change the Secret to be: schemaEditor-secret and press Submit
 * Go to Manage Users and click on the user you have created
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/Security_Management_2.png" width="500">](Documentation/images/manual-installation-guide/Security_Management_2.png)
 * Click on Select Service and add roles to each of the following:  
 LSM usage role  
 Schema editor usage role  
@@ -326,9 +330,10 @@ X-GSN usage role
 
 <https://github.com/OpenIotOrg/openiot/wiki/Request-definition-use>
 
+* UI Overview
+
 <p align="center">
 [<align="center"><img src="Documentation/images/request-definition/01-ui-overview.png" width="500">](Documentation/images/request-definition/01-ui-overview.png)
-
 
 **Notice**: if ```jboss:deploy``` doesn’t work, replace it with ```jboss-as:deploy```
 
@@ -351,6 +356,11 @@ X-GSN usage role
 * To know how to use this interface after pushing data into the platform (will be shown later), please follow this link:
 
 <https://github.com/OpenIotOrg/openiot/wiki/Request-presentation-use>
+
+* UI Overview
+
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/Request_Presentation.png" width="500">](Documentation/images/manual-installation-guide/Request_Presentation.png)
 
 **Notice**: if ```jboss:deploy``` doesn’t work, replace it with ```jboss-as:deploy```
 
@@ -402,6 +412,9 @@ X-GSN usage role
 
 
 #Using Arduino Mote with OpenIoT - Manual
+
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/Arduino.png" width="300">](Documentation/images/manual-installation-guide/Arduino.png)
 
 ##1. Creating Virtual Sensor XML File
 
@@ -479,6 +492,12 @@ X-GSN usage role
   * You can write your own wrapper following this link:  
 <https://github.com/OpenIotOrg/openiot/wiki/X-GSN-Develop#writing-new-wrappers>
   * If you wrote a new wrapper, please don’t forget to add it in wrappers.properties file found in /openiot-0.6.1/modules/x-gsn/conf/wrappers.properties
+
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/New_Wrapper.png" width="500">](Documentation/images/manual-installation-guide/New_Wrapper.png)
+
+  In the example above, ArduinoWrapper is the name of the created wrapper and arduino is the name to be used in the XML file to refer to this wrapper
+
   * Each wrapper has certain predicates to be known after reading the wrapper code. In case of the arduino wrapper, the serial port and the baudrate have to be defined in order for the wrapper to work properly.
 
 * The first query is to specify what to choose from the wrapper in case the wrapper has more than one output
@@ -516,6 +535,11 @@ X-GSN usage role
 
 * The sensor type editor is used to create new sensor classes which will be automatically stored as an extension to the OpenIoT ontology in LSM server.
 
+* Here is a screenshot of the sensor type editor with a sample sensor description
+
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/Sensor_Type_Editor.png" width="500">](Documentation/images/manual-installation-guide/Sensor_Type_Editor.png)
+
 * The Fields:
 
   * **Sensor Type Name**: the name of the new sensor class to be created 
@@ -535,6 +559,11 @@ like the light. If you want to measure only one entity so press on it once to ad
 
 ###Sensor Instance Editor:
 * The sensor instance editor is used to define new instances of a specific sensor type (either defined by the user or by other users). 
+
+* The screenshot below presents a sample of sensor instance editor
+
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/Sensor_Instance_Editor.png" width="500">](Documentation/images/manual-installation-guide/Sensor_Instance_Editor.png)
 
 * Properties:
 
