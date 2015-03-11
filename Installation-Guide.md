@@ -1,5 +1,10 @@
 </DIV>
 
+<p align="center">
+[<align="center"><img src="Documentation/images/manual-installation-guide/Arduino.png" width="500">](Documentation/images/manual-installation-guide/Arduino.png)
+
+
+
 #Local Deployment of the OpenIoT Platform:
 
 **Notice**: MAC OS X was used as the working environment for this deployment.
