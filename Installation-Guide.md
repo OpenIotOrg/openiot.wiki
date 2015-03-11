@@ -325,6 +325,10 @@ X-GSN usage role
 
 <https://github.com/OpenIotOrg/openiot/wiki/Request-definition-use>
 
+<p align="center">
+[<align="center"><img src="Documentation/images/request-definition/01-ui-overview.png" width="500">](Documentation/images/request-definition/01-ui-overview.png)
+
+
 **Notice**: if ```jboss:deploy``` doesn’t work, replace it with ```jboss-as:deploy```
 
 
