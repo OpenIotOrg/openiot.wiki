@@ -91,9 +91,30 @@ Open IoTis using Virttuoso OpenSource v7.0.0 and above. This process is required
 * Dowload the latest prebuild binaries fow Windows from [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload#Pre-built binaries for Windows)
 * Directions on how to use Virtuoso Open-Source Edition on Windows can be found [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows)
 
-Notes:  
+
+* Go to `http://localhost:8890/conductor/`
+* Log in using dba / dba (the default Virtuoso Open-Source Edition Administrator username and password are both dba)
+* Go to `System Admin -> User Accounts` and edit user `dba`
+* Change the password (2x) and click `Save`
+* edit user `SPARQL`
+* Add the role `SPARQL_UPDATE` and click `Save`
+
+Next is setting up virtuoso for use by LSM. 
+Go to `Linked Data` and execute the query:
+
+    CREATE GRAPH <http://lsm.deri.ie/OpenIoT/sensormeta#>
+    CREATE GRAPH <http://lsm.deri.ie/OpenIoT/sensordata#>
+    CREATE GRAPH <http://lsm.deri.ie/OpenIoT/functionaldata#>
+
+If you want to use different graph names, make sure to also change those in the configuration file jboss/standalone/configuration/openiot.properties
+
+Virtuoso should now be ready for use by LSM.
+
+
+Quick Notes:  
 * Default Virtuoso Open-Source Edition Administrator username and password are both dba
 * By default, the Virtuoso server will listen for HTTP connections at TCP port 8890, and for SQL data access (via iSQL, ODBC, JDBC, OLE DB, ADO.NET, etc.) at TCP port 1111
+http://localhost:8890/conductor/
 
 
 
