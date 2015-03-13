@@ -3,8 +3,6 @@
 
 #Local Deployment of the OpenIoT Platform:
 
-**Notice**: MAC OS X was used as the working environment for this deployment. The same procedure can be followed for the rest Operating Systems.
-
 **Notice**: Please follow the sequence in this manual because any change in the sequence may cause errors.
 
 **Notice**: In this manual, JAVA is in the location:/Library/Java/JavaVirtualMachines/jdk1.7.0_71.jdk/Contents/Home, MAVEN is in the location:/apache-maven-3.2.5, JBOSS is in the location:/jboss-as-7.1.1.Final and THE CODE in the location: /openiot-0.6.1.
@@ -21,10 +19,11 @@ Please use appropriate paths based on your local installation location.
 
 ##1)	Install JDK 1.7 
 
-This process is required only one time if it hasnt done already.
+This process is required only one time if it hasnt been done already.
 
 * Download JDK 1.7 from the following link (please use this version):  <http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html>
 
+### MAC OS X specific example:
 * Open the terminal and open the .bash_profile file to store JAVA configurations so that you can use them every time you use the terminal without the need of writing them down every time:
 ```
 vi  ~/.bash_profile
@@ -52,10 +51,12 @@ env
 
 ##2)	Install Maven
 
-This process is required only one time if it hasnt done already.
+This process is required only one time if it hasnt been done already.
 
 * Download Maven from the following link:  
 <http://maven.apache.org/download.cgi>
+
+### MAC OS X specific example:
 
 * Open the terminal and open the .bash_profile file to store maven configurations so that you can use them every time you use the terminal without the need of writing them down every time:
 ```
@@ -79,7 +80,7 @@ mvn –version
 
 ##3)	Installing Local Virtuoso:
 
-Open IoTis using Virttuoso OpenSource v7.0.0 and above. This process is required only one time if it hasnt done already.
+OpenIoT is using Virttuoso OpenSource v7.0.0 and above. This process is required only one time if it hasnt done already.
 
 **Note**: for Linux & Windows installations, virtuoso V7 requires an 64 bit machine.
 
@@ -89,10 +90,13 @@ Open IoTis using Virttuoso OpenSource v7.0.0 and above. This process is required
 ### Windows Instalation
 
 * Dowload the latest prebuild binaries fow Windows from [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload#Pre-built binaries for Windows)
-* Directions on how to use Virtuoso Open-Source Edition on Windows can be found [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows)
-
-
-* Go to `http://localhost:8890/conductor/`
+* Directions on how to install Virtuoso Open-Source Edition on Windows can be found [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows)
+* Register a new Virtuoso Service by executing in a command prompt (with administrative rights) 
+  * `virtuoso-t +service create +instance "OpenIoT" +configfile virtuoso.ini`
+Start the registered service by executing in a command prompt (with administrative rights) 
+  *  `virtuoso-t +instance "OpenIoT" +service start`
+  * you can later stop it by executting `virtuoso-t +instance "OpenIoT" +service stop`
+* After having started virtuoso Go to `http://localhost:8890/conductor/`
 * Log in using dba / dba (the default Virtuoso Open-Source Edition Administrator username and password are both dba)
 * Go to `System Admin -> User Accounts` and edit user `dba`
 * Change the password (2x) and click `Save`
@@ -116,10 +120,6 @@ Quick Notes:
 * By default, the Virtuoso server will listen for HTTP connections at TCP port 8890, and for SQL data access (via iSQL, ODBC, JDBC, OLE DB, ADO.NET, etc.) at TCP port 1111
 http://localhost:8890/conductor/
 
-
-
-  
-**Notice**: you can follow any other steps according to your own experience
 
 ##4)	 Configuring JBoss:
 
@@ -145,7 +145,7 @@ For Windows: JBOSS_HOME\bin\standalone.bat  &
 <http://localhost:8080>  or  
 <http://SERVER_HOSTNAME:8080> (if you are using JBoss from a server not the localhost)  
 
-* Enable SSL in JBoss in order to run the security modules illustrated later in this document correctly (this is done only once when you are configuring JBoss for the first time):  
+* **Enable SSL in JBoss** in order to run the security modules illustrated later in this document correctly (this is done only once when you are configuring JBoss for the first time):  
 
   1. Run: ```mkdir -p JBOSS_HOME/standalone/configuration/ssl```
 
