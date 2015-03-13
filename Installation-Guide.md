@@ -23,7 +23,7 @@ This process is required only one time if it hasnt been done already.
 
 * Download JDK 1.7 from the following link (please use this version):  <http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html>
 
-### MAC OS X specific example:
+#### MAC OS X specific example:
 * Open the terminal and open the .bash_profile file to store JAVA configurations so that you can use them every time you use the terminal without the need of writing them down every time:
 ```
 vi  ~/.bash_profile
@@ -56,7 +56,7 @@ This process is required only one time if it hasnt been done already.
 * Download Maven from the following link:  
 <http://maven.apache.org/download.cgi>
 
-### MAC OS X specific example:
+#### MAC OS X specific example:
 
 * Open the terminal and open the .bash_profile file to store maven configurations so that you can use them every time you use the terminal without the need of writing them down every time:
 ```
