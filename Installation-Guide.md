@@ -19,7 +19,9 @@ Please use appropriate paths based on your local installation location.
 
 
 
-##1)	Install JDK 1.7 (only for the first time to deploy the platform):
+##1)	Install JDK 1.7 
+
+This process is required only one time if it hasnt done already.
 
 * Download JDK 1.7 from the following link (please use this version):  <http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html>
 
@@ -48,7 +50,9 @@ env
 
 
 
-##2)	Install Maven (only for the first time to deploy the platform):
+##2)	Install Maven
+
+This process is required only one time if it hasnt done already.
 
 * Download Maven from the following link:  
 <http://maven.apache.org/download.cgi>
@@ -73,9 +77,9 @@ mvn –version
 
 
 
-##3)	Installing Local Virtuoso (only for the first time to deploy the platform):
+##3)	Installing Local Virtuoso:
 
-Open IoTis using Virttuoso OpenSource v7.0.0 and above 
+Open IoTis using Virttuoso OpenSource v7.0.0 and above. This process is required only one time if it hasnt done already.
 
 **Note**: for Linux & Windows installations, virtuoso V7 requires an 64 bit machine.
 
@@ -86,6 +90,10 @@ Open IoTis using Virttuoso OpenSource v7.0.0 and above
 
 * Dowload the latest prebuild binaries fow Windows from [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload#Pre-built binaries for Windows)
 * Directions on how to use Virtuoso Open-Source Edition on Windows can be found [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows)
+
+Notes:  
+* Default Virtuoso Open-Source Edition Administrator username and password are both dba
+* By default, the Virtuoso server will listen for HTTP connections at TCP port 8890, and for SQL data access (via iSQL, ODBC, JDBC, OLE DB, ADO.NET, etc.) at TCP port 1111
 
 
 
