@@ -36,7 +36,7 @@ export  JAVA=$JAVA_HOME/bin
 
 export PATH=$JAVA:$PATH
 ```
-* To make sure that every thing is correct, run:
+* To make sure that everything is correct, run:
 
 ```
 java –version  or  
@@ -51,7 +51,7 @@ env
 
 ##2)	Install Maven
 
-This process is required only one time if it hasnt been done already.
+This process is required only one time if it hasn't been done already.
 
 * Download Maven from the following link:  
 <http://maven.apache.org/download.cgi>
@@ -80,7 +80,7 @@ mvn –version
 
 ##3)	Installing Local Virtuoso:
 
-OpenIoT is using Virttuoso OpenSource v7.0.0 and above. This process is required only one time if it hasnt done already.
+OpenIoT is using Virtuoso OpenSource v7.0.0 and above. This process is required only one time if it hasnt done already.
 
 **Note**: for Linux & Windows installations, virtuoso V7 requires an 64 bit machine.
 
@@ -95,7 +95,7 @@ OpenIoT is using Virttuoso OpenSource v7.0.0 and above. This process is required
   * `virtuoso-t +service create +instance "OpenIoT" +configfile virtuoso.ini`
 Start the registered service by executing in a command prompt (with administrative rights) 
   *  `virtuoso-t +instance "OpenIoT" +service start`
-  * you can later stop it by executting `virtuoso-t +instance "OpenIoT" +service stop`
+  * you can later stop it by executing `virtuoso-t +instance "OpenIoT" +service stop`
 * After having started virtuoso Go to `http://localhost:8890/conductor/`
 * Log in using dba / dba (the default Virtuoso Open-Source Edition Administrator username and password are both dba)
 * Go to `System Admin -> User Accounts` and edit user `dba`
