@@ -12,6 +12,7 @@
 
 ## Users
 * [[User Instructions|User-Instructions]]
+* [[Installation-Guide|Installation-Guide]]
 * [[Downloads]]
 * [[Demos]]
 * [[Why OpenIoT]]
