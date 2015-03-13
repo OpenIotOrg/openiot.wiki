@@ -85,7 +85,7 @@ OpenIoT is using Virttuoso OpenSource v7.0.0 and above. This process is required
 **Note**: for Linux & Windows installations, virtuoso V7 requires an 64 bit machine.
 
 ### Linux Installation:
-* Please follow this [link](https://github.com/OpenIotOrg/openiot/wiki/InstallingVirtuosoOpensource7Ubuntu) below for detailed instructions for installing Virtuoso Open Source 7 in Ubuntu.  
+* Please follow this [link](https://github.com/OpenIotOrg/openiot/wiki/InstallingVirtuosoOpensource7Ubuntu) for detailed instructions on installing Virtuoso Open Source 7 in Ubuntu.  
 
 ### Windows Instalation
 
