@@ -75,10 +75,21 @@ mvn –version
 
 ##3)	Installing Local Virtuoso (only for the first time to deploy the platform):
 
-* Please follow the link below for detailed instructions for installing Virtuoso.  
-* **Note**: for Linux installations, virtuoso requires a 64 bit machine.  
-<https://github.com/OpenIotOrg/openiot/wiki/InstallingVirtuosoOpensource7Ubuntu>
+Open IoTis using Virttuoso OpenSource v7.0.0 and above 
 
+**Note**: for Linux & Windows installations, virtuoso V7 requires an 64 bit machine.
+
+### Linux Installation:
+* Please follow this [link](https://github.com/OpenIotOrg/openiot/wiki/InstallingVirtuosoOpensource7Ubuntu) below for detailed instructions for installing Virtuoso Open Source 7 in Ubuntu.  
+
+### Windows Instalation
+
+* Dowload the latest prebuild binaries fow Windows from [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload#Pre-built binaries for Windows)
+* Directions on how to use Virtuoso Open-Source Edition on Windows can be found [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows)
+
+
+
+  
 **Notice**: you can follow any other steps according to your own experience
 
 ##4)	 Configuring JBoss:
