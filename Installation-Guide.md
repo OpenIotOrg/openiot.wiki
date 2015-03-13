@@ -3,7 +3,7 @@
 
 #Local Deployment of the OpenIoT Platform:
 
-**Notice**: MAC OS X was used as the working environment for this deployment.
+**Notice**: MAC OS X was used as the working environment for this deployment. The same procedure can be followed for the rest Operating Systems.
 
 **Notice**: Please follow the sequence in this manual because any change in the sequence may cause errors.
 
