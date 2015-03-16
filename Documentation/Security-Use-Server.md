@@ -32,7 +32,7 @@ If you are deploying on a server with public IP (no DNS), use ip address as Comm
 
 ### JBOSS SSL Troubleshooting
 
-If you encounter the error, `unable to load the key` (as documented by a bug report here https://issues.apache.org/bugzilla/show_bug.cgi?id=38217) follow the below steps
+If you encounter the error, `unable to load the key` (as documented by a bug report [here](https://issues.apache.org/bugzilla/show_bug.cgi?id=38217) ) follow the below steps
 
 In step 3, 4, and 5 ensure the <password> parameter for keypass and the security store password (requested during command execution in the terminal) are identical.
 
