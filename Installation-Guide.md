@@ -224,7 +224,7 @@ This command will build all the required modules (note that if it is the first t
 
 For a basic deployment the folowing files are required:
 
-'
+
 1. openiot\modules\lsm-light\lsm-light.server\target\lsm-light.server.war
 1. openiot\modules\security\security-management\target\security.management.war
 1. openiot\modules\security\security-server\target\openiot-cas.war
@@ -234,14 +234,14 @@ For a basic deployment the folowing files are required:
 1. openiot\ui\ui.requestPresentation\target\ui.requestPresentation.war
 1. openiot\ui\ui.schemaeditor\target\ui.schemaeditor.war
 1. openiot\ui\ide\ide.core\target\ide.core.war
-'
+
 
 Which should be copyed in the folder `JBOSS_HOME\standalone\deployments`. The JBoss server should be running and the sequence listed above should be followed. Please note that after this deployment (and till undeployed) the modules will automatically be started every time JBoss server is started.
 
-`
+
 * openiot\utils\utils.commons\target\classes\security-config.ini
 * openiot\utils\utils.commons\target\classes\properties\openiot.properties
-`
+
 which should be coppyed in the folder `JBOSS_HOME\standalone\configuration`
 
 And the X-GSN module which can be found at the folder `openiot\modules\x-gsn` and will be used as is.
