@@ -28,7 +28,7 @@ If you are deploying on a server with public IP (no DNS), use ip address as Comm
 </connector>
 ```
 7. Restart JBoss and go to https://localhost:8443 to see if SSL is enabled and works correctly.
-8. Next, you'll have to import this certificate into the java trust-store with the command `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.cert -alias incommon`. In Linux you will have to do this as root.
+8. Next, you'll have to import this certificate into the java trust-store with the command `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon`. In Linux you will have to do this as root.
 
 ### JBOSS SSL Troubleshooting
 ```
