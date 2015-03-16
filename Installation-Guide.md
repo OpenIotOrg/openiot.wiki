@@ -212,6 +212,41 @@ Use a git client and download the OpenIoT code which is available at the followi
    * For the stable version use the "master" branch
 
 
+## Generating the Binaries
+
+After downloading the source code in a command prompt go to the `openiot` folder and execute the following command:
+`mvn clean package`
+
+This command will build all the required modules (note that if it is the first time it will take a while).
+
+
+## Required files
+
+For a basic deployment the folowing files are required:
+
+'
+1. openiot\modules\lsm-light\lsm-light.server\target\lsm-light.server.war
+1. openiot\modules\security\security-management\target\security.management.war
+1. openiot\modules\security\security-server\target\openiot-cas.war
+1. openiot\modules\scheduler\scheduler.core\target\scheduler.core.war
+1. openiot\modules\sdum\sdum.core\target\sdum.core.war
+1. openiot\ui\ui.requestDefinition\target\ui.requestDefinition.war
+1. openiot\ui\ui.requestPresentation\target\ui.requestPresentation.war
+1. openiot\ui\ui.schemaeditor\target\ui.schemaeditor.war
+1. openiot\ui\ide\ide.core\target\ide.core.war
+'
+
+Which should be copyed in the folder `JBOSS_HOME\standalone\deployments`. The JBoss server should be running and the sequence listed above should be followed. Please note that after this deployment (and till undeployed) the modules will automatically be started every time JBoss server is started.
+
+`
+* openiot\utils\utils.commons\target\classes\security-config.ini
+* openiot\utils\utils.commons\target\classes\properties\openiot.properties
+`
+which should be coppyed in the folder `JBOSS_HOME\standalone\configuration`
+
+And the X-GSN module which can be found at the folder `openiot\modules\x-gsn` and will be used as is.
+
+
 ##6)	Running X-GSN:
 
 * Navigate to /openiot/modules/x-gsn/and run the command: ```mvn clean package```
