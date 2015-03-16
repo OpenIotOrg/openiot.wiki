@@ -127,27 +127,23 @@ http://localhost:8890/conductor/
 <http://jbossas.jboss.org/downloads>
 
 * To run JBoss in standalone mode:  
-```
-For Linux: JBOSS_HOME/bin/standalone.sh  
-For Windows: JBOSS_HOME\bin\standalone.bat
-```
+
+For Linux: `JBOSS_HOME/bin/standalone.sh`  
+For Windows: `JBOSS_HOME\bin\standalone.bat`
+
 * If JBoss is running on a server and you want to open it from your localhost or any other PC:  
-```
-For Linux: JBOSS_HOME/bin/standalone.sh –b 0.0.0.0  
-For Windows: JBOSS_HOME\bin\standalone.bat –b 0.0.0.0  
-```
-* To run JBoss in the background (be able to write commands afterwards):  
-```
-For Linux: JBOSS_HOME/bin/standalone.sh  &  
-For Windows: JBOSS_HOME\bin\standalone.bat  &  
-```
+
+For Linux: `JBOSS_HOME/bin/standalone.sh –b 0.0.0.0`  
+For Windows: `JBOSS_HOME\bin\standalone.bat –b 0.0.0.0` 
+
+
 * To make sure that JBoss is running correctly, go to the following URL:  
 <http://localhost:8080>  or  
 <http://SERVER_HOSTNAME:8080> (if you are using JBoss from a server not the localhost)  
 
 * **Enable SSL in JBoss** in order to run the security modules illustrated later in this document correctly (this is done only once when you are configuring JBoss for the first time):  
 
-  1. Run: ```mkdir -p JBOSS_HOME/standalone/configuration/ssl```
+  1. Run: ```mkdir JBOSS_HOME/standalone/configuration/ssl```
 
   2. Run:``` cd JBOSS_HOME/standalone/configuration/ssl```
 
@@ -166,7 +162,20 @@ For Windows: JBOSS_HOME\bin\standalone.bat  &
 ```   
   7. Restart JBoss and go to <https://localhost:8443> to see if SSL is enabled and works correctly.
 
-  8. Next, you will have to import this certificate into the java trust-store with the command``` keytool -import -keystore  /System/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home/lib/security/cacerts  -file server.crt -alias incommon```. In Linux you will have to do this as root. (the location of your cacerts file)
+  8. Next, you will have to import this certificate into the java trust-store. Keep in mind that when asked the default keystor password is `changeit`:
+
+   * For mac: ```keytool -import -keystore  $JAVA_HOME/Contents/Home/jre/lib/security/cacerts  -file server.crt -alias incommon```. 
+
+   * For Windows: `keytool -import -keystore JAVA_HOME\jre\l
+ib\security\cacerts -file server.crt -alias incommon`
+
+Example in windows: `keytool -import -keystore "C:\Program Files (x86)\Java\jdk1.7.0_71\jre\l
+ib\security\cacerts" -file server.crt -alias incommon`
+
+   * For Linux: keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon
+
+    In Linux you will have to do this as root. (the location of your cacerts file)
+
 
   9. For troubleshooting please follow this link:  
 <https://github.com/OpenIotOrg/openiot/wiki/Security-Use-Server#jboss-ssl-troubleshooting>  (Only troubleshooting)
