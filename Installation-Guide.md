@@ -151,11 +151,11 @@ For Windows: `JBOSS_HOME\bin\standalone.bat –b 0.0.0.0`
 
 As answer to "What is your first and last name"?
 
-     * If you are deploying on a stand alone PC use "localhost" as Common Name . 
+   * If you are deploying on a stand alone PC use "localhost" as Common Name . 
  
-     * If you are deploying on a server, use the DNS name of the server instead of "localhost".
+   * If you are deploying on a server, use the DNS name of the server instead of "localhost".
 
-     * If you are deploying on a server with public IP (no DNS), use ip address as Common Name 
+   * If you are deploying on a server with public IP (no DNS), use ip address as Common Name 
 
 In the case you are deploying on a server with public IP or DNS also add the following option to the keytool command `-genkey -ext san=ip:a.b.c.d` where `a.b.c.d` the IP of the server.
 
