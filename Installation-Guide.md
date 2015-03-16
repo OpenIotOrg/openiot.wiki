@@ -150,8 +150,11 @@ For Windows: `JBOSS_HOME\bin\standalone.bat –b 0.0.0.0`
   3. Run: ```keytool -genkey -alias jbosskey -keypass YOUR_PASSWORD_HERE -keyalg RSA -keystore server.keystore``` 
 
 As answer to "What is your first and last name"?
-     * If you are deploying on a stand alone PC use "localhost" as Common Name .  
+
+     * If you are deploying on a stand alone PC use "localhost" as Common Name . 
+ 
      * If you are deploying on a server, use the DNS name of the server instead of "localhost".
+
      * If you are deploying on a server with public IP (no DNS), use ip address as Common Name 
 
 In the case you are deploying on a server with public IP or DNS also add the following option to the keytool command `-genkey -ext san=ip:a.b.c.d` where `a.b.c.d` the IP of the server.
@@ -165,8 +168,8 @@ In the case you are deploying on a server with public IP or DNS also add the fol
   6. In JBOSS_HOME/standalone/configuration/standalone.xml, add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
 
 ```  
-  <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
-    <ssl name="https" key-alias="jbosskey" password="YOUR_PASSWORD_HERE" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
+<connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
+   <ssl name="https" key-alias="jbosskey" password="YOUR_PASSWORD_HERE" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
 </connector> 
 ```   
 **note**: at the YOUR_SSL_DIR_PATH use the full path of your SSL folder "JBOSS_HOME/standalone/configuration/ssl/server.keystore"
