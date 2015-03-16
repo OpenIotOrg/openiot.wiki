@@ -147,19 +147,30 @@ For Windows: `JBOSS_HOME\bin\standalone.bat –b 0.0.0.0`
 
   2. Run:``` cd JBOSS_HOME/standalone/configuration/ssl```
 
-  3. Run: ```keytool -genkey -alias jbosskey -keypass <password> -keyalg RSA -keystore server.keystore ```, Use   "localhost" as Common Name [as answer to "What is your first and last name?"]. If you are deploying on a server, use the DNS name of the server instead of "localhost". If you are deploying on a server with public IP (no DNS), use ip address as Common Name [as answer to "What is your first and last name?"]. Also add the following option to the keytool command ``` -genkey -ext san=ip:10.0.0.1```
+  3. Run: ```keytool -genkey -alias jbosskey -keypass YOUR_PASSWORD_HERE -keyalg RSA -keystore server.keystore``` 
 
-  4. Run:``` keytool -export -alias jbosskey -keypass <password> -file server.crt -keystore server.keystore```
+As answer to "What is your first and last name"?
+     * If you are deploying on a stand alone PC use "localhost" as Common Name .  
+     * If you are deploying on a server, use the DNS name of the server instead of "localhost".
+     * If you are deploying on a server with public IP (no DNS), use ip address as Common Name 
 
-  5. Run:``` keytool -import -alias jbosscert -keypass <password> -file server.crt -keystore server.keystore``` . Ignore the warninig!
+In the case you are deploying on a server with public IP or DNS also add the following option to the keytool command `-genkey -ext san=ip:a.b.c.d` where `a.b.c.d` the IP of the server.
+
+**note**: change the `YOUR_PASSWORD_HERE` in the commands and scripts with your personal password. Make sure that it is the same in all commands and scripts.
+
+  4. Run:``` keytool -export -alias jbosskey -keypass YOUR_PASSWORD_HERE -file server.crt -keystore server.keystore```
+
+  5. Run:``` keytool -import -alias jbosscert -keypass YOUR_PASSWORD_HERE -file server.crt -keystore server.keystore``` . Ignore the warninig!
 
   6. In JBOSS_HOME/standalone/configuration/standalone.xml, add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
 
 ```  
   <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
-    <ssl name="https" key-alias="jbosskey" password=<password> certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
+    <ssl name="https" key-alias="jbosskey" password="YOUR_PASSWORD_HERE" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
 </connector> 
 ```   
+**note**: at the YOUR_SSL_DIR_PATH use the full path of your SSL folder "JBOSS_HOME/standalone/configuration/ssl/server.keystore"
+
   7. Restart JBoss and go to <https://localhost:8443> to see if SSL is enabled and works correctly.
 
   8. Next, you will have to import this certificate into the java trust-store. Keep in mind that when asked the default keystor password is `changeit`:
@@ -172,9 +183,9 @@ ib\security\cacerts -file server.crt -alias incommon`
 Example in windows: `keytool -import -keystore "C:\Program Files (x86)\Java\jdk1.7.0_71\jre\l
 ib\security\cacerts" -file server.crt -alias incommon`
 
-   * For Linux: keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon
+      * For Linux: `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon`
 
-    In Linux you will have to do this as root. (the location of your cacerts file)
+    In Linux you will have to do this as root.
 
 
   9. For troubleshooting please follow this link:  
