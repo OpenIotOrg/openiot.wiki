@@ -186,7 +186,7 @@ ib\security\cacerts -file server.crt -alias incommon`
 Example in windows: `keytool -import -keystore "C:\Program Files (x86)\Java\jdk1.7.0_71\jre\l
 ib\security\cacerts" -file server.crt -alias incommon`
 
-      * For Linux: `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon`
+   * For Linux: `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon`
 
     In Linux you will have to do this as root.
 
@@ -205,12 +205,16 @@ For Linux: ./jboss-cli.sh --connect command=:shutdown
 
 ##5)	Download the openIoT code:
 
-https://github.com/OpenIotOrg/openiot
+Use a git client and download the OpenIoT code which is available at the following path `https://github.com/OpenIotOrg/openiot.git`. 
+   
+   * For the latest version use the "develop" branch. 
+
+   * For the stable version use the "master" branch
 
 
 ##6)	Running X-GSN:
 
-* Navigate to /openiot-0.6.1/modules/x-gsn/and run the command: ```mvn clean package```
+* Navigate to /openiot/modules/x-gsn/and run the command: ```mvn clean package```
 
 * A folder named target will be created under this directory. This folder contains a file called: xgsn-1.1.4.jar
 
