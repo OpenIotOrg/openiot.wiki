@@ -94,7 +94,8 @@ On clicking the register button, the following operation occur
 
 A sample .metadata file is shown below
 
-`
+```
+
 sensorName=demo-weatherstation
 source="http://localhost:22001"
 sourceType=gsn
@@ -110,7 +111,8 @@ field.temp.unit="C"
 latitude="-35.28"
 longitude="149.124"
 sensorID="http://lsm.deri.ie/resource/8612012388363"
-`
+
+```
 
 
 # Security Configuration Service
