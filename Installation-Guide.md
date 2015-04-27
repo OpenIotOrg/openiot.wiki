@@ -19,7 +19,7 @@ Please use appropriate paths based on your local installation location.
 
 ##1)	Install JDK 1.7 
 
-This process is required only one time if it hasnt been done already.
+This process is required only one time if it hasn't been done already.
 
 * Download JDK 1.7 from the following link (please use this version):  <http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html>
 
@@ -80,14 +80,14 @@ mvn –version
 
 ##3)	Installing Local Virtuoso:
 
-OpenIoT is using Virtuoso OpenSource v7.0.0 and above. This process is required only one time if it hasnt done already.
+OpenIoT is using Virtuoso OpenSource v7.0.0 and above. This process is required only one time if it hasn't been done already.
 
 **Note**: for Linux & Windows installations, virtuoso V7 requires an 64 bit machine.
 
 ### Linux Installation:
 * Please follow this [link](https://github.com/OpenIotOrg/openiot/wiki/InstallingVirtuosoOpensource7Ubuntu) for detailed instructions on installing Virtuoso Open Source 7 in Ubuntu.  
 
-### Windows Instalation
+### Windows Installation
 
 * Dowload the latest prebuild binaries fow Windows from [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload#Pre-built binaries for Windows)
 * Directions on how to install Virtuoso Open-Source Edition on Windows can be found [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows)
