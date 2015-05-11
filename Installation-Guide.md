@@ -82,14 +82,14 @@ mvn –version
 
 OpenIoT is using Virtuoso OpenSource v7.0.0 and above. This process is required only one time if it hasn't been done already.
 
-**Note**: for Linux & Windows installations, virtuoso V7 requires an 64 bit machine.
+**Note**: for Linux & Windows installations, virtuoso V7 requires a 64 bit machine.
 
 ### Linux Installation:
 * Please follow this [link](https://github.com/OpenIotOrg/openiot/wiki/InstallingVirtuosoOpensource7Ubuntu) for detailed instructions on installing Virtuoso Open Source 7 in Ubuntu.  
 
 ### Windows Installation
 
-* Dowload the latest prebuild binaries fow Windows from [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload#Pre-built binaries for Windows)
+* Download the latest prebuild binaries for Windows from [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSDownload#Pre-built binaries for Windows)
 * Directions on how to install Virtuoso Open-Source Edition on Windows can be found [here](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VOSUsageWindows)
 * Register a new Virtuoso Service by executing in a command prompt (with administrative rights) 
   * `virtuoso-t +service create +instance "OpenIoT" +configfile virtuoso.ini`
