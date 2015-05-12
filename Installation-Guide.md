@@ -558,7 +558,8 @@ X-GSN usage role
         </stream>
     </streams>
 </virtual-sensor>
-```
+``
+
 * **The Name**: each virtual sensor has a unique name
 
 * **The Priority**: controls the processing priority of a virtual sensor (1 is the lowest priority while 20 is the highest, 10 is the default)
@@ -595,7 +596,8 @@ X-GSN usage role
   * There are many wrappers available in the platform in:   
 /openiot-0.6.1/modules/x-gsn/src/main/java/org/openiot/gsn/wrappers 
   * You can write your own wrapper following this link:  
-<https://github.com/OpenIotOrg/openiot/wiki/X-GSN-Develop#writing-new-wrappers>
+  <https://github.com/OpenIotOrg/openiot/wiki/X-GSN-Develop#writing-new-wrappers>
+  * If you wrote a new wrapper, place it in /openiot-0.6.1/modules/x-gsn/src/main/java/org/openiot/gsn/wrappers/. 
   * If you wrote a new wrapper, please don’t forget to add it in wrappers.properties file found in /openiot-0.6.1/modules/x-gsn/conf/wrappers.properties
 
 <p align="center">
@@ -604,6 +606,7 @@ X-GSN usage role
   In the example above, ArduinoWrapper is the name of the created wrapper and arduino is the name to be used in the XML file to refer to this wrapper
 
   * Each wrapper has certain predicates to be known after reading the wrapper code. In case of the arduino wrapper, the serial port and the baudrate have to be defined in order for the wrapper to work properly.
+  * Don’t forget to rebuild x-gsn after making all the changes within the x-gsn folder.
 
 * The first query is to specify what to choose from the wrapper in case the wrapper has more than one output
 
