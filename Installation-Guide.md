@@ -143,63 +143,66 @@ For Windows: `JBOSS_HOME\bin\standalone.bat –b 0.0.0.0`
 
 * **Enable SSL in JBoss** in order to run the security modules illustrated later in this document correctly (this is done only once when you are configuring JBoss for the first time):  
 
-  1. Run: ```mkdir JBOSS_HOME/standalone/configuration/ssl```
+  *  Run: ```mkdir JBOSS_HOME/standalone/configuration/ssl```
 
-  2. Run:``` cd JBOSS_HOME/standalone/configuration/ssl```
+  *  Run:``` cd JBOSS_HOME/standalone/configuration/ssl```
 
-  3. Run: ```keytool -genkey -alias jbosskey -keypass YOUR_PASSWORD_HERE -keyalg RSA -keystore server.keystore``` 
+  *  Run: ```keytool -genkey -alias jbosskey -keypass YOUR_PASSWORD_HERE -keyalg RSA -keystore server.keystore``` 
 
-As answer to "What is your first and last name"?
+       As answer to "What is your first and last name"?
 
-   * If you are deploying on a stand alone PC use "localhost" as Common Name . 
+         * If you are deploying on a stand alone PC use "localhost" as Common Name . 
  
-   * If you are deploying on a server, use the DNS name of the server instead of "localhost".
+         * If you are deploying on a server, use the DNS name of the server instead of "localhost".
 
-   * If you are deploying on a server with public IP (no DNS), use ip address as Common Name 
+         * If you are deploying on a server with public IP (no DNS), use ip address as Common Name 
 
-In the case you are deploying on a server with public IP or DNS also add the following option to the keytool command `-genkey -ext san=ip:a.b.c.d` where `a.b.c.d` the IP of the server.
+      In the case you are deploying on a server with public IP or DNS also add the following option to the keytool   command `-genkey -ext san=ip:a.b.c.d` where `a.b.c.d` is the IP of the server.
 
-**note**: change the `YOUR_PASSWORD_HERE` in the commands and scripts with your personal password. Make sure that it is the same in all commands and scripts.
+      **Note**: change the `YOUR_PASSWORD_HERE` in the commands and scripts with your personal password. Make sure that it is the same in all commands and scripts.
 
-  4. Run:``` keytool -export -alias jbosskey -keypass YOUR_PASSWORD_HERE -file server.crt -keystore server.keystore```
+  *  Run:``` keytool -export -alias jbosskey -keypass YOUR_PASSWORD_HERE -file server.crt -keystore server.keystore```
 
-  5. Run:``` keytool -import -alias jbosscert -keypass YOUR_PASSWORD_HERE -file server.crt -keystore server.keystore``` . Ignore the warninig!
+  *  Run:``` keytool -import -alias jbosscert -keypass YOUR_PASSWORD_HERE -file server.crt -keystore server.keystore``` . Ignore the warninig!
 
-  6. In JBOSS_HOME/standalone/configuration/standalone.xml, add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
+  *  In JBOSS_HOME/standalone/configuration/standalone.xml, add the following connector in <subsystem xmlns="urn:jboss:domain:web:1.1" ..
 
-```  
-<connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
-   <ssl name="https" key-alias="jbosskey" password="YOUR_PASSWORD_HERE" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" />
-</connector> 
-```   
-**note**: at the YOUR_SSL_DIR_PATH use the full path of your SSL folder "JBOSS_HOME/standalone/configuration/ssl/server.keystore"
+     ```  
+    <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
+        <ssl name="https" key-alias="jbosskey" password="YOUR_PASSWORD_HERE" certificate-key-         file="YOUR_SSL_DIR_PATH/server.keystore" />
+      </connector> 
+      ```   
+     **Note**: at the YOUR_SSL_DIR_PATH use the full path of your SSL folder    "JBOSS_HOME/standalone/configuration/ssl/server.keystore"
 
-  7. Restart JBoss and go to <https://localhost:8443> to see if SSL is enabled and works correctly.
+  *  Restart JBoss and go to <https://localhost:8443> to see if SSL is enabled and works correctly.
 
-  8. Next, you will have to import this certificate into the java trust-store. Keep in mind that when asked the default keystor password is `changeit`:
+  *  Next, you will have to import this certificate into the java trust-store. Keep in mind that when asked the default keystor password is `changeit`:
 
-   * For mac: ```keytool -import -keystore  $JAVA_HOME/Contents/Home/jre/lib/security/cacerts  -file server.crt -alias incommon```. 
+         * **For Mac**:  
+           `cd JBOSS_HOME/standalone/configuration/ssl`.  
 
-   * For Windows: `keytool -import -keystore JAVA_HOME\jre\l
-ib\security\cacerts -file server.crt -alias incommon`
+           `keytool -import -keystore  $JAVA_HOME/Contents/Home/jre/lib/security/cacerts  -file server.crt -alias incommon`. 
 
-Example in windows: `keytool -import -keystore "C:\Program Files (x86)\Java\jdk1.7.0_71\jre\l
-ib\security\cacerts" -file server.crt -alias incommon`
+         * **For Windows**:  
+           `keytool -import -keystore JAVA_HOME\jre\lib\security\cacerts -file server.crt -alias incommon`.  
 
-   * For Linux: `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon`
+           Example in Windows:  
+           `keytool -import -keystore "C:\ProgramFiles(x86)\Java\jdk1.7.0_71\jre\lib\security\cacerts" -file    server.crt -alias incommon`.  
 
-    In Linux you will have to do this as root.
+         * **For Linux**:   
+           `keytool -import -keystore $JAVA_HOME/jre/lib/security/cacerts -file server.crt -alias incommon`.
+
+           In Linux you will have to do this as root.
 
 
-  9. For troubleshooting please follow this link:  
+   *  For troubleshooting please follow this link:  
 <https://github.com/OpenIotOrg/openiot/wiki/Security-Use-Server#jboss-ssl-troubleshooting>  (Only troubleshooting)
 
-* If you want to stop JBoss, run the following command:  
-```              
-cd JBOSS_HOME/bin
+   * If you want to stop JBoss, run the following command:  
+ `cd JBOSS_HOME/bin`.    
+ `For Linux: ./jboss-cli.sh --connect command=:shutdown` 
 
-For Linux: ./jboss-cli.sh --connect command=:shutdown
-```
+
 **Notice**: you can follow any other steps according to your own experience
 
 
@@ -209,12 +212,12 @@ Use a git client and download the OpenIoT code which is available at the followi
    
    * For the latest version use the "develop" branch. 
 
-   * For the stable version use the "master" branch
+   * For the stable version use the "master" branch.
 
 
 ## Generating the Binaries
 
-After downloading the source code in a command prompt go to the `openiot` folder and execute the following command:
+After downloading the source code, in a command prompt go to the `openiot` folder and execute the following command:
 `mvn clean package`
 
 This command will build all the required modules (note that if it is the first time it will take a while).
@@ -222,29 +225,29 @@ This command will build all the required modules (note that if it is the first t
 
 ## Required files
 
-For a basic deployment the folowing files are required:
+For a basic deployment, the following files are required:
 
 
-1. openiot\modules\lsm-light\lsm-light.server\target\lsm-light.server.war
-1. openiot\modules\security\security-management\target\security.management.war
-1. openiot\modules\security\security-server\target\openiot-cas.war
-1. openiot\modules\scheduler\scheduler.core\target\scheduler.core.war
-1. openiot\modules\sdum\sdum.core\target\sdum.core.war
-1. openiot\ui\ui.requestDefinition\target\ui.requestDefinition.war
-1. openiot\ui\ui.requestPresentation\target\ui.requestPresentation.war
-1. openiot\ui\ui.schemaeditor\target\ui.schemaeditor.war
-1. openiot\ui\ide\ide.core\target\ide.core.war
+1. openiot/modules/lsm-light/lsm-light.server/target/lsm-light.server.war
+1. openiot/modules/security/security-management/target/security.management.war
+1. openiot/modules/security/security-server/target/openiot-cas.war
+1. openiot/modules/scheduler/scheduler.core/target/scheduler.core.war
+1. openiot/modules/sdum/sdum.core/target/sdum.core.war
+1. openiot/ui/ui.requestDefinition/target/ui.requestDefinition.war
+1. openiot/ui/ui.requestPresentation/target/ui.requestPresentation.war
+1. openiot/ui/ui.schemaeditor/target/ui.schemaeditor.war
+1. openiot/ui/ide/ide.core/target/ide.core.war
 
 
-Which should be copyed in the folder `JBOSS_HOME\standalone\deployments`. The JBoss server should be running and the sequence listed above should be followed. Please note that after this deployment (and till undeployed) the modules will automatically be started every time JBoss server is started.
+Which should be copied in the folder `JBOSS_HOME/standalone/deployments`. The JBoss server should be running and the sequence listed above should be followed. Please note that after this deployment (and till undeployed) the modules will automatically be started every time JBoss server is started.
 
 
-* openiot\utils\utils.commons\target\classes\security-config.ini
-* openiot\utils\utils.commons\target\classes\properties\openiot.properties
+* /openiot-0.6.1/utils/utils.commons/src/main/resources/security-config.ini
+* /openiot-0.6.1/utils/utils.commons/src/main/resources/properties/openiot.properties
 
-which should be coppyed in the folder `JBOSS_HOME\standalone\configuration`
+which should be copied in the folder `JBOSS_HOME/standalone/configuration`
 
-And the X-GSN module which can be found at the folder `openiot\modules\x-gsn` and will be used as is.
+And the X-GSN module which can be found at the folder `openiot/modules/x-gsn` and will be used as it is.
 
 
 ##6)	Running X-GSN:
@@ -261,7 +264,7 @@ And the X-GSN module which can be found at the folder `openiot\modules\x-gsn` an
 
 ```For Linux: ./gsn-stop.sh```
 
-**Notice**: the first two steps are done only for the first time to deploy the platform.
+**Notice**: the first two steps are done only for the first time to deploy the platform or if you change anything within the x-gsn folder or code.
 
 
 ##7)	Deployment of the Modules (only for the first time to deploy the platform):
@@ -339,10 +342,24 @@ And the X-GSN module which can be found at the folder `openiot\modules\x-gsn` an
 
 **Notice**: if ```jboss:deploy doesn’t work```, replace it with ```jboss-as:deploy```
 
+* Navigate to /openiot-0.6.1/modules/security/security-server and run the command:``` mvn clean package jboss:deploy```
+
+* A folder named target will be created under this directory. This folder contains a file called: openiot-cas.war
+
+* Copy this file to the location: JBOSS_HOME/standalone/deployments 
+
+ ```cp openiot-cas.war JBOSS_HOME/standalone/deployments```
+
+* To make sure that everything is working, go to link:  
+<https://localhost:8443/openiot-cas>  (or replace localhost with the name of your server if you are running JBoss from a remote server)
+
+**Notice**: if ```jboss:deploy``` doesn’t work, replace it with ```jboss-as:deploy```
+
 
 ####Adding a New User and Some Modifications:
   
-  * Sign up for a new user: eg: openiot/openiot
+* Navigate to [http://localhost:8080/security.management](http://localhost:8080/security.management)  
+* Sign up for a new user: eg: openiot/openiot
 * Log-out (make sure you are logged out from the application and from CAS log-out at the end of the page) and close the browser
 * Log-in again with: admin/secret
 * Go to Manage Services and edit the schemaEditor
@@ -363,20 +380,6 @@ X-GSN usage role
 <https://github.com/OpenIotOrg/openiot/wiki/Security-Use-Console>
 * Log-out again (from both) and close the browser.
 
-* Navigate to /openiot-0.6.1/modules/security/security-server and run the command:``` mvn clean package jboss:deploy```
-
-* A folder named target will be created under this directory. This folder contains a file called: openiot-cas.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments 
-
- ```cp openiot-cas.war JBOSS_HOME/standalone/deployments```
-
-* To make sure that everything is working, go to link:  
-<https://localhost:8443/openiot-cas>  (or replace localhost with the name of your server if you are running JBoss from a remote server)
-
-* Log-in with the new user you have created before in security management.
-
-**Notice**: if ```jboss:deploy``` doesn’t work, replace it with ```jboss-as:deploy```
 
 
 ###Scheduler Core:
