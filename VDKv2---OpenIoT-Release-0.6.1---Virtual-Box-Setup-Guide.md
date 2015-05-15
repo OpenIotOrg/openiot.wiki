@@ -48,35 +48,35 @@ security-config.ini
 6. Open the openiot.properties file from /media/openiot/jboss-as-7.1.1.Final/standalone/configuration. Make the following changes to specific sections
 7. Replace the Sensor Schema Editor Section with
 
-    > #Sensor Schema Editor
-    > ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
-    > ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor
+    ` #Sensor Schema Editor `
+    ` ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor `
+    ` ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor `
 
 8. Paste the following after security.initialize.management.key=openiot-security-manager-app
-    security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
-    security.initialize.reqDef.secret=requestDefinitionUI-secret
-    security.initialize.reqDef.key=requestDefinitionUI
-    security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation
-    security.initialize.reqPres.secret=requestPresentationUI-secret
-    security.initialize.reqPres.key=requestPresentationUI
-    security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor
-    security.initialize.schemaEditor.key=schemaEditor
-    security.initialize.schemaEditor.secret=schemaEditor-secret
-    security.initialize.scheduler.key=scheduler
-    security.initialize.scheduler.secret=scheduler.secret
-    security.initialize.sdum.key=sdum
-    security.initialize.sdum.secret=sdum.secret
-    security.initialize.xgsn.key=xgsn
-    security.initialize.xgsn.secret=xgsn.secret
+    ` security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition `
+    ` security.initialize.reqDef.secret=requestDefinitionUI-secret `
+    ` security.initialize.reqDef.key=requestDefinitionUI `
+    ` security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation `
+    ` security.initialize.reqPres.secret=requestPresentationUI-secret `
+    ` security.initialize.reqPres.key=requestPresentationUI `
+    ` security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor `
+    ` security.initialize.schemaEditor.key=schemaEditor `
+    ` security.initialize.schemaEditor.secret=schemaEditor-secret `
+    ` security.initialize.scheduler.key=scheduler `
+    ` security.initialize.scheduler.secret=scheduler.secret `
+    ` security.initialize.sdum.key=sdum `
+    ` security.initialize.sdum.secret=sdum.secret `
+    ` security.initialize.xgsn.key=xgsn `
+    ` security.initialize.xgsn.secret=xgsn.secret `
 9. Delete the Following
-    casOauthClient.key.lsm-server=lsm-server
-    casOauthClient.secret.lsm-server=lsm-server.secret
+    ` casOauthClient.key.lsm-server=lsm-server `
+    ` casOauthClient.secret.lsm-server=lsm-server.secret `
 
-    casOauthClient.key.scheduler=scheduler
-    casOauthClient.secret.scheduler=scheduler.secret
+    ` casOauthClient.key.scheduler=scheduler `
+    ` casOauthClient.secret.scheduler=scheduler.secret `
 
-    casOauthClient.key.sdum=sdum
-    casOauthClient.secret.sdum=sdum.secret
+    ` casOauthClient.key.sdum=sdum `
+    ` casOauthClient.secret.sdum=sdum.secret `
 
 10. Build the openiot code using the following command
     * cd /media/openiot/openiot-code
