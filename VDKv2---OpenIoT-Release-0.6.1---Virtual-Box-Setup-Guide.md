@@ -89,36 +89,33 @@ c. Delete the Following
     * b. mvn package
 
 8. Deploy the code into Maven Repo
-    a. cd /media/openiot/openiot-code/utils/utils.commons/
-    b. mvn install
-
-    c. cd /media/openiot/openiot-code/modules/lsm-light/lsm-light.client/
-    d. mvn install
-
-    e.  cd /media/openiot/openiot-code/modules/security/security-client/
-    f. mvn install
-
-    g. cd /media/openiot/openiot-code/ui/ui.requestCommons
-    h. mvn install
+    * a. cd /media/openiot/openiot-code/utils/utils.commons/
+    * b. mvn install
+    * c. cd /media/openiot/openiot-code/modules/lsm-light/lsm-light.client/
+    * d. mvn install
+    * e.  cd /media/openiot/openiot-code/modules/security/security-client/
+    * f. mvn install
+    * g. cd /media/openiot/openiot-code/ui/ui.requestCommons
+    * h. mvn install
 
 8. Build and deploy the OpenIoT Code to JBOSS
-    a. cd /home/openiot/Desktop/scripts/
-    b. ./virtuoso_start.sh (wait for Virtuoso to start)
-    c. ./jboss_start.sh (wait for JBOSS to Starts
-    d. cd /media/openiot/jboss-as-7.1.1.Final/bin
-    e. ./jboss_cli.sh
-    f. connect
-    g. deploy /media/openiot/openiot-code/modules/lsm-light/lsm-light.server/target/lsm-light.server.war --force
-    h. deploy /media/openiot/openiot-code/modules/security/security-server/target/openiot-cas.war --force
-    i. deploy /media/openiot/openiot-code/modules/security/security-management/target/security.management.war --force
-    j. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
-    k. deploy /media/openiot/openiot-code/modules/sdum/sdum.core/target/sdum.core.war --force
-    l. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
-    m. deploy /media/openiot/openiot-code/ui/ui.requestDefinition/target/ui.requestDefinition.war --force
-    n. deploy /media/openiot/openiot-code/ui/ui.requestPresentation/target/ui.requestPresentation.war --force
-    o. deploy /media/openiot/openiot-code/ui/ui.schemaeditor/target/ui.schemaeditor.war --force
-    p. deploy /media/openiot/openiot-code/ui/ide/ide.core/target/ide.core.war --force
-    q. exit
+    * a. cd /home/openiot/Desktop/scripts/
+    * b. ./virtuoso_start.sh (wait for Virtuoso to start)
+    * c. ./jboss_start.sh (wait for JBOSS to Starts
+    * d. cd /media/openiot/jboss-as-7.1.1.Final/bin
+    * e. ./jboss_cli.sh
+    * f. connect
+    * g. deploy /media/openiot/openiot-code/modules/lsm-light/lsm-light.server/target/lsm-light.server.war --force
+    * h. deploy /media/openiot/openiot-code/modules/security/security-server/target/openiot-cas.war --force
+    * i. deploy /media/openiot/openiot-code/modules/security/security-management/target/security.management.war --force
+    * j. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
+    * k. deploy /media/openiot/openiot-code/modules/sdum/sdum.core/target/sdum.core.war --force
+    * l. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
+    * m. deploy /media/openiot/openiot-code/ui/ui.requestDefinition/target/ui.requestDefinition.war --force
+    * n. deploy /media/openiot/openiot-code/ui/ui.requestPresentation/target/ui.requestPresentation.war --force
+    * o. deploy /media/openiot/openiot-code/ui/ui.schemaeditor/target/ui.schemaeditor.war --force
+    * p. deploy /media/openiot/openiot-code/ui/ide/ide.core/target/ide.core.war --force
+    * q. exit
 
 ### End User Manual - Steps to trial OpenIoT platform
 For an end-user who would like to use the platform as-is, perform the following steps
