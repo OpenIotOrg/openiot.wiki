@@ -41,6 +41,7 @@ security-config.ini
 >Please perform the following steps before proceeding further to ensure you have access to latest version of the code with BUG fixes.
 
 A. Open a terminal window.
+
 1. cd /media/openiot/openiot-code
 2. git stash
 3. git pull
@@ -84,8 +85,8 @@ c. Delete the Following
     casOauthClient.secret.sdum=sdum.secret
 
 7. Build the openiot code using the following command
-    a. cd /media/openiot/openiot-code
-    b. mvn package
+    * a. cd /media/openiot/openiot-code
+    * b. mvn package
 
 8. Deploy the code into Maven Repo
     a. cd /media/openiot/openiot-code/utils/utils.commons/
