@@ -38,6 +38,90 @@ security-config.ini
 ### End User Manual
 For an end-user who would like to use the platform as-is, perform the following steps
 
+>IMPORTANT: Steps to update the VDK to the latest source code version
+>Please perform the following steps before proceeding further to ensure you have access to latest version of the code with BUG fixes.
+
+## Steps to Update  and Redeploy OpenIoT with latest version in GitHub.
+
+1. cd /media/openiot/openiot-code
+2. git stash
+3. git pull
+4. cp /media/openiot/openiot-code/utils/utils.commons/src/main/resources/security-config.ini /media/openiot/jboss-as-7.1.1.Final/standalone/configuration/
+5. Open the openiot.properties file from /media/openiot/jboss-as-7.1.1.Final/standalone/configuration
+6. Make the following changes to specific sections
+
+a. Replace the Sensor Schema Editor Section with 
+
+#Sensor Schema Editor
+ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
+ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor
+
+b. Paste the following after security.initialize.management.key=openiot-security-manager-app
+
+security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
+security.initialize.reqDef.secret=requestDefinitionUI-secret
+security.initialize.reqDef.key=requestDefinitionUI
+security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation
+security.initialize.reqPres.secret=requestPresentationUI-secret
+security.initialize.reqPres.key=requestPresentationUI
+security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor
+security.initialize.schemaEditor.key=schemaEditor
+security.initialize.schemaEditor.secret=schemaEditor-secret
+security.initialize.scheduler.key=scheduler
+security.initialize.scheduler.secret=scheduler.secret
+security.initialize.sdum.key=sdum
+security.initialize.sdum.secret=sdum.secret
+security.initialize.xgsn.key=xgsn
+security.initialize.xgsn.secret=xgsn.secret
+
+c. Delete the Following
+
+casOauthClient.key.lsm-server=lsm-server
+casOauthClient.secret.lsm-server=lsm-server.secret
+
+casOauthClient.key.scheduler=scheduler
+casOauthClient.secret.scheduler=scheduler.secret
+
+casOauthClient.key.sdum=sdum
+casOauthClient.secret.sdum=sdum.secret
+
+7. Build the openiot code using the following command
+a. cd /media/openiot/openiot-code
+b. mvn package
+
+8. Deploy the code into Maven Repo
+a. cd /media/openiot/openiot-code/utils/utils.commons/
+b. mvn install
+
+c. cd /media/openiot/openiot-code/modules/lsm-light/lsm-light.client/
+d. mvn install
+
+e.  cd /media/openiot/openiot-code/modules/security/security-client/
+f. mvn install
+
+g. cd /media/openiot/openiot-code/ui/ui.requestCommons
+h. mvn install
+
+8. Build and deploy the OpenIoT Code to JBOSS
+a. cd /home/openiot/Desktop/scripts/
+b. ./virtuoso_start.sh (wait for Virtuoso to start)
+c. ./jboss_start.sh (wait for JBOSS to Starts
+d. cd /media/openiot/jboss-as-7.1.1.Final/bin
+e. ./jboss_cli.sh
+f. connect
+g. deploy /media/openiot/openiot-code/modules/lsm-light/lsm-light.server/target/lsm-light.server.war --force
+h. deploy /media/openiot/openiot-code/modules/security/security-server/target/openiot-cas.war --force
+i. deploy /media/openiot/openiot-code/modules/security/security-management/target/security.management.war --force
+j. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
+k.deploy /media/openiot/openiot-code/modules/sdum/sdum.core/target/sdum.core.war --force
+l. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
+m. deploy /media/openiot/openiot-code/ui/ui.requestDefinition/target/ui.requestDefinition.war --force
+n. deploy /media/openiot/openiot-code/ui/ui.requestPresentation/target/ui.requestPresentation.war --force
+o. deploy /media/openiot/openiot-code/ui/ui.schemaeditor/target/ui.schemaeditor.war --force
+p. deploy /media/openiot/openiot-code/ui/ide/ide.core/target/ide.core.war --force
+q. exit
+
+
 1. Open a terminal and navigate to `/home/openiot/Desktop/scripts`
 2. Starting Virtuoso
   * Run the script `./virtuoso_start`
