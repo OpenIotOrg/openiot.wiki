@@ -102,11 +102,15 @@ security-config.ini
 
 10. Build the openiot code using the following command
 
+` open a terminal windows and enter the following commands
+
 ` cd /media/openiot/openiot-code ` 
 
 ` mvn package `
 
 11. Deploy the code into Maven Repo
+
+    ` open a terminal windows and enter the following commands
 
     ` cd /media/openiot/openiot-code/utils/utils.commons/ `
 
@@ -126,7 +130,9 @@ security-config.ini
 
 12. Build and deploy the OpenIoT Code to JBOSS
 
-    ` cd /home/openiot/Desktop/scripts/ `
+   ` open a terminal windows and enter the following commands
+ 
+   ` cd /home/openiot/Desktop/scripts/ `
 
     ` ./virtuoso_start.sh (wait for Virtuoso to start) `
 
