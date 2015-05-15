@@ -46,10 +46,12 @@ security-config.ini
 4. git pull
 5. cp /media/openiot/openiot-code/utils/utils.commons/src/main/resources/security-config.ini /media/openiot/jboss-as-7.1.1.Final/standalone/configuration/
 6. Open the openiot.properties file from /media/openiot/jboss-as-7.1.1.Final/standalone/configuration. Make the following changes to specific sections
-7. Replace the Sensor Schema Editor Section with 
+7. Replace the Sensor Schema Editor Section with
+
     #Sensor Schema Editor
     ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
     ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor
+
 8. Paste the following after security.initialize.management.key=openiot-security-manager-app
     security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
     security.initialize.reqDef.secret=requestDefinitionUI-secret
@@ -76,11 +78,11 @@ security-config.ini
     casOauthClient.key.sdum=sdum
     casOauthClient.secret.sdum=sdum.secret
 
-8. Build the openiot code using the following command
+10. Build the openiot code using the following command
     * cd /media/openiot/openiot-code
     * mvn package
 
-9. Deploy the code into Maven Repo
+11. Deploy the code into Maven Repo
     * cd /media/openiot/openiot-code/utils/utils.commons/
     * mvn install
     * cd /media/openiot/openiot-code/modules/lsm-light/lsm-light.client/
@@ -90,7 +92,7 @@ security-config.ini
     * cd /media/openiot/openiot-code/ui/ui.requestCommons
     * mvn install
 
-10. Build and deploy the OpenIoT Code to JBOSS
+12. Build and deploy the OpenIoT Code to JBOSS
     * cd /home/openiot/Desktop/scripts/
     * ./virtuoso_start.sh (wait for Virtuoso to start)
     * ./jboss_start.sh (wait for JBOSS to Starts
