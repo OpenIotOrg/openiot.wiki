@@ -49,13 +49,11 @@ security-config.ini
 7. Make the following changes to specific sections
 
 * Replace the Sensor Schema Editor Section with 
-
     #Sensor Schema Editor
     ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
     ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor
 
 * Paste the following after security.initialize.management.key=openiot-security-manager-app
-
     security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
     security.initialize.reqDef.secret=requestDefinitionUI-secret
     security.initialize.reqDef.key=requestDefinitionUI
