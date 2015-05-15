@@ -47,11 +47,15 @@ security-config.ini
 5. cp /media/openiot/openiot-code/utils/utils.commons/src/main/resources/security-config.ini /media/openiot/jboss-as-7.1.1.Final/standalone/configuration/
 6. Open the openiot.properties file from /media/openiot/jboss-as-7.1.1.Final/standalone/configuration
 7. Make the following changes to specific sections
+
 * Replace the Sensor Schema Editor Section with 
+
     #Sensor Schema Editor
     ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
     ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor
+
 * Paste the following after security.initialize.management.key=openiot-security-manager-app
+
     security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
     security.initialize.reqDef.secret=requestDefinitionUI-secret
     security.initialize.reqDef.key=requestDefinitionUI
@@ -67,7 +71,9 @@ security-config.ini
     security.initialize.sdum.secret=sdum.secret
     security.initialize.xgsn.key=xgsn
     security.initialize.xgsn.secret=xgsn.secret
+
 * Delete the Following
+
     casOauthClient.key.lsm-server=lsm-server
     casOauthClient.secret.lsm-server=lsm-server.secret
 
