@@ -35,14 +35,12 @@ security-config.ini
 
 `/media/openiot/jboss-as-7.1.1.Final/standalone/configuration/security-config.ini`
 
-### End User Manual
-For an end-user who would like to use the platform as-is, perform the following steps
+### Steps to Update  and Redeploy OpenIoT with latest version in GitHub.
 
 >IMPORTANT: Steps to update the VDK to the latest source code version
 >Please perform the following steps before proceeding further to ensure you have access to latest version of the code with BUG fixes.
 
-## Steps to Update  and Redeploy OpenIoT with latest version in GitHub.
-
+A. Open a terminal window.
 1. cd /media/openiot/openiot-code
 2. git stash
 3. git pull
@@ -52,38 +50,38 @@ For an end-user who would like to use the platform as-is, perform the following 
 
 a. Replace the Sensor Schema Editor Section with 
 
-#Sensor Schema Editor
-ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
-ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor
+    #Sensor Schema Editor
+    ide.core.navigation.sensorSchemaEditor.title=Sensor Schema Editor
+    ide.core.navigation.sensorSchemaEditor.url=http://localhost:8080/ui.schemaeditor
 
 b. Paste the following after security.initialize.management.key=openiot-security-manager-app
 
-security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
-security.initialize.reqDef.secret=requestDefinitionUI-secret
-security.initialize.reqDef.key=requestDefinitionUI
-security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation
-security.initialize.reqPres.secret=requestPresentationUI-secret
-security.initialize.reqPres.key=requestPresentationUI
-security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor
-security.initialize.schemaEditor.key=schemaEditor
-security.initialize.schemaEditor.secret=schemaEditor-secret
-security.initialize.scheduler.key=scheduler
-security.initialize.scheduler.secret=scheduler.secret
-security.initialize.sdum.key=sdum
-security.initialize.sdum.secret=sdum.secret
-security.initialize.xgsn.key=xgsn
-security.initialize.xgsn.secret=xgsn.secret
+    security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
+    security.initialize.reqDef.secret=requestDefinitionUI-secret
+    security.initialize.reqDef.key=requestDefinitionUI
+    security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation
+    security.initialize.reqPres.secret=requestPresentationUI-secret
+    security.initialize.reqPres.key=requestPresentationUI
+    security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor
+    security.initialize.schemaEditor.key=schemaEditor
+    security.initialize.schemaEditor.secret=schemaEditor-secret
+    security.initialize.scheduler.key=scheduler
+    security.initialize.scheduler.secret=scheduler.secret
+    security.initialize.sdum.key=sdum
+    security.initialize.sdum.secret=sdum.secret
+    security.initialize.xgsn.key=xgsn
+    security.initialize.xgsn.secret=xgsn.secret
 
 c. Delete the Following
 
-casOauthClient.key.lsm-server=lsm-server
-casOauthClient.secret.lsm-server=lsm-server.secret
+    casOauthClient.key.lsm-server=lsm-server
+    casOauthClient.secret.lsm-server=lsm-server.secret
 
-casOauthClient.key.scheduler=scheduler
-casOauthClient.secret.scheduler=scheduler.secret
+    casOauthClient.key.scheduler=scheduler
+    casOauthClient.secret.scheduler=scheduler.secret
 
-casOauthClient.key.sdum=sdum
-casOauthClient.secret.sdum=sdum.secret
+    casOauthClient.key.sdum=sdum
+    casOauthClient.secret.sdum=sdum.secret
 
 7. Build the openiot code using the following command
 a. cd /media/openiot/openiot-code
@@ -113,7 +111,7 @@ g. deploy /media/openiot/openiot-code/modules/lsm-light/lsm-light.server/target/
 h. deploy /media/openiot/openiot-code/modules/security/security-server/target/openiot-cas.war --force
 i. deploy /media/openiot/openiot-code/modules/security/security-management/target/security.management.war --force
 j. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
-k.deploy /media/openiot/openiot-code/modules/sdum/sdum.core/target/sdum.core.war --force
+k. deploy /media/openiot/openiot-code/modules/sdum/sdum.core/target/sdum.core.war --force
 l. deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
 m. deploy /media/openiot/openiot-code/ui/ui.requestDefinition/target/ui.requestDefinition.war --force
 n. deploy /media/openiot/openiot-code/ui/ui.requestPresentation/target/ui.requestPresentation.war --force
@@ -121,6 +119,8 @@ o. deploy /media/openiot/openiot-code/ui/ui.schemaeditor/target/ui.schemaeditor.
 p. deploy /media/openiot/openiot-code/ui/ide/ide.core/target/ide.core.war --force
 q. exit
 
+### End User Manual - Steps to trial OpenIoT platform
+For an end-user who would like to use the platform as-is, perform the following steps
 
 1. Open a terminal and navigate to `/home/openiot/Desktop/scripts`
 2. Starting Virtuoso
