@@ -102,11 +102,11 @@ security-config.ini
 
 10. Build the openiot code using the following command
 
-` open a terminal windows and enter the following commands `
+    ` open a terminal windows and enter the following commands `
 
-` cd /media/openiot/openiot-code ` 
+    ` cd /media/openiot/openiot-code ` 
 
-` mvn package `
+    ` mvn package `
 
 11. Deploy the code into Maven Repo
 
@@ -164,7 +164,7 @@ security-config.ini
 
     ` deploy /media/openiot/openiot-code/ui/ide/ide.core/target/ide.core.war --force `
     
-` exit `
+    ` exit `
 
 ### End User Manual - Steps to trial OpenIoT platform
 For an end-user who would like to use the platform as-is, perform the following steps
