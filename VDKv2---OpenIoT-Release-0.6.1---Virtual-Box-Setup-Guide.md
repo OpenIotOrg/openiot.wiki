@@ -101,8 +101,9 @@ security-config.ini
     ` casOauthClient.secret.sdum=sdum.secret `
 
 10. Build the openiot code using the following command
-    * cd /media/openiot/openiot-code
-    * mvn package
+    ` cd /media/openiot/openiot-code
+    
+mvn package `
 
 11. Deploy the code into Maven Repo
     * cd /media/openiot/openiot-code/utils/utils.commons/
