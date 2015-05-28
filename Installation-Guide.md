@@ -1,6 +1,3 @@
-</DIV>
-
-
 #Local Deployment of the OpenIoT Platform:
 
 **Notice**: Please follow the sequence in this manual because any change in the sequence may cause errors.
@@ -218,7 +215,7 @@ Use a git client and download the OpenIoT code which is available at the followi
 ## Generating the Binaries
 
 After downloading the source code, in a command prompt go to the `openiot` folder and execute the following command:
-`mvn clean package`
+`mvn clean install`
 
 This command will build all the required modules (note that if it is the first time it will take a while).
 
@@ -229,8 +226,8 @@ For a basic deployment, the following files are required:
 
 
 1. openiot/modules/lsm-light/lsm-light.server/target/lsm-light.server.war
-1. openiot/modules/security/security-management/target/security.management.war
 1. openiot/modules/security/security-server/target/openiot-cas.war
+1. openiot/modules/security/security-management/target/security.management.war
 1. openiot/modules/scheduler/scheduler.core/target/scheduler.core.war
 1. openiot/modules/sdum/sdum.core/target/sdum.core.war
 1. openiot/ui/ui.requestDefinition/target/ui.requestDefinition.war
@@ -272,54 +269,23 @@ And the X-GSN module which can be found at the folder `openiot/modules/x-gsn` an
 **Notice**: OpenIoT modules depend on each other, so it is recommended that you follow the below order while deploying the full platform. 
 
 ###utils.commons:
-* Navigate to  /openiot-0.6.1/utils/utils.commons and run the command:``` mvn install```
+* Navigate to  /openiot/utils/utils.commons/src/main/resources
 
-* A folder named target will be created under this directory. This folder contains a file called: utils.commons.jar
+* Copy the file security-config.ini to the location: JBOSS_HOME/standalone/configuration<br/>
+	```cp security-config.ini JBOSS_HOME/standalone/configuration```
 
-* Navigate to  /openiot-0.6.1/utils/utils.commons/src/main/resources
+* Navigate to  /openiot/utils/utils.commons/src/main/resources/properties 
 
-* Copy the file security-config.ini to the location: JBOSS_HOME/standalone/configuration
+* Copy the file openiot.properties to the location: JBOSS_HOME/standalone/configuration<br/>
+	```cp openiot.properties JBOSS_HOME/standalone/configuration ```
 
-```cp security-config.ini JBOSS_HOME/standalone/configuration``` 
-
-* Navigate to  /openiot-0.6.1/utils/utils.commons/src/main/resources/properties 
-
-* Copy the file openiot.properties to the location: JBOSS_HOME/standalone/configuration
-
-```cp openiot.properties JBOSS_HOME/standalone/configuration ```
-
-
-
-###Security Client:
-
-* Navigate to /openiot-0.6.1/modules/security/security-client and run the command:``` mvn install```
-
-* A folder named target will be created under this directory. This folder contains a file called: security.client-0.0.1-SNAPSHOT.jar
-
-
-
-###Lsm-light Client:
-* Navigate to /openiot-0.6.1/modules/lsm-light/lsm-light.client and run the command:``` mvn install```
-
-* A folder named target will be created under this directory. This folder contains a file called: lsm-light.client-0.0.1.jar
-
-
-
-###Ui.requestCommons:
-
-* Navigate to /openiot-0.6.1/ui/ui.requestCommons and type the command:``` mvn install``` 
-
-* A folder named target will be created under this directory. This folder contains a file called: ui.requestCommons.jar
 
 
 ###Lsm-light Server:
-* Navigate to /openiot-0.6.1/modules/lsm-light/lsm-light.server and run the command: ```mvn clean package jboss:deploy```
+* Navigate to /openiot/modules/lsm-light/lsm-light.server and run the command: ```mvn jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: lsm-light.server.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments 
-
-```cp lsm-light.server.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/modules/lsm-light/lsm-light.server/target/lsm-light.server.war to JBOSS_HOME/standalone/deployments<br/>
+	```cp lsm-light.server.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <http://localhost:8080/lsm-light.server/> (or replace localhost with the name of your server if you are running JBoss from a remote server)
@@ -329,31 +295,25 @@ And the X-GSN module which can be found at the folder `openiot/modules/x-gsn` an
 
 ###Security Management and Server:
 
-* Navigate to /openiot-0.6.1/modules/security/security-management and run the command:``` mvn clean package jboss:deploy```
+* Navigate to /openiot/modules/security/security-server and run the command:``` mvn jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: security.management.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments:
-
-```cp  security.management.war JBOSS_HOME/standalone/deployments```
-
-* To make sure that everything is working, go to link:  
-<http://localhost:8080/security.management> (or replace localhost with the name of your server if you are running JBoss from a remote server)
-
-**Notice**: if ```jboss:deploy doesn’t work```, replace it with ```jboss-as:deploy```
-
-* Navigate to /openiot-0.6.1/modules/security/security-server and run the command:``` mvn clean package jboss:deploy```
-
-* A folder named target will be created under this directory. This folder contains a file called: openiot-cas.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments 
-
- ```cp openiot-cas.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/modules/security/security-server/target/openiot-cas.war to JBOSS_HOME/standalone/deployments<br/>
+	```cp openiot-cas.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <https://localhost:8443/openiot-cas>  (or replace localhost with the name of your server if you are running JBoss from a remote server)
 
 **Notice**: if ```jboss:deploy``` doesn’t work, replace it with ```jboss-as:deploy```
+
+* Navigate to /openiot/modules/security/security-management and run the command:``` mvn jboss:deploy```
+
+* Alternative: copy openiot/modules/security/security-management/target/security.management.war to JBOSS_HOME/standalone/deployments<br/>
+	```cp  security.management.war JBOSS_HOME/standalone/deployments```
+
+* To make sure that everything is working, go to link:  
+<http://localhost:8080/security.management> (or replace localhost with the name of your server if you are running JBoss from a remote server)
+
+**Notice**: if ```jboss:deploy doesn’t work```, replace it with ```jboss-as:deploy```
 
 
 ####Adding a New User and Some Modifications:
@@ -384,13 +344,10 @@ X-GSN usage role
 
 ###Scheduler Core:
 
-* Navigate to /openiot-0.6.1/modules/scheduler/scheduler.core and run the command:``` mvn clean package jboss:deploy```
+* Navigate to /openiot/modules/scheduler/scheduler.core and run the command:``` mvn jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: scheduler.core.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments :
-
-``` cp  scheduler.core.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/modules/scheduler/scheduler.core/target/scheduler.core.war to JBOSS_HOME/standalone/deployments<br/>
+	``` cp  scheduler.core.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <http://localhost:8080/scheduler.core/rest/services>  (or replace localhost with the name of your server if you are running JBoss from a remote server)
@@ -400,12 +357,10 @@ X-GSN usage role
 
 ###SDUM  Core:
 
-* Navigate to /openiot-0.6.1/modules/sdum/sdum.core and run the command:``` mvn clean package jboss:deploy```
+* Navigate to /openiot/modules/sdum/sdum.core and run the command:``` mvn clean package jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: sdum.core.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments:  
- ```cp sdum.core.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/modules/sdum/sdum.core/target/sdum.core.war to JBOSS_HOME/standalone/deployments<br/>
+	```cp sdum.core.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <http://localhost:8080/sdum.core/rest/services>  (or replace localhost with the name of your server if you are running JBoss from a remote server)
@@ -418,13 +373,10 @@ X-GSN usage role
 
 ###ui.requestDefinition:
 
-* Navigate to /openiot-0.6.1/ui/ui.requestDefinition and run the command:``` mvn clean package jboss:deploy```
+* Navigate to /openiot/ui/ui.requestDefinition and run the command:``` mvn clean package jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: ui.requestDefinition.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments: 
-
-```cp ui.requestDefinition.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/ui/ui.requestDefinition/target/ui.requestDefinition.war to JBOSS_HOME/standalone/deployments<br/>
+	```cp ui.requestDefinition.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <http://localhost:8080/ui.requestDefinition/>  (or replace localhost with the name of your server if you are running JBoss from a remote server)
@@ -445,13 +397,10 @@ X-GSN usage role
 
 ###ui.requestPresentation:
 
-* Navigate to /openiot-0.6.1/ui/ui.requestPresentation and run the command: ```mvn clean package jboss:deploy```
+* Navigate to /openiot/ui/ui.requestPresentation and run the command: ```mvn clean package jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: ui.requestPresentation.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments 
-
-```cp ui.requestPresentation.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/ui/ui.requestPresentation/target/ui.requestPresentation.war to JBOSS_HOME/standalone/deployments<br/>
+	```cp ui.requestPresentation.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <http://localhost:8080/ui.requestPresentation/>   (or replace localhost with the name of your server if you are running JBoss from a remote server)
@@ -471,13 +420,10 @@ X-GSN usage role
 
 ###ui.schemaeditor:
 
-* Navigate to /openiot-0.6.1/ui/ui.schemaeditor and run the command: ```mvn clean package jboss:deploy```
+* Navigate to /openiot/ui/ui.schemaeditor and run the command: ```mvn clean package jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: ui.schemaeditor.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments 
-
-```cp ui.schemaeditor.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/ui/ui.schemaeditor/target/ui.schemaeditor.war to JBOSS_HOME/standalone/deployments<br/>
+	```cp ui.schemaeditor.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <http://localhost:8080/ui.schemaeditor> (or replace localhost with the name of your server if you are running JBoss from a remote server)
@@ -492,13 +438,10 @@ X-GSN usage role
 
 ###Ide Core:
 
-* Navigate to /openiot-0.6.1/ui/ide/ide.core and run the command: ```mvn clean package jboss:deploy```
+* Navigate to /openiot/ui/ide/ide.core and run the command: ```mvn clean package jboss:deploy```
 
-* A folder named target will be created under this directory. This folder contains a file called: ide.core.war
-
-* Copy this file to the location: JBOSS_HOME/standalone/deployments 
-
-``` cp ide.core.war JBOSS_HOME/standalone/deployments```
+* Alternative: copy openiot/ui/ide/ide.core/target/ide.core.war to JBOSS_HOME/standalone/deployments<br/>
+	``` cp ide.core.war JBOSS_HOME/standalone/deployments```
 
 * To make sure that everything is working, go to link:  
 <http://localhost:8080/ide.core/>  (or replace localhost with the name of your server if you are running JBoss from a remote server)
