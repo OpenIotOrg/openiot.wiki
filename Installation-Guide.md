@@ -2,7 +2,7 @@
 
 **Notice**: Please follow the sequence in this manual because any change in the sequence may cause errors.
 
-**Notice**: In this manual, JAVA is in the location:/Library/Java/JavaVirtualMachines/jdk1.7.0_71.jdk/Contents/Home, MAVEN is in the location:/apache-maven-3.2.5, JBOSS is in the location:/jboss-as-7.1.1.Final and THE CODE in the location: /openiot-0.6.1.
+**Notice**: In this manual, JAVA is in the location:/Library/Java/JavaVirtualMachines/jdk1.7.0_71.jdk/Contents/Home, MAVEN is in the location:/apache-maven-3.2.5, JBOSS is in the location:/jboss-as-7.1.1.Final and THE CODE in the location: /openiot.
 Please use appropriate paths based on your local installation location.
 
 **Notice**: In this document,  
@@ -225,6 +225,12 @@ This command will build all the required modules (note that if it is the first t
 For a basic deployment, the following files are required:
 
 
+* /openiot/utils/utils.commons/src/main/resources/security-config.ini
+* /openiot/utils/utils.commons/src/main/resources/properties/openiot.properties
+
+which should be copied in the folder `JBOSS_HOME/standalone/configuration`
+
+
 1. openiot/modules/lsm-light/lsm-light.server/target/lsm-light.server.war
 1. openiot/modules/security/security-server/target/openiot-cas.war
 1. openiot/modules/security/security-management/target/security.management.war
@@ -236,36 +242,15 @@ For a basic deployment, the following files are required:
 1. openiot/ui/ide/ide.core/target/ide.core.war
 
 
-Which should be copied in the folder `JBOSS_HOME/standalone/deployments`. The JBoss server should be running and the sequence listed above should be followed. Please note that after this deployment (and till undeployed) the modules will automatically be started every time JBoss server is started.
+Which should be copied in the folder `JBOSS_HOME/standalone/deployments`. The JBoss server should be running and the sequence listed above should be followed. Please note that after this deployment (and till undeployed) the modules will automatically be started every time JBoss server is started. This deployment is described in more detail in step 6.
 
 
-* /openiot-0.6.1/utils/utils.commons/src/main/resources/security-config.ini
-* /openiot-0.6.1/utils/utils.commons/src/main/resources/properties/openiot.properties
-
-which should be copied in the folder `JBOSS_HOME/standalone/configuration`
-
-And the X-GSN module which can be found at the folder `openiot/modules/x-gsn` and will be used as it is.
+The X-GSN module which can be found at the folder `openiot/modules/x-gsn` will be used as it is. See step 7 for X-GSN
 
 
-##6)	Running X-GSN:
+##6)	Deployment of the Modules (only for the first time to deploy the platform):
 
-* Navigate to /openiot/modules/x-gsn/and run the command: ```mvn clean package```
-
-* A folder named target will be created under this directory. This folder contains a file called: xgsn-1.1.4.jar
-
-* Run the script:
-
-```For Linux: ./gsn-start.sh```
-
-* If you want to stop X-GSN for any reason, run the following script:
-
-```For Linux: ./gsn-stop.sh```
-
-**Notice**: the first two steps are done only for the first time to deploy the platform or if you change anything within the x-gsn folder or code.
-
-
-##7)	Deployment of the Modules (only for the first time to deploy the platform):
-
+**Notice**: If you have already copied the 9 war files and 2 configuration files as part of step 5, then you do not need to copy these files again.
 **Notice**: OpenIoT modules depend on each other, so it is recommended that you follow the below order while deploying the full platform. 
 
 ###utils.commons:
@@ -449,6 +434,22 @@ X-GSN usage role
 **Notice**: if ```jboss:deploy``` doesn’t work, replace it with ```jboss-as:deploy```
 
 
+##7)	Running X-GSN:
+
+* Navigate to /openiot/modules/x-gsn/and run the command: ```mvn clean package```
+
+* A folder named target will be created under this directory. This folder contains a file called: xgsn-1.1.4.jar
+
+* Run the script:
+
+```For Linux: ./gsn-start.sh```
+
+* If you want to stop X-GSN for any reason, run the following script:
+
+```For Linux: ./gsn-stop.sh```
+
+**Notice**: the first two steps are done only for the first time to deploy the platform or if you change anything within the x-gsn folder or code.
+
 
 ####For better understanding of the platform, please read the documentation found here:
 <https://github.com/OpenIotOrg/openiot/wiki/Documentation>
@@ -468,7 +469,7 @@ X-GSN usage role
 
 * You have to write an XML file describing your sensor
 * It has to be put in this directory:  
-/openiot-0.6.1/modules/x-gsn/virtual-sensors
+/openiot/modules/x-gsn/virtual-sensors
 
 * An example of an XML file describing a light sensor:
 ```
@@ -510,9 +511,9 @@ X-GSN usage role
 * **The Processing Class**: is a piece of code which acts in the final stage of data processing as sits between the wrapper (discussed later in this document) and the data publishing engine 
   * In order to push data to LSM, the LSMExporter processing class has to be used
   * It is possible to use other processing classes for other purposes. These processing classes can be found in :  
- /openiot-0.6.1/modules/x-gsn/src/main/java/org/openiot/gsn/vsensor
+ /openiot/modules/x-gsn/src/main/java/org/openiot/gsn/vsensor
   * Examples of virtual sensors using other processing classes can be found in :  
-/openiot-0.6.1/modules/x-gsn/virtual-sensors/samples
+/openiot/modules/x-gsn/virtual-sensors/samples
   * You can write your own processing class using the help of this link:   
 <https://github.com/OpenIotOrg/openiot/wiki/X-GSN-Develop#writing-new-processing-classes>
 
@@ -537,11 +538,11 @@ X-GSN usage role
 * **The Wrapper**: Each sensor should have a supported wrapper to be attached to the GSN server, in order to communicate with the sensor hardware.
   * In the above example, the arduino wrapper is used since the data in collected from an arduino sensor through the serial port
   * There are many wrappers available in the platform in:   
-/openiot-0.6.1/modules/x-gsn/src/main/java/org/openiot/gsn/wrappers 
+/openiot/modules/x-gsn/src/main/java/org/openiot/gsn/wrappers 
   * You can write your own wrapper following this link:  
   <https://github.com/OpenIotOrg/openiot/wiki/X-GSN-Develop#writing-new-wrappers>
-  * If you wrote a new wrapper, place it in /openiot-0.6.1/modules/x-gsn/src/main/java/org/openiot/gsn/wrappers/. 
-  * If you wrote a new wrapper, please don’t forget to add it in wrappers.properties file found in /openiot-0.6.1/modules/x-gsn/conf/wrappers.properties
+  * If you wrote a new wrapper, place it in /openiot/modules/x-gsn/src/main/java/org/openiot/gsn/wrappers/. 
+  * If you wrote a new wrapper, please don’t forget to add it in wrappers.properties file found in /openiot/modules/x-gsn/conf/wrappers.properties
 
 <p align="center">
 [<align="center"><img src="Documentation/images/manual-installation-guide/New_Wrapper.png" width="500">](Documentation/images/manual-installation-guide/New_Wrapper.png)
@@ -556,7 +557,7 @@ X-GSN usage role
 * The second query is to select what to choose from the outputs of the sensor in case the sensor has more than one output (for example measures temp and humidity)
 
 * More virtual sensor  XML files can be found here:  
-/openiot-0.6.1/modules/x-gsn/virtual-sensors/LSM
+/openiot/modules/x-gsn/virtual-sensors/LSM
 
 * More information about GSN, wrappers and processing classes can be found here:  
 <https://github.com/LSIR/gsn/wiki/Documentation>
@@ -569,7 +570,7 @@ X-GSN usage role
 * This file describes the data in the virtual sensor XML file
 
 * It has to be located in the same location of the virtual sensor XML file in:  
-/openiot-0.6.1/modules/x-gsn/virtual-sensors
+/openiot/modules/x-gsn/virtual-sensors
 
 * It must have the same name as the the virtual sensor XML file but with the extension (.metadata). For example, a virtual sensor named sensor1.xml will have an associated metadata file named sensor1.metadata.
 
@@ -657,7 +658,7 @@ like the light. If you want to measure only one entity so press on it once to ad
 8. If the registration is successful, you will see a success message.
 9. A new "Download XGSN Metadata" Button will appear
 10. Click on this to download the sensorname.metatdata file.
-11. Save this file under the XGSN virtual director folder (/openiot-0.6.1/modules/x-gsn/virtual-sensors)
+11. Save this file under the XGSN virtual director folder (/openiot/modules/x-gsn/virtual-sensors)
 
 ####On clicking the register button, the following operation occur:
 
