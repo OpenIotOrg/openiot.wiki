@@ -307,11 +307,6 @@ The X-GSN module which can be found at the folder `openiot/modules/x-gsn` will b
 * Sign up for a new user: eg: openiot/openiot
 * Log-out (make sure you are logged out from the application and from CAS log-out at the end of the page) and close the browser
 * Log-in again with: admin/secret
-* Go to Manage Services and edit the schemaEditor
-<p align="center">
-[<align="center"><img src="Documentation/images/manual-installation-guide/Security_Management_1.png" width="500">](Documentation/images/manual-installation-guide/Security_Management_1.png)
-* Change the URL to be: <http://localhost:8080/ui.schemaeditor/callback?client_name=CasOAuthWrapperClient>
-* Change the Secret to be: schemaEditor-secret and press Submit
 * Go to Manage Users and click on the user you have created
 <p align="center">
 [<align="center"><img src="Documentation/images/manual-installation-guide/Security_Management_2.png" width="500">](Documentation/images/manual-installation-guide/Security_Management_2.png)
