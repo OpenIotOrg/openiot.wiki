@@ -3,7 +3,7 @@ Notes on installing Virtuoso-Opensource7 on Ubuntu
 
     git clone https://github.com/openlink/virtuoso-opensource.git Virtuoso-Opensource
     cd Virtuoso-Opensource
-    git checkout develop/7
+    git checkout stable/7
     sudo apt-get install libtool gawk gperf autoconf automake libtool flex bison m4 make openssl libssl-dev
     ./autogen.sh
     ./configure
