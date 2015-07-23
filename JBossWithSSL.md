@@ -18,9 +18,13 @@ Assume that you store the required SSL files in a path `YOUR_SSL_DIR_PATH` (e.g.
 * In `$jboss-home/standalone/configuration/standalone.xml` add the following connector in `<subsystem xmlns="urn:jboss:domain:web:1.1" ..>`
 
 
+
+     ```  
     <connector name="https" protocol="HTTP/1.1" scheme="https" socket-binding="https" secure="true">
-      <ssl name="https" key-alias="jbosskey" password="[password]" certificate-key-file="YOUR_SSL_DIR_PATH/server.keystore" >
-    </connector>
+        <ssl name="https" key-alias="jbosskey" password="YOUR_PASSWORD_HERE" certificate-key-         file="YOUR_SSL_DIR_PATH/server.keystore" />
+      </connector> 
+      ```   
+     **Note**: at the YOUR_SSL_DIR_PATH use the full path of your SSL folder    "JBOSS_HOME/standalone/configuration/ssl/server.keystore"
 
 
 * Restart JBoss and go to `https://localhost:8443` to see if SSL is enabled and works correctly.
