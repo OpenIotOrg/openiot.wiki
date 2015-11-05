@@ -106,29 +106,9 @@ security-config.ini
 
     ` cd /media/openiot/openiot-code ` 
 
-    ` mvn package `
-
-11. Deploy the code into Maven Repo
-
-    ` open a terminal windows and enter the following commands `
-
-    ` cd /media/openiot/openiot-code/utils/utils.commons/ `
-
     ` mvn install `
 
-    ` cd /media/openiot/openiot-code/modules/lsm-light/lsm-light.client/ `
-
-    ` mvn install `
-
-    ` cd /media/openiot/openiot-code/modules/security/security-client/ `
-
-    ` mvn install `
-
-    ` cd /media/openiot/openiot-code/ui/ui.requestCommons `
-
-    ` mvn install `
-
-12. Build and deploy the OpenIoT Code to JBOSS
+11. Deploy the OpenIoT Code to JBOSS
 
    ` open a terminal windows and enter the following commands `
  
