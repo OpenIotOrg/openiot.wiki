@@ -56,95 +56,65 @@ security-config.ini
     ```
 8. Paste the following after security.initialize.management.key=openiot-security-manager-app
 
-    ` security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition `
-
-    ` security.initialize.reqDef.secret=requestDefinitionUI-secret `
-
-    ` security.initialize.reqDef.key=requestDefinitionUI `
-
-    ` security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation `
-
-    ` security.initialize.reqPres.secret=requestPresentationUI-secret `
-
-    ` security.initialize.reqPres.key=requestPresentationUI `
-
-    ` security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor `
-
-    ` security.initialize.schemaEditor.key=schemaEditor `
-
-    ` security.initialize.schemaEditor.secret=schemaEditor-secret `
-
-    ` security.initialize.scheduler.key=scheduler `
-
-    ` security.initialize.scheduler.secret=scheduler.secret `
-
-    ` security.initialize.sdum.key=sdum `
-
-    ` security.initialize.sdum.secret=sdum.secret `
-
-    ` security.initialize.xgsn.key=xgsn `
-
-    ` security.initialize.xgsn.secret=xgsn.secret `
+    ```
+    security.initialize.reqDef.prefix=http://localhost:8080/ui.requestDefinition
+    security.initialize.reqDef.secret=requestDefinitionUI-secret
+    security.initialize.reqDef.key=requestDefinitionUI
+    security.initialize.reqPres.prefix=http://localhost:8080/ui.requestPresentation
+    security.initialize.reqPres.secret=requestPresentationUI-secret
+    security.initialize.reqPres.key=requestPresentationUI
+    security.initialize.schemaEditor.prefix=http://localhost:8080/ui.schemaeditor
+    security.initialize.schemaEditor.key=schemaEditor
+    security.initialize.schemaEditor.secret=schemaEditor-secret
+    security.initialize.scheduler.key=scheduler
+    security.initialize.scheduler.secret=scheduler.secret
+    security.initialize.sdum.key=sdum
+    security.initialize.sdum.secret=sdum.secret
+    security.initialize.xgsn.key=xgsn
+    security.initialize.xgsn.secret=xgsn.secret
+    ```
 
 9. Delete the Following
 
-    ` casOauthClient.key.lsm-server=lsm-server `
-
-    ` casOauthClient.secret.lsm-server=lsm-server.secret `
-
-    ` casOauthClient.key.scheduler=scheduler `
-
-    ` casOauthClient.secret.scheduler=scheduler.secret `
-
-    ` casOauthClient.key.sdum=sdum `
-
-    ` casOauthClient.secret.sdum=sdum.secret `
+    ```
+    casOauthClient.key.lsm-server=lsm-server
+    casOauthClient.secret.lsm-server=lsm-server.secret
+    casOauthClient.key.scheduler=scheduler
+    casOauthClient.secret.scheduler=scheduler.secret
+    casOauthClient.key.sdum=sdum
+    casOauthClient.secret.sdum=sdum.secret
+    ```
 
 10. Build the openiot code using the following command
 
-    ` open a terminal windows and enter the following commands `
-
-    ` cd /media/openiot/openiot-code ` 
-
-    ` mvn install `
+    ```
+    open a terminal windows and enter the following commands
+    cd /media/openiot/openiot-code
+    mvn install
+    ```
 
 11. Deploy the OpenIoT Code to JBOSS
 
-   ` open a terminal windows and enter the following commands `
- 
-   ` cd /home/openiot/Desktop/scripts/ `
-
-    ` ./virtuoso_start.sh (wait for Virtuoso to start) `
-
-    ` ./jboss_start.sh (wait for JBOSS to Starts `
-
-    ` cd /media/openiot/jboss-as-7.1.1.Final/bin `
-
-    ` ./jboss_cli.sh `
-
-    ` connect `
-
-    ` deploy /media/openiot/openiot-code/modules/lsm-light/lsm-light.server/target/lsm-light.server.war --force `
-
-    ` deploy /media/openiot/openiot-code/modules/security/security-server/target/openiot-cas.war --force `
-
-    ` deploy /media/openiot/openiot-code/modules/security/security-management/target/security.management.war --force `
-
-    ` deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force `
-
-    ` deploy /media/openiot/openiot-code/modules/sdum/sdum.core/target/sdum.core.war --force `
-
-    ` deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force `
-
-    ` deploy /media/openiot/openiot-code/ui/ui.requestDefinition/target/ui.requestDefinition.war --force `
-
-    ` deploy /media/openiot/openiot-code/ui/ui.requestPresentation/target/ui.requestPresentation.war --force `
-
-    ` deploy /media/openiot/openiot-code/ui/ui.schemaeditor/target/ui.schemaeditor.war --force `
-
-    ` deploy /media/openiot/openiot-code/ui/ide/ide.core/target/ide.core.war --force `
-    
-    ` exit `
+    ```
+    open a terminal windows and enter the following commands
+    cd /home/openiot/Desktop/scripts/
+    ./virtuoso_start.sh (wait for Virtuoso to start)
+    ./jboss_start.sh (wait for JBOSS to Starts
+    cd /media/openiot/jboss-as-7.1.1.Final/bin
+    ./jboss_cli.sh
+    connect
+    deploy /media/openiot/openiot-code/modules/lsm-light/lsm-light.server/target/lsm-light.server.war --force
+    deploy /media/openiot/openiot-code/modules/security/security-server/target/openiot-cas.war --force
+    deploy /media/openiot/openiot-code/modules/security/security-management/target/security.management.war --force
+    deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
+    deploy /media/openiot/openiot-code/modules/sdum/sdum.core/target/sdum.core.war --force
+    deploy /media/openiot/openiot-code/modules/scheduler/scheduler.core/target/scheduler.core.war --force
+    deploy /media/openiot/openiot-code/ui/ui.requestDefinition/target/ui.requestDefinition.war --force
+    deploy /media/openiot/openiot-code/ui/ui.requestPresentation/target/ui.requestPresentation.war --force
+    deploy /media/openiot/openiot-code/ui/ui.schemaeditor/target/ui.schemaeditor.war --force
+    deploy /media/openiot/openiot-code/ui/ide/ide.core/target/ide.core.war --force
+    exit
+    ```
 
 ### End User Manual - Steps to trial OpenIoT platform
 For an end-user who would like to use the platform as-is, perform the following steps
