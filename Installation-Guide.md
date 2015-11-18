@@ -18,10 +18,10 @@ Please use appropriate paths based on your local installation location.
 
 This process is required only one time if it hasn't been done already.
 
-* Download JDK 1.7 from the following link (please use this version):  <http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html>
+* Download JDK 1.7 from the following link (please use only this version):  <http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html>
 
 #### MAC OS X specific example:
-* Open the terminal and open the .bash_profile file to store JAVA configurations so that you can use them every time you use the terminal without the need of writing them down every time:
+* Open the terminal and open the .bash_profile file to store JAVA environment variables so that you can use them every time you use the terminal without the need of writing them down every time:
 ```
 vi  ~/.bash_profile
 ```
@@ -36,7 +36,10 @@ export PATH=$JAVA:$PATH
 * To make sure that everything is correct, run:
 
 ```
-java –version  or  
+echo $JAVA_HOME
+echo $JAVA
+echo $PATH
+java –version   
 env
 ```
 **Notice**: you can follow any other steps according to your own experience.
@@ -55,7 +58,7 @@ This process is required only one time if it hasn't been done already.
 
 #### MAC OS X specific example:
 
-* Open the terminal and open the .bash_profile file to store maven configurations so that you can use them every time you use the terminal without the need of writing them down every time:
+* Open the terminal and open the .bash_profile file to store maven environment variables so that you can use them every time you use the terminal without the need of writing them down every time:
 ```
 vi  ~/.bash_profile
 ```
@@ -69,7 +72,11 @@ export PATH=$M2:$PATH
 ```
 * To make sure that every thing is correct run:
 ```
+echo $M2_HOME
+echo $M2
+echo $PATH
 mvn –version
+env 
 ```
 **Notice**: you can follow any other steps according to your own experience.
 
