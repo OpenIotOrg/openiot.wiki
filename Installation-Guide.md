@@ -102,6 +102,8 @@ Start the registered service by executing in a command prompt (with administrati
   * you can later stop it by executing `virtuoso-t +instance "OpenIoT" +service stop`
 * After having started virtuoso Go to `http://localhost:8890/conductor/`
 * Log in using dba / dba (the default Virtuoso Open-Source Edition Administrator username and password are both dba)
+
+### Configuration
 * Go to `System Admin -> User Accounts` and edit user `dba`
 * Change the password (2x) and click `Save`
 * edit user `SPARQL`
