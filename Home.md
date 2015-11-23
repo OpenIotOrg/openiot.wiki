@@ -2,9 +2,11 @@
 
 **OpenIoT is building a novel open source platform for the Internet-of-Things (IoT), which includes unique functionalities such as the capability to compose (dynamically and on-demand) non-trivial IoT services, following a cloud/utility based paradigm**
 
-**If you wish to be notified for releases/updates/news on OpenIoT, please e-mail info@openiot.eu.**
-
 **OpenIoT is a joint effort of prominent open source contributors towards enabling a new range of open large scale intelligent IoT (Internet-of- things) applications according to a utility cloud computing delivery model.**
+
+**For issues regarding the OpenIoT platform please use the OpenIoT [developer’s mailing list]( https://groups.google.com/forum/#!forum/openiot-dev): openiot-dev@googlegroups.com. Directions on how to register to this mailing list can be found [here]( https://github.com/OpenIotOrg/openiot/wiki/Mailing-Lists)**
+
+**If you wish to be notified for releases/updates/news on OpenIoT, please e-mail info@openiot.eu.**
 
 Read more at http://www.openiot.eu
 
