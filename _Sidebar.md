@@ -41,6 +41,11 @@
 * [[OpenIoT Users]]
 * [[Stats]]
 
+##Roadmap
+* [[Roadmap-Implementation Status]]
+* [[List-of-Features]]
+
+
 ## Other
 * [[Logos]]
 * [[Posters]]
