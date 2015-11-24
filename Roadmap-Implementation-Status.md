@@ -1,5 +1,5 @@
 
-|	C/N|	Name|	Task Summary|	Complettion Rate|	Deadline|	Imple. Seq|	Priority|
+|	C/N|	Name|	Task Summary|	Compl. Rate|	Deadline|	Imple. Seq|	Priority|
 |----------|--------|---------------|-------------------|---------------|-----------------|-------------|
 |	1|**LSM-Light**	|	|	|	|	|	|
 |	1.1|	|	|	|	|	|	|
