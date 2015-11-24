@@ -165,8 +165,7 @@ The OpenIoT source code is divided in functionality themes. For example all util
   * lib
   * utils.commons
 
-## Git Repository Branching best practices
-
+## Git Repository Branching 
 
 OpenIoT is using the branching model proposed by [Mr. Vincent Driessen](http://nvie.com/about/) "A successful Git branching model" described in details [here](http://nvie.com/posts/a-successful-git-branching-model/)
 
