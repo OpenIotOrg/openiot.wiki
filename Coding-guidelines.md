@@ -118,7 +118,57 @@ If you have copied code from other programs covered by the same license, copy th
 You should also include a copy of the license itself in the distribution of your program (attached) usually in the first folder of your project, usually in a file called [[COPYING.LESSER.txt|/files/COPYING.LESSER.txt]]. Please note that, since the LGPL is a set of additional permissions on top of the GPL, it's important to include both licenses so users have all the materials they need to understand their rights [[COPYING.txt|/files/COPYING.txt]]
 
 
+## Code Structure and Branching
 
+### OpenIoT Repository
+
+The OpenIoT repository is divided into branches. The branches are divided into two thematic categories. One is the “Documentation” (i.e., site storage hosted at the “gh-pages” and Wiki). The other one is the “Open IoT source code” branch. The source code category is then divided in two branch types which are:
+* Main branches with an infinite lifetime:
+    * Master branch
+    * Develop branch
+* Supporting branches:
+   * Feature branches
+   * Release branches
+   * Hotfix branches
+
+#### Source code Structure
+The OpenIoT source code is divided in functionality themes. For example all utilities are under the “utils” folder and all user interfaces under the “ui” folder. The code structure (which is available [here](https://github.com/OpenIotOrg/openiot) is provided below:
+
+* doc: provides all the related documents with the platform.
+* Modules: provides the core modules of the platform
+  * x-gsn
+  * scheduler
+     * scheduler.core
+     * scheduler.client
+  * sdum
+    * sdum.core
+    * sdum.client
+  * lsm-light
+    * lsm-light.client
+    * lsm-light.server
+  * security
+    * security-client
+    * security-server
+    * security-management
+  * CUPUS
+  * QoSManager
+* sandbox: provides space for developers to store their test code/apps (developers “playground”).
+* ui: provides all the modules related to the User Interface
+  * ui.requestDefinition
+  * ui.requestPresentation
+  * Integrated Development Environment (IDE)
+  * ui.schemaeditor
+  * ui.requestCommons
+  * CUPUSMobileApplication
+* utils: provides utilities related with the platform
+  * demoData
+  * lib
+  * utils.commons
+
+## Git Repository Branching best practices
+
+
+OpenIoT is using the branching model proposed by [Mr. Vincent Driessen](http://nvie.com/about/) "A successful Git branching model" described in details [here](http://nvie.com/posts/a-successful-git-branching-model/)
 
 
 
