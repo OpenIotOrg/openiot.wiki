@@ -2,7 +2,7 @@
 
 ## Members
 
-|Name | Organization | GitHub ID | OpenIoT-Role | Links |
+|Name | Organization | GitHub ID | OpenIoT Role | Links |
 |-----|--------------|-----------|--------------|-------|
 |[Nikos Kefalakis](https://www.ohloh.net/p/OpenIoT/contributors/2718705708459135)| [Athens Information Technology](http://www.ait.edu.gr/)|[nkef](https://github.com/nkef)|Manager, Developer|[email](mailto:nkef@ait.edu.gr), [LinkedIn](http://www.linkedin.com/in/kefnik), [AIT](http://www.ait.edu.gr/ait_web_site/Researcher/nkef/kefalakis.html)|
 |[Sofiane Sarni](https://www.ohloh.net/p/9814/contributors/42150809195849)|EPFL|[sarni](https://github.com/sarni)|Developer||
