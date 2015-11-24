@@ -134,6 +134,9 @@ The OpenIoT repository is divided into branches. The branches are divided into t
 #### Source code Structure
 The OpenIoT source code is divided in functionality themes. For example all utilities are under the “utils” folder and all user interfaces under the “ui” folder. The code structure (which is available [here](https://github.com/OpenIotOrg/openiot) is provided below:
 
+* demo: provides executables and data that can help a user to run a demo 
+  * data
+  * sensors
 * doc: provides all the related documents with the platform.
 * Modules: provides the core modules of the platform
   * x-gsn
