@@ -13,9 +13,9 @@
 |	|Proper restful interface (SensorThingsAPI like).	|IOSB	|	|
 |	|Proper definition of actuators in the architecture and ontology.	|IOSB	|	|
 |	|	|	|	|
-|	|	|	|	|
-|	|	|	|	|
-|	|	|	|	|
+|**General**	|	|	|	|
+|	|Proper definition of actuators in the architecture.	|IOSB		|	|
+|	|Define how to deal with different types of mobile sensors.	|IOSB		|	|
 
 
 
