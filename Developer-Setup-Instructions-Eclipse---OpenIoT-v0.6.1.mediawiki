@@ -263,18 +263,7 @@ The scheduler core is the core service that will be deployed on JBOSS. The sched
 '''http://localhost:8080<nowiki>/scheduler.co</nowiki>re/rest/services'''
 
 The scheduler client is a java application with Swing UI to test the services of the <nowiki>scheduler.co</nowiki>re service.
-
-The wiki / cookbook does not seem to provide any documentation on this client application. Here is a quick summary of the function. Some of the functions are still unclear.
-
-Welcome - Will ping the server to test it is running
-
-Discover – The discover service will discover the list of sensors within the given latitude and longitude
-
-Register user – will register a new user with LSM (the new user will be stored into the graph as indicated by the configuration property file previously copied to the JBOSS store).
-
-Login – the second register user section will test if a user is valid by authenticating the user against LSM.
-
-Oamo and Osmo – These functions are used to get rdf information of users and services from the LSM store. 
+ 
 
 ==sDUM==
 
@@ -283,16 +272,6 @@ The SDUM core is the core service that will be deployed on JBOSS. The SDUM servi
 '''http://localhost:8080<nowiki>/sdum.co</nowiki>re/rest/services'''
 
 The sdum client is a java application with Swing UI to test the services of the <nowiki>sdum.co</nowiki>re service.
-
-Similar to the scheduler client application, the wiki / cookbook does not seem to provide any documentation on this client application. This makes it difficult for user to start using. 
-
-From experimentation, the following is the function of the client UI
-
-Welcome – will test if the <nowiki>sdum.co</nowiki>re service has been successfully deployed
-
-Poll – the poll for service will take a service id and get the rdf data related to the service id 
-
-'''note: currently, there is no way to find the service id when using the user interfaces. The scheduler API if used directly without the request definition ui can provide the user with service id’s'''
 
 ==Request Definition==
 
