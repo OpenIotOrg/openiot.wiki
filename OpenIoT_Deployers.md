@@ -15,4 +15,4 @@ If you'd like to be listed here, please contact OpenIoT [info](mailto:info@openi
 * [Karlsruhe Institute of Technology - KIT](http://www.kit.edu/english/index.php)
 * [INRIA France](https://www.inria.fr/en)
 * [Istabul Technical University](http://www.itu.edu.tr/en/)
-* [glow labs](http://glowlabs.co/)
+* [Glow Labs](http://glowlabs.co/)
