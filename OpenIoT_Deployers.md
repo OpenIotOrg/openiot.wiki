@@ -12,6 +12,7 @@ If you'd like to be listed here, please contact OpenIoT [info](mailto:info@openi
 * [ACROSSLIMITS - AL](http://www.acrosslimits.com/)
 * [CSIRO](http://www.csiro.au/)
 * [University of Zagreb - UNIZG-FER](http://www.fer.unizg.hr/en)
+* [Karlsruhe Institute of Technology - KIT](http://www.kit.edu/english/index.php)
 * [INRIA France](https://www.inria.fr/en)
 * [Istabul Technical University](http://www.itu.edu.tr/en/)
-* [Karlsruhe Institute of Technology - KIT](http://www.kit.edu/english/index.php)
+* [glow labs](http://glowlabs.co/)
