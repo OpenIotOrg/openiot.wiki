@@ -9,6 +9,11 @@
 **If you wish to be notified for releases/updates/news on OpenIoT, please e-mail info@openiot.eu.**
 
 Read more at http://www.openiot.eu
+------------------------------------------------------
+
+![image](https://user-images.githubusercontent.com/886559/194058515-4afc02eb-2313-4d02-a0e4-36a21a27ace5.png)
+**Winner of the 2013 Black Duck Open Source Rookies of the Year Award under the Internet of Things category
+***Sixth Annual Open Source Rookies Award Recognizes Most Outstanding Projects of 2013; Winners Reflect Interest in Cloud, Internet of Things, Security
 
 ------------------------------------------------------
 OpenIoT is developing a bluepring middleware infrastructure for implementing/integrating Internet-of-Things solutions. The OpenIoT infrastructure will provide the means for:
